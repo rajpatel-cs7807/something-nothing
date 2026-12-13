@@ -1,0 +1,14 @@
+# Normalize line endings so Windows and other OSes don't fight over them
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.glb binary
+*.gltf binary
+*.ktx2 binary
+*.mp3 binary
+*.ogg binary
+*.woff2 binary
