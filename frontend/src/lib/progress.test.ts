@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     EMPTY_PROGRESS,
+    issueCertificate,
     isChapterUnlocked,
     loadProgress,
     nextChapter,
@@ -35,6 +36,8 @@ describe('progress storage', () => {
                 completedChapters: ['space', 'bogus'],
                 mood: 'ecstatic',
                 favouriteNotes: ['rest', 42, 'rest'],
+                challengeDone: 'definitely',
+                finaleDone: 1,
             }),
         );
         expect(loadProgress()).toEqual({
@@ -42,6 +45,9 @@ describe('progress storage', () => {
             completedChapters: ['space'],
             mood: null,
             favouriteNotes: ['rest'],
+            challengeDone: false,
+            certificate: null,
+            finaleDone: false,
         });
     });
 
@@ -73,5 +79,31 @@ describe('chapter unlocking', () => {
         expect(
             nextChapter(progress(['space', 'happiness', 'fun', 'cinema', 'surprise', 'note'])),
         ).toBeNull();
+    });
+});
+
+describe('certificate', () => {
+    it('issues a readable, well-formed number dated today', () => {
+        const now = new Date('2026-12-13T10:00:00Z');
+        const certificate = issueCertificate(now);
+        expect(certificate.id).toMatch(/^SN-2026-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+        expect(certificate.issuedAt).toBe(now.toISOString());
+    });
+
+    it('issues different numbers each time', () => {
+        const ids = new Set(Array.from({ length: 50 }, () => issueCertificate().id));
+        expect(ids.size).toBe(50);
+    });
+
+    it('survives a refresh, and a tampered certificate is dropped', () => {
+        const certificate = issueCertificate();
+        saveProgress({ certificate, challengeDone: true });
+        expect(loadProgress()).toMatchObject({ certificate, challengeDone: true });
+
+        localStorage.setItem(
+            KEY,
+            JSON.stringify({ certificate: { id: '<script>', issuedAt: 'yesterday' } }),
+        );
+        expect(loadProgress().certificate).toBeNull();
     });
 });

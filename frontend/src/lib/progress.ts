@@ -14,6 +14,19 @@ export interface Progress {
     mood: MoodId | null;
     /** Ids of Happiness Department memos she chose to keep. */
     favouriteNotes: string[];
+    /** The final challenge was finished (or skipped). */
+    challengeDone: boolean;
+    /** Issued once, so the date and number stay the same on every download. */
+    certificate: Certificate | null;
+    /** She reached the closing screen (after sending a voice note or skipping). */
+    finaleDone: boolean;
+}
+
+export interface Certificate {
+    /** e.g. `SN-2026-7KQ4-M9XD`. Unique enough for one friendship. */
+    id: string;
+    /** ISO date-time of issue. */
+    issuedAt: string;
 }
 
 export const EMPTY_PROGRESS: Progress = {
@@ -21,7 +34,33 @@ export const EMPTY_PROGRESS: Progress = {
     completedChapters: [],
     mood: null,
     favouriteNotes: [],
+    challengeDone: false,
+    certificate: null,
+    finaleDone: false,
 };
+
+const CERTIFICATE_ID = /^SN-\d{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+function parseCertificate(value: unknown): Certificate | null {
+    if (typeof value !== 'object' || value === null) return null;
+    const { id, issuedAt } = value as Record<string, unknown>;
+    if (typeof id !== 'string' || !CERTIFICATE_ID.test(id)) return null;
+    if (typeof issuedAt !== 'string' || Number.isNaN(Date.parse(issuedAt))) return null;
+    return { id, issuedAt };
+}
+
+/** No 0/O or 1/I, so the number can be read aloud or copied by hand. */
+const ID_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+/** A fresh certificate dated `now`, with a random number from the browser's crypto. */
+export function issueCertificate(now = new Date()): Certificate {
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    const chars = Array.from(bytes, (b) => ID_ALPHABET[b % ID_ALPHABET.length]).join('');
+    return {
+        id: `SN-${now.getFullYear()}-${chars.slice(0, 4)}-${chars.slice(4)}`,
+        issuedAt: now.toISOString(),
+    };
+}
 
 const isOneOf = <T extends string>(options: readonly T[], value: unknown): value is T =>
     typeof value === 'string' && (options as readonly string[]).includes(value);
@@ -41,6 +80,9 @@ function parse(data: unknown): Progress {
                 list(stored.favouriteNotes).filter((v): v is string => typeof v === 'string'),
             ),
         ],
+        challengeDone: stored.challengeDone === true,
+        certificate: parseCertificate(stored.certificate),
+        finaleDone: stored.finaleDone === true,
     };
 }
 

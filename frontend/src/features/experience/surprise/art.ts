@@ -1,4 +1,5 @@
 import type { StickerId } from '../../../content/ids';
+import { downloadBlob } from '../../../lib/download';
 
 /**
  * Original artwork for the Surprise Room, drawn in code.
@@ -202,15 +203,7 @@ function createCanvas(width: number, height: number) {
 export async function downloadCanvas(canvas: HTMLCanvasElement, filename: string) {
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('Could not create the image');
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    // Give the browser a moment to start the download before freeing the memory.
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadBlob(blob, filename);
 }
 
 /** Splits text into lines that fit `maxWidth` at the context's current font. */

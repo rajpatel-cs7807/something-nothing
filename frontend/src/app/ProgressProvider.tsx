@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
 import type { ChapterId, MoodId } from '../content/ids';
-import { loadProgress, saveProgress, type Progress } from '../lib/progress';
+import { issueCertificate, loadProgress, saveProgress, type Progress } from '../lib/progress';
 
 interface ProgressApi {
     progress: Progress;
@@ -9,6 +9,9 @@ interface ProgressApi {
     completeChapter: (id: ChapterId) => void;
     setMood: (mood: MoodId) => void;
     toggleFavouriteNote: (noteId: string) => void;
+    /** Marks the challenge done and issues the certificate, if it hasn't been already. */
+    completeChallenge: () => void;
+    finishFinale: () => void;
 }
 
 const ProgressContext = createContext<ProgressApi | null>(null);
@@ -37,6 +40,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
                         ? p.favouriteNotes.filter((id) => id !== noteId)
                         : [...p.favouriteNotes, noteId],
                 })),
+            completeChallenge: () =>
+                update((p) => ({
+                    challengeDone: true,
+                    certificate: p.certificate ?? issueCertificate(),
+                })),
+            finishFinale: () => update(() => ({ finaleDone: true })),
         }),
         [progress, update],
     );

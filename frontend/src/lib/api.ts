@@ -46,6 +46,13 @@ export async function getJson<T>(
     return parse(await response.json());
 }
 
+/** The session endpoint always issues a CSRF cookie; ask it for one if there's none yet. */
+async function ensureCsrfCookie() {
+    if (!readCookie(CSRF_COOKIE)) {
+        await fetch('/api/auth/session', { credentials: 'same-origin' });
+    }
+}
+
 /**
  * POST JSON with the CSRF token the backend expects (cookie-to-header pattern).
  * If the token cookie is missing (first visit, cleared cookies), it is fetched
@@ -54,9 +61,7 @@ export async function getJson<T>(
  * Resolves with the raw `Response` for any HTTP status; rejects only on network errors.
  */
 export async function postJson(path: string, body?: unknown): Promise<Response> {
-    if (!readCookie(CSRF_COOKIE)) {
-        await fetch('/api/auth/session', { credentials: 'same-origin' });
-    }
+    await ensureCsrfCookie();
 
     return fetch(path, {
         method: 'POST',
@@ -67,5 +72,48 @@ export async function postJson(path: string, body?: unknown): Promise<Response> 
             [CSRF_HEADER]: readCookie(CSRF_COOKIE) ?? '',
         },
         body: body === undefined ? undefined : JSON.stringify(body),
+    });
+}
+
+export interface UploadResult {
+    status: number;
+    /** The parsed JSON body, or null if there wasn't one. */
+    body: unknown;
+}
+
+/**
+ * POST a form (multipart) with the CSRF header, reporting upload progress as
+ * a fraction from 0 to 1. Uses XMLHttpRequest because `fetch` can't report
+ * upload progress.
+ *
+ * Resolves with the status for any HTTP response; rejects only on network errors.
+ */
+export async function postForm(
+    path: string,
+    form: FormData,
+    onProgress?: (fraction: number) => void,
+): Promise<UploadResult> {
+    await ensureCsrfCookie();
+
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', path);
+        xhr.withCredentials = true;
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.setRequestHeader(CSRF_HEADER, readCookie(CSRF_COOKIE) ?? '');
+        xhr.upload.onprogress = (event) => {
+            if (event.lengthComputable) onProgress?.(event.loaded / event.total);
+        };
+        xhr.onload = () => {
+            let body: unknown = null;
+            try {
+                body = xhr.responseText ? JSON.parse(xhr.responseText) : null;
+            } catch {
+                // Not JSON (e.g. a proxy error page): the status is what matters.
+            }
+            resolve({ status: xhr.status, body });
+        };
+        xhr.onerror = () => reject(new Error(`POST ${path} failed: network error`));
+        xhr.send(form);
     });
 }
