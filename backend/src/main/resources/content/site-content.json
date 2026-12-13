@@ -45,7 +45,7 @@
             "eyebrow": "Welcome in",
             "greeting": "Hello, {name}.",
             "lines": [
-                "This little corner of the internet is yours for a while.",
+                "Everything past this door is yours for a while.",
                 "Wander, click things, take your time. Nothing here is graded."
             ],
             "enter": "Enter",
@@ -70,7 +70,7 @@
             "number": 1,
             "navLabel": "Your Space",
             "title": "A Little Space for You",
-            "summary": "A small corner of the internet, put together with you in mind. Take your time."
+            "summary": "Where it all starts. Settle in: nothing here is in a hurry."
         },
         {
             "id": "happiness",
@@ -128,7 +128,7 @@
             {
                 "id": "browsing",
                 "label": "Just browsing",
-                "response": "Browse away. No pop-ups, no newsletter, no cookies. Well, one. For the login."
+                "response": "Browse away. No pop-ups, no newsletter, no cookies. Well, two. Strictly for the login."
             },
             {
                 "id": "surprise",
@@ -841,7 +841,7 @@
         },
         "playlist": {
             "title": "A playlist",
-            "description": "A soundtrack for this corner of the internet.",
+            "description": "A soundtrack for wandering around this site.",
             "url": "",
             "placeholder": "Still being put together. Good playlists take time.",
             "open": "Open the playlist"
@@ -980,7 +980,7 @@
             "eyebrow": "The afterparty",
             "title": "Say something, if you like",
             "invite": "If you'd like, leave a little voice note. It can be a review, a hello, a complaint about the games, or absolutely anything. No pressure.",
-            "privacy": "Only the person who made this site can listen to it. It is stored privately on this site's server, never shared, and deleted automatically after {days} days. Nothing is recorded until you press the button, and nothing is sent until you say so.",
+            "privacy": "Only the person who made this site can listen to it. It is kept privately, never shared, and deleted automatically after {days} days. Nothing is recorded until you press the button, and nothing is sent until you say so.",
             "notConfigured": "Sending is not set up on this site yet, so nothing will leave your device. You can still record and listen back; the recording disappears when you leave this page.",
             "configFailed": "Sending is not available right now. You can still record and listen back; the recording disappears when you leave this page.",
             "limit": "Up to {minutes} minutes.",
@@ -1007,7 +1007,7 @@
         },
         "closing": {
             "sent": "Voice note sent. Thank you.",
-            "text": "I hope this little corner of the internet made your day a little brighter. That's all. Take care of yourself.",
+            "text": "And that is the end of something that was supposedly nothing. Thank you for staying for the credits.",
             "again": "See the certificate again",
             "toSite": "Back to the chapters"
         }
