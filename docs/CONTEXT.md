@@ -43,20 +43,23 @@ warm, witty, playful and polished.
 | 03 | Six chapters + progress | ✅ Done |
 | 04 | Five more Fun Zone games + mystery gift | ✅ Done |
 | 05 | Final challenge, certificate PDF, voice-note afterparty | ✅ Done |
-| 06 | Cloud voice storage, owner admin, security hardening | ⏳ Next |
-| 07 | Polish, performance, accessibility, QA | |
+| 06 | Cloud voice storage, owner admin, security hardening, Docker | ✅ Done |
+| 07 | Polish, performance, accessibility, QA | ⏳ Next |
 | 08 | Final review + README | |
 
 ## Open items
 
-- Hosting provider: the default is a single Docker container plus a private
-  S3-compatible bucket (ADR-007). It needs confirming before Phase 06.
+- Hosting: two containers via `docker-compose.yml` (ADR-017), behind an HTTPS proxy, with
+  voice notes in a private S3-compatible bucket (ADR-016). Which host and bucket are used
+  is still the creator's choice. Behind any proxy other than the bundled nginx, check that
+  client addresses reach the backend correctly (`docs/SECURITY.md`).
 - The playlist link in the Surprise Room is a placeholder until the creator supplies one.
   Set `surprise.playlist.url` (HTTPS only) in `site-content.json`.
 - The Mini Cinema has no video clips: none were supplied, so it uses original
   animated-typography scenes only (ADR-011). Real clips can be added later if provided.
-- Voice notes are off until `VOICE_NOTES_DIR` is set (ADR-014). Until the Phase 06 admin
-  page exists, the owner reviews and deletes recordings straight from that folder.
+- Voice notes are off until `VOICE_NOTES_DIR` or `VOICE_NOTES_S3_BUCKET` is set, and `/admin`
+  stays shut until `OWNER_USERNAME` / `OWNER_PASSWORD_HASH` are set. Both are the creator's to
+  fill in.
 - Visitor login: `VISITOR_USERNAME` / `VISITOR_PASSWORD_HASH` live in `.env` (not committed). The
   password must equal `login.secretWord` in `frontend/src/content/public.ts`. Default plan:
   username = her first name, password = "something". See ADR-009 for what the gate protects.

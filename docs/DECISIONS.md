@@ -279,7 +279,7 @@ would need font subsetting (fontkit, about 200 KB more) for little gain on paper
 ## ADR-014: Voice notes are stored in a private local folder
 
 - **Date:** 2026-12-13
-- **Status:** Accepted (cloud storage and the owner admin page follow in Phase 06)
+- **Status:** Accepted (extended by ADR-015 and ADR-016)
 
 **Decision:**
 - `POST /api/voice-notes` stores recordings in the folder named by `VOICE_NOTES_DIR`.
@@ -309,6 +309,113 @@ would need font subsetting (fontkit, about 200 KB more) for little gain on paper
   - recording stops if the tab is hidden
   - sending needs a second, explicit confirmation
 
-**Deletion until Phase 06:** the owner deletes `<id>.*` files from `VOICE_NOTES_DIR`.
-Phase 06 adds an owner-only admin page with play and delete.
+**Deletion:** the owner deletes notes from `/admin` (ADR-015). See `SECURITY.md` for every
+other way to delete them.
 
+
+---
+
+## ADR-015: The owner is a separate account with its own role
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+
+**Decision:**
+- The owner logs in at `/admin` with `OWNER_USERNAME` / `OWNER_PASSWORD_HASH`. It is a
+  second account, not an upgraded visitor.
+- Roles are kept apart: the visitor can use `/api/**` except `/api/admin/**`, and the owner
+  can use only `/api/admin/**`.
+- The owner login has its own authentication manager and a stricter, separate rate limit
+  (5 failures per 15 minutes).
+- The owner password is case-sensitive, at least 12 characters, and checked exactly as
+  typed.
+- The owner is optional: with neither variable set, `/admin` always refuses.
+- The admin page can list, play and delete voice notes, and nothing else.
+
+**Why:**
+- The visitor password is deliberately guessable (ADR-009), so it must never unlock
+  recordings.
+- Separate managers mean a visitor credential can't be tried against the owner login, or
+  the reverse.
+- The page is the smallest thing that makes "the owner can review and delete" real.
+  Content editing stays in the JSON file (ADR-006).
+
+---
+
+## ADR-016: Production voice notes go to a private S3-compatible bucket
+
+- **Date:** 2026-12-13
+- **Status:** Accepted (extends ADR-014)
+
+**Decision:**
+- `VOICE_NOTES_S3_*` stores recordings in an S3-compatible bucket: Cloudflare R2, AWS S3,
+  or anything with the S3 API. Each note is two objects, `<prefix><id>.<ext>` and
+  `<prefix><id>.json`.
+- The local folder (`VOICE_NOTES_DIR`) stays for development and single-server hosting.
+- Setting both is refused at startup, so it's never unclear where recordings went.
+- The AWS SDK uses its small URL-connection HTTP client. The Apache and Netty clients are
+  left out.
+
+**Least privilege:**
+- The bucket has no public access and no public domain.
+- The app's key is scoped to that one bucket with object read and write only. It can't
+  list other buckets or change settings.
+- The app never hands out object URLs, signed or not. Audio is streamed through
+  `/api/admin` to a logged-in owner.
+
+**Why:** Container filesystems are temporary on most hosts. A bucket survives redeploys,
+costs nothing at this size, and keeps recordings off the web server.
+
+---
+
+## ADR-017: Two containers: nginx for the frontend, Spring Boot for the API
+
+- **Date:** 2026-12-13
+- **Status:** Accepted (amends ADR-005's "the backend serves the frontend")
+
+**Decision:**
+- `frontend/Dockerfile` builds the app and serves it with unprivileged nginx. nginx also
+  proxies `/api` and `/actuator/health` to the backend.
+- `backend/Dockerfile` is the API alone, on a JRE.
+- `docker-compose.yml` runs both. Only the frontend port is published.
+- nginx sends the same security headers as the backend (CSP and the rest). It caches the
+  hashed `/assets` for a year and revalidates the app shell on every visit.
+- nginx overwrites `X-Forwarded-For` with the real client address, and the backend runs
+  with `FORWARD_HEADERS_STRATEGY=framework`, so login rate limits see real addresses and
+  can't be dodged with a forged header.
+- The backend can still serve a built frontend itself (`FrontendConfig`). That covers a
+  one-process deploy without Docker, if a host needs one.
+- CORS stays closed: the proxy keeps everything same-origin.
+
+**Why:**
+- Each image does one job and stays small: there's no Node in the API image and no JVM in
+  the web one.
+- A frontend-only change rebuilds only the frontend.
+- nginx is better at static files, compression and caching.
+- One origin keeps SameSite=Strict cookies and CSRF simple.
+
+---
+
+## ADR-018: Still no database, and progress stays in the browser
+
+- **Date:** 2026-12-13
+- **Status:** Accepted (confirms ADR-005)
+
+**Decision:**
+- No PostgreSQL, Redis or any other database, in the code or in Docker Compose.
+- There are no progress or certificate endpoints. Her progress, choices and certificate id
+  stay in `localStorage`.
+
+**Why:**
+- Nothing needs one:
+  - two fixed accounts, set in the environment
+  - copy in a JSON file
+  - recordings in files or a bucket, with a small JSON file each
+  - sessions in memory
+- Cross-device progress would be the only reason to store progress, and the experience is
+  made to be done in one sitting, on one device.
+- A database would add a service to run, back up and secure, and it would hold personal
+  data, all for nothing.
+
+**Revisit if:** progress must follow her between devices, or the site runs on more than one
+instance (then sessions and rate limits would need shared storage too).

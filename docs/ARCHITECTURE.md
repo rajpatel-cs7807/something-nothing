@@ -3,18 +3,24 @@
 ## Overview
 
 ```
-Browser ──HTTPS──▶ Spring Boot (single process / container)
-                    ├── serves the built React app           (production, later phase)
-                    ├── /actuator/health                     public
-                    ├── /api/auth/session · login · logout   public (CSRF-protected POSTs)
-                    ├── /api/content                         private copy (session required)
-                    ├── /api/voice, /api/admin               added in later phases
-                    └── private voice-note storage           (local folder or private bucket)
+Browser ──HTTPS──▶ (host's TLS proxy) ──▶ frontend: nginx
+                                           ├── the built React app        static, CSP + security headers
+                                           ├── /actuator/health  ─┐
+                                           └── /api/**  ──────────┴──▶ backend: Spring Boot (internal only)
+                                                                        ├── /api/auth/*     visitor login (public)
+                                                                        ├── /api/content    visitor only
+                                                                        ├── /api/voice-notes visitor only
+                                                                        ├── /api/admin/*    owner only
+                                                                        └── voice-note storage: local folder or private bucket
 ```
 
-In development, Vite (`:5173`) proxies `/api` to the backend (`:8080`), so the browser
-still sees a single origin, just like production.
-
+- **Docker Compose** runs the two containers (ADR-017). Only nginx is published.
+- **Without Docker**, the backend can serve a built frontend from the same origin too
+  (`web/FrontendConfig`: hashed assets cached for a year, the app shell revalidated,
+  unknown extension-less paths fall back to `index.html`).
+- **In development**, Vite (`:5173`) proxies `/api` to the backend (`:8080`), so the browser
+  still sees a single origin.
+- There is no database (ADR-018).
 ## Journey and routes
 
 | Route | Screen | Guard |
@@ -24,6 +30,7 @@ still sees a single origin, just like production.
 | `/hello/welcome` | Welcome animation + 3D backdrop | Session required |
 | `/space` | Main experience (`features/experience`) | Session required |
 | `/finale` | Challenge → certificate → voice note → closing (`features/finale`) | Session required; opens once all six chapters are done |
+| `/admin` | Owner's voice-note review (`features/admin`) | Its own owner login; outside the visitor guard |
 
 - The guards are React Router loaders (`features/auth/session.ts`) that ask
   `/api/auth/session`. The backend enforces the same rules on every private API, so the
@@ -43,27 +50,8 @@ still sees a single origin, just like production.
 
 ## API
 
-All endpoints except `/api/auth/*` need the session cookie. Every POST needs the
-`X-XSRF-TOKEN` header.
-
-| Method and path | Purpose |
-|---|---|
-| `GET /api/auth/session` | `{ authenticated }`; issues the CSRF cookie |
-| `POST /api/auth/login` | `{ username, password }` → 204, 401 or 429 |
-| `POST /api/auth/logout` | 204 |
-| `GET /api/content` | The private site copy |
-| `GET /api/voice-notes/config` | `{ enabled, maxSeconds, maxBytes, retentionDays }` |
-| `POST /api/voice-notes` | Multipart: `audio` + `durationSeconds` → 201 `{ id }` |
-
-Voice-note upload errors return a small JSON body `{ "error": "<code>" }`:
-
-| Status | Code | Meaning |
-|---|---|---|
-| 400 | `invalid_recording` | Bad duration or empty file |
-| 413 | `too_large` | Over the size limit |
-| 415 | `unsupported_type` | Not WebM, Ogg or MP4 audio |
-| 503 | `not_configured` | Storage isn't set up |
-| 507 | `storage_full` | The recording limit has been reached |
+Every endpoint, its role, request and responses: [API.md](API.md). Security measures,
+deletion and known limitations: [SECURITY.md](SECURITY.md).
 
 ## Frontend (`frontend/src/`)
 
@@ -78,6 +66,7 @@ Voice-note upload errors return a small JSON body `{ "error": "<code>" }`:
 | `features/experience/chapters/` | One component per chapter body: Space, Happiness, Fun, Cinema, Surprise, Note |
 | `features/experience/activities/` | The six Fun Zone games (`VibePicker`, `ThisOrThat`, `WouldYouRather`, `PersonalityQuiz`, `FortuneGenerator`, `ComplimentRoast`), registered in `FunChapter`'s `ACTIVITIES` map. Also `scoring.ts` (pure result logic) and `ChoiceButton` |
 | `features/finale/` | `FinalePage` (steps and saved progress), `Challenge`, `CertificateStep` + `CertificatePreview` (HTML likeness), `certificate.ts` (shared model), `certificatePdf.ts` (pdf-lib, lazy), `Afterparty` + `useRecorder` (MediaRecorder), `voice.ts` |
+| `features/admin/` | `AdminPage` (owner login, list with players, delete with confirmation), `adminApi.ts` (response parsing) |
 | `features/experience/surprise/` | `art.ts` (canvas drawing for the downloadable card, wallpapers and stickers), `Sticker` (matching SVG preview), `MysteryGift` (CSS 3D box puzzle) |
 | `ui/` | `Button`/`ButtonLink`, `Container`, `Eyebrow`, `Reveal`, `StatusMessage` |
 | `lib/` | `api.ts` (fetch + CSRF), `progress.ts` (localStorage + unlock rules), `random.ts` (shuffles, no-repeat `Deck`), `useFocusOn.ts`, `scroll.ts`, `device.ts`, `text.ts`, `cx.ts`, `format.ts` |
@@ -91,10 +80,21 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 | Package | What goes there |
 |---------|-----------------|
 | (root) | `BackendApplication` |
-| `config` | `SecurityConfig`: access rules, CSRF, headers (CSP, Permissions-Policy…), session strategy, visitor user |
-| `auth` | `AuthController`, `LoginAttemptLimiter`, `VisitorProperties` (validated at startup), `Credentials` (normalisation), `HashPassword` (CLI tool) |
+| `config` | `SecurityConfig`: access rules per role, CSRF, CORS (closed by default), headers (CSP, HSTS, Permissions-Policy, noindex), the two login managers (`LoginManagers`) and rate limiters |
+| `auth` | `AuthController` (visitor), `SessionLogin` (shared login steps: rate limit, check, session rotation, fresh CSRF token), `LoginAttemptLimiter`, `VisitorProperties` / `OwnerProperties` (validated at startup), `Credentials` (normalisation, quote handling), `HashPassword` (CLI tool, `--owner` for the exact-case owner password) |
+| `admin` | `OwnerAuthController` (owner session + login), `AdminVoiceNoteController` (list, stream with Range support, delete) |
 | `content` | `ContentController`: serves `resources/content/site-content.json` (parsed at startup, `no-store`) |
-| `voice` | `VoiceNoteController` (config + upload), `VoiceNoteStore` (private folder, atomic writes), `AudioType` (content type + magic-byte check), `VoiceNoteRetention` (hourly purge), `UploadLimitAdvice` |
+| `voice` | `VoiceNoteController` (config + upload), `VoiceNoteStore` with three implementations chosen by `VoiceNoteConfig`: `LocalVoiceNoteStore` (private folder, atomic writes), `S3VoiceNoteStore` (private bucket), `DisabledVoiceNoteStore`. Also `AudioType` (content type + magic-byte check), `VoiceNoteRetention` (hourly purge), `UploadLimitAdvice` |
+| `web` | `FrontendConfig`: serves a bundled frontend when there is one (not used in Docker, where nginx does it) |
+
+## Deployment files
+
+| File | What it does |
+|---|---|
+| `backend/Dockerfile` | Maven build → JRE image, non-root user (uid 10001) |
+| `frontend/Dockerfile` | Node build → unprivileged nginx. Needs the `content` build context for the type check |
+| `frontend/nginx/` | Server config (proxy, caching, SPA fallback) and the security headers |
+| `docker-compose.yml` | Both services, health checks, read-only filesystems, a `voice-notes` volume |
 
 ## Experience and progress
 
@@ -158,7 +158,7 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
   - skipped entirely for reduced motion, data saver, weak devices or no WebGL, with a
     2D SVG fallback in its place
 
-**Sizes (Phase 05 production build, gzip):**
+**Sizes (Phase 06 production build, gzip):**
 
 | Chunk | Size |
 |---|---|
@@ -168,6 +168,7 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 | Disclaimer / welcome pages | ~1 / ~2 KB |
 | Experience page (all six chapters, six games, mystery gift) | ~17 KB |
 | Finale page | ~6 KB |
+| Admin page (owner only) | ~3 KB |
 | Certificate PDF builder (pdf-lib; loaded only on Download) | ~177 KB |
 | Welcome 3D scene (lazy, capable devices only) | ~132 KB |
 | CSS | ~13 KB |
