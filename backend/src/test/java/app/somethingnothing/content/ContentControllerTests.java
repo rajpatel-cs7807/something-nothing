@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
@@ -19,11 +20,17 @@ class ContentControllerTests {
     private MockMvc mvc;
 
     @Test
-    void servesContentFileAsUncachedJson() throws Exception {
+    @WithMockUser
+    void servesContentFileAsUncachedJsonToTheVisitor() throws Exception {
         mvc.perform(get("/api/content"))
                 .andExpect(status().isOk())
-                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(header().string("Cache-Control", org.hamcrest.Matchers.containsString("no-store")))
                 .andExpect(jsonPath("$.meta.recipientName").value("Aarti"))
                 .andExpect(jsonPath("$.chapters.length()").value(6));
+    }
+
+    @Test
+    void refusesAnonymousVisitors() throws Exception {
+        mvc.perform(get("/api/content")).andExpect(status().isUnauthorized());
     }
 }

@@ -1,13 +1,42 @@
 # Base configuration. Secrets never live here: they come from environment
-# variables (see ../.env.example).
+# variables, or from a local `.env` file (see ../.env.example).
 spring:
   application:
     name: something-nothing
   main:
     banner-mode: off
+  # Local convenience: read KEY=VALUE pairs from .env (in backend/ or the repo root).
+  # Real environment variables still win. Values must not be quoted.
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+
+app:
+  visitor:
+    username: ${VISITOR_USERNAME:}
+    password-hash: ${VISITOR_PASSWORD_HASH:}
+  login:
+    # Generous on purpose: the entry screen is a puzzle and guessing is part of it.
+    max-failures: ${LOGIN_MAX_FAILURES:20}
+    failure-window: ${LOGIN_FAILURE_WINDOW:15m}
+  cookies:
+    # Keep true anywhere served over HTTPS. Set false only for plain-http local dev.
+    secure: ${COOKIE_SECURE:true}
 
 server:
   port: ${PORT:8080}
+  # Set to "framework" when running behind a reverse proxy that sets X-Forwarded-*,
+  # so rate limiting sees the real client address.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  servlet:
+    session:
+      timeout: ${SESSION_TIMEOUT:24h}
+      cookie:
+        name: sn_session
+        http-only: true
+        same-site: strict
+        secure: ${COOKIE_SECURE:true}
   # Shown to clients as plain JSON errors; never leak stack traces.
   error:
     include-stacktrace: never
@@ -25,6 +54,7 @@ management:
     health:
       access: read-only
       show-details: never
+      show-components: never
 
 logging:
   level:
