@@ -137,3 +137,50 @@ A frontend test validates the real JSON against the schema, so an editing mistak
 - Voice notes are stored in a local folder in development and in a private S3-compatible
   bucket (e.g. Cloudflare R2) in production.
 - A minimal owner-only `/admin` page lets the owner listen to and delete voice notes.
+
+---
+
+## ADR-008: Plain three.js for the 3D moments (no React Three Fiber)
+
+- **Date:** 2026-12-13
+- **Status:** Accepted (amends ADR-004)
+
+**Decision:** The welcome scene is written against plain three.js with named imports, inside
+one React component that owns the renderer and its cleanup. React Three Fiber was tried
+and removed.
+
+**Why:**
+- React Three Fiber pulls in all of three.js, so unused parts can't be stripped out of the
+  bundle. Measured on the same scene: **243 KB gzip with React Three Fiber vs 132 KB with
+  plain three.js**.
+- For a handful of animated meshes, the plain code is short and easy to follow, and it
+  needs no extra dependency.
+
+---
+
+## ADR-009: What the entry checkpoint does and doesn't protect
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+
+**Decision:**
+- One visitor credential pair is set through environment variables. Only a BCrypt hash of
+  the password is stored.
+- Input is normalised (trimmed and lower-cased) on both sides, so "Something " still counts.
+- The password clue is visible on the public entry screen, as the brief asks: the
+  highlighted letters spell it.
+
+**What this means (stated honestly):**
+- Anyone who has the link and solves the clue can get in. The gate keeps out crawlers,
+  link previews and casual visitors, but not a determined stranger who has the URL.
+- That's acceptable because the private content contains no sensitive personal facts, by
+  design: no invented memories, no photos.
+- Voice notes are the only truly private data. Playing and deleting them will sit behind a
+  **separate owner login** (Phase 06), which is never hinted anywhere.
+- Mitigations:
+  - the login is rate-limited (20 failures per 15 minutes per client address, configurable)
+  - the session cookie is HttpOnly and SameSite=Strict, and Secure in production
+  - the login is CSRF-protected and the session ID is rotated at login
+  - responses carry a strict CSP and `noindex`
+- If the creator wants a stronger gate, they can change `secretWord` to a word sent
+  privately alongside the link, and reword the clue copy. No code change is needed.

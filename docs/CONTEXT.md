@@ -39,8 +39,8 @@ warm, witty, playful and polished.
 |---|---|---|
 | 00 | Plan | ✅ Approved |
 | 01 | Foundation + design system | ✅ Done |
-| 02 | Real login (backend), disclaimer, welcome | ⏳ Next |
-| 03 | Six chapters + progress | |
+| 02 | Real login (backend), disclaimer, welcome | ✅ Done |
+| 03 | Six chapters + progress | ⏳ Next |
 | 04 | Games and interactions | |
 | 05 | Final challenge, certificate PDF, voice-note afterparty | |
 | 06 | Voice storage, admin, security hardening | |
@@ -52,5 +52,6 @@ warm, witty, playful and polished.
 - Hosting provider: the default is a single Docker container plus a private
   S3-compatible bucket (ADR-007). It needs confirming before Phase 06.
 - The playlist link in the Surprise Room is a placeholder until the creator supplies one.
-- The visitor's login credentials will be set through environment variables (Phase 02).
-  The on-page clues must match them.
+- Visitor login: `VISITOR_USERNAME` / `VISITOR_PASSWORD_HASH` live in `.env` (not committed). The
+  password must equal `login.secretWord` in `frontend/src/content/public.ts`. Default plan:
+  username = her first name, password = "something". See ADR-009 for what the gate protects.

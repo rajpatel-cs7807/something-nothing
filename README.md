@@ -9,7 +9,7 @@ except it's actually something.
 
 ```
 something-nothing/
-├── backend/     Spring Boot 4.2 (Java 25): serves private content, later login + voice notes
+├── backend/     Spring Boot 4.2 (Java 25): visitor login, private content (voice notes later)
 ├── frontend/    React 19 + TypeScript + Vite + Tailwind v4 + Motion
 ├── docs/        Context, PRD, decisions, architecture
 └── .env.example Environment variables (placeholders only)
@@ -21,6 +21,21 @@ something-nothing/
 - **Java 25+** (no Maven install needed: use the bundled `mvnw` wrapper)
 
 ## Run locally
+
+### 1. Set the visitor login (once)
+
+```bash
+cp .env.example .env
+cd backend
+./mvnw -q compile exec:java -Dexec.mainClass=app.somethingnothing.auth.HashPassword
+# type the password (it must match login.secretWord in frontend/src/content/public.ts)
+```
+
+Put the printed hash in `.env` as `VISITOR_PASSWORD_HASH`, set `VISITOR_USERNAME`, and keep
+`COOKIE_SECURE=false` for plain-http local development. The backend refuses to start
+without these.
+
+### 2. Start both apps
 
 Use two terminals.
 
@@ -35,7 +50,7 @@ npm install
 npm run dev
 ```
 
-Optional: copy `.env.example` to `.env` to change the ports or the proxy target.
+Then open http://localhost:5173. Every variable is explained in [.env.example](.env.example).
 
 ## Checks
 
