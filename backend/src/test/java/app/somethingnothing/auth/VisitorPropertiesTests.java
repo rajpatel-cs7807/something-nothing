@@ -21,6 +21,19 @@ class VisitorPropertiesTests {
     }
 
     @Test
+    void acceptsAQuotedHashFromADotEnvFile() {
+        VisitorProperties properties = new VisitorProperties("'guest'", "'" + VALID_HASH + "'");
+        assertThat(validator.validate(properties)).isEmpty();
+        assertThat(properties.passwordHash()).isEqualTo(VALID_HASH);
+        assertThat(properties.username()).isEqualTo("guest");
+    }
+
+    @Test
+    void neverPrintsTheHash() {
+        assertThat(new VisitorProperties("guest", VALID_HASH).toString()).doesNotContain(VALID_HASH);
+    }
+
+    @Test
     void rejectsMissingValues() {
         assertThat(validator.validate(new VisitorProperties("", ""))).hasSize(3);
     }

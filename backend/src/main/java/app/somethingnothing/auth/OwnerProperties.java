@@ -18,6 +18,8 @@ public record OwnerProperties(@DefaultValue("") String username, @DefaultValue("
     private static final Pattern BCRYPT = Pattern.compile("^\\$2[aby]?\\$\\d{2}\\$[./A-Za-z0-9]{53}$");
 
     public OwnerProperties {
+        username = Credentials.unquote(username);
+        passwordHash = Credentials.unquote(passwordHash);
         boolean hasUser = username != null && !username.isBlank();
         boolean hasHash = passwordHash != null && !passwordHash.isBlank();
         if (hasUser != hasHash) {

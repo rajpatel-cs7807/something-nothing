@@ -104,7 +104,7 @@ public class SecurityConfig {
                         .deleteCookies("sn_session"))
                 .headers(headers -> headers
                         // API responses are never cached. Static files set their own caching
-                        // (see StaticCacheConfig), so the blanket default is scoped to /api.
+                        // (see FrontendConfig, or nginx in Docker), so the default is scoped to /api.
                         .cacheControl(cache -> cache.disable())
                         .addHeaderWriter(new DelegatingRequestMatcherHeaderWriter(
                                 PathPatternRequestMatcher.withDefaults().matcher("/api/**"),

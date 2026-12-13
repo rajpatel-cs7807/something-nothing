@@ -23,4 +23,15 @@ public record VisitorProperties(
                 regexp = "^\\$2[aby]?\\$\\d{2}\\$[./A-Za-z0-9]{53}$",
                 message = "VISITOR_PASSWORD_HASH must be a BCrypt hash (generate one with the hash-password tool)")
         String passwordHash) {
+
+    public VisitorProperties {
+        // Validation runs on the record's fields, so it sees the unquoted values.
+        username = Credentials.unquote(username);
+        passwordHash = Credentials.unquote(passwordHash);
+    }
+
+    @Override
+    public String toString() {
+        return "VisitorProperties[username=%s, passwordHash=<hidden>]".formatted(username);
+    }
 }

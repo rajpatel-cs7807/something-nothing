@@ -27,6 +27,12 @@ class OwnerPropertiesTests {
     }
 
     @Test
+    void acceptsAQuotedHash() {
+        assertThat(new OwnerProperties("owner", "'" + HASH + "'").passwordHash()).isEqualTo(HASH);
+        assertThat(new OwnerProperties("owner", "\"" + HASH + "\"").passwordHash()).isEqualTo(HASH);
+    }
+
+    @Test
     void neverPrintsTheHash() {
         assertThat(new OwnerProperties("owner", HASH).toString()).doesNotContain(HASH);
     }

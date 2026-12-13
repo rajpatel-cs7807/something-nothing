@@ -24,4 +24,25 @@ public final class Credentials {
     public static String normalize(String value) {
         return value == null ? "" : value.strip().toLowerCase(Locale.ROOT);
     }
+
+    /**
+     * Drops one pair of matching surrounding quotes from a configured value.
+     *
+     * <p>BCrypt hashes contain {@code $}, which Docker Compose would read as a variable
+     * unless the value is single-quoted in {@code .env}. Compose strips those quotes, but
+     * Spring's own {@code .env} import keeps them, so accept the value either way.
+     */
+    public static String unquote(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.strip();
+        if (trimmed.length() >= 2) {
+            char first = trimmed.charAt(0);
+            if ((first == '\'' || first == '"') && trimmed.charAt(trimmed.length() - 1) == first) {
+                return trimmed.substring(1, trimmed.length() - 1);
+            }
+        }
+        return trimmed;
+    }
 }
