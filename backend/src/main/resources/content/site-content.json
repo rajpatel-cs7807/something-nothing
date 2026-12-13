@@ -52,6 +52,17 @@
             "skip": "Skip intro"
         }
     },
+    "ui": {
+        "continueTo": "Continue to {title}",
+        "finish": "That is the last chapter",
+        "revisit": "Done. Come back any time.",
+        "lockedLabel": "Locked",
+        "lockedBody": "Opens when you finish the chapter above. One button, no exam.",
+        "welcomeBack": "Welcome back. Pick up where you left off:",
+        "jumpTo": "Jump to {title}",
+        "progress": "{done} of {total} chapters done",
+        "allDone": "All six chapters, done. Not bad for a site called nothing."
+    },
     "chapters": [
         {
             "id": "space",
@@ -95,5 +106,287 @@
             "title": "A Little Note",
             "summary": "A short one. Promise."
         }
-    ]
+    ],
+    "space": {
+        "body": [
+            "This is a small experience made for you to enjoy at whatever pace suits you. There are six little chapters: some have things to read, some have things to play, and one has a cinema.",
+            "Nothing is timed, nothing is graded, and you can wander back whenever you like."
+        ],
+        "moodPrompt": "How are you arriving today?",
+        "moods": [
+            {
+                "id": "good",
+                "label": "Feeling good",
+                "response": "Excellent. Let us keep it that way. Proceed at your own pace."
+            },
+            {
+                "id": "break",
+                "label": "Need a little break",
+                "response": "Then consider this your break. Nothing here needs anything from you."
+            },
+            {
+                "id": "browsing",
+                "label": "Just browsing",
+                "response": "Browse away. No pop-ups, no newsletter, no cookies. Well, one. For the login."
+            },
+            {
+                "id": "surprise",
+                "label": "Ready for a surprise",
+                "response": "Bold. There are a few tucked further down. Keep scrolling."
+            }
+        ]
+    },
+    "happiness": {
+        "intro": "Official memos, issued one at a time. Keep the ones you like.",
+        "notes": [
+            {
+                "id": "rest",
+                "text": "Reminder from the department: rest counts as progress. It is in the handbook."
+            },
+            {
+                "id": "today",
+                "text": "Whatever today looked like, you got through it. That is not nothing."
+            },
+            {
+                "id": "figured",
+                "text": "Nobody has it all figured out at nineteen. The people who say they do are lying, politely."
+            },
+            {
+                "id": "song",
+                "text": "Somewhere out there, a song you have not heard yet is about to become a favourite."
+            },
+            {
+                "id": "water",
+                "text": "Drink some water. This is not a metaphor."
+            },
+            {
+                "id": "weekdays",
+                "text": "Being kind to yourself is allowed on weekdays too."
+            },
+            {
+                "id": "commute",
+                "text": "The best parts are not behind you. Most of them have not even started their commute."
+            },
+            {
+                "id": "wins",
+                "text": "Small wins are still wins. Count one from this week. Yes, that one counts."
+            },
+            {
+                "id": "space",
+                "text": "Official notice: you are allowed to take up space. Plenty of it."
+            },
+            {
+                "id": "exist",
+                "text": "In case nobody has said it today: it is good that you exist."
+            },
+            {
+                "id": "plans",
+                "text": "Plans change. People adapt. You will too, probably faster than you expect."
+            },
+            {
+                "id": "future",
+                "text": "Future you is quietly grateful for something you are doing right now."
+            },
+            {
+                "id": "hold",
+                "text": "Taking an hour off from everything is allowed. The world will hold."
+            },
+            {
+                "id": "better",
+                "text": "Unofficial finding: this website looks noticeably better with you on it."
+            }
+        ],
+        "labels": {
+            "counter": "Memo {n} of {total}",
+            "oneMore": "One more",
+            "shuffle": "Shuffle",
+            "save": "Keep this one",
+            "saved": "Kept",
+            "showSaved": "Your kept memos ({count})",
+            "hideSaved": "Hide kept memos",
+            "noneSaved": "Nothing kept yet. The memos are trying not to take it personally.",
+            "stamp": "Approved"
+        }
+    },
+    "fun": {
+        "intro": "Short games with nothing at stake. Play one, play all, or skip ahead. No scores are kept, except by you.",
+        "activities": [
+            {
+                "id": "vibe",
+                "title": "Pick your vibe",
+                "description": "Choose a setting for the rest of today. Results are official-ish."
+            }
+        ],
+        "vibe": {
+            "prompt": "Pick the vibe for the rest of your day:",
+            "options": [
+                {
+                    "id": "soft",
+                    "label": "Soft and slow",
+                    "result": "Forecast: blankets, a warm drink and zero urgency. Highly recommended by the department."
+                },
+                {
+                    "id": "main",
+                    "label": "Main character",
+                    "result": "Forecast: dramatic window-gazing, a good soundtrack and at least one excellent outfit decision."
+                },
+                {
+                    "id": "unstoppable",
+                    "label": "Quietly unstoppable",
+                    "result": "Forecast: you get one annoying thing done and then refuse to elaborate."
+                },
+                {
+                    "id": "snacks",
+                    "label": "Snack-based",
+                    "result": "Forecast: decisions made primarily on the basis of what is in the kitchen. Respect."
+                },
+                {
+                    "id": "chaos",
+                    "label": "Chaotic good",
+                    "result": "Forecast: plans change three times and somehow it all works out anyway."
+                },
+                {
+                    "id": "dnd",
+                    "label": "Do not disturb",
+                    "result": "Forecast: phone face-down, world on mute. Messages will still be there later."
+                }
+            ],
+            "again": "Pick another"
+        }
+    },
+    "cinema": {
+        "intro": "Three short features, made specially for this room. Press play when the lights are down.",
+        "scenes": [
+            {
+                "id": "briefing",
+                "title": "The Morning Briefing",
+                "runtime": "0:18",
+                "frames": [
+                    "6:58 AM.",
+                    "The alarm has been snoozed.",
+                    "Twice.",
+                    "A bold start to the day.",
+                    "Weather forecast: a mild chance of greatness.",
+                    "Proceed."
+                ]
+            },
+            {
+                "id": "nothing",
+                "title": "A Documentary About Nothing",
+                "runtime": "0:18",
+                "frames": [
+                    "In a world",
+                    "where most things are something,",
+                    "one website dared to be",
+                    "nothing.",
+                    "Well.",
+                    "Almost nothing."
+                ]
+            },
+            {
+                "id": "house",
+                "title": "Live From the House",
+                "runtime": "0:18",
+                "frames": [
+                    "Day 1 in the house.",
+                    "The housemates have received a task:",
+                    "be nice to the one person watching.",
+                    "Task status: completed.",
+                    "No nominations this week.",
+                    "Everyone is safe."
+                ]
+            }
+        ],
+        "labels": {
+            "play": "Play",
+            "pause": "Pause",
+            "replay": "Watch again",
+            "nowShowing": "Now showing",
+            "transcript": "Show transcript",
+            "hideTranscript": "Hide transcript",
+            "ended": "The end. Popcorn optional."
+        }
+    },
+    "surprise": {
+        "intro": "A few small things to open, download and keep. No wrapping paper to clean up.",
+        "card": {
+            "title": "A card, for no reason",
+            "front": "A card for no particular reason.",
+            "back": "Not a birthday. Not a holiday. Not an anniversary of anything. Just a card to say: hope you are doing well. It also works on other days.",
+            "flip": "Open the card",
+            "flipBack": "Close the card",
+            "save": "Save as image"
+        },
+        "wallpaper": {
+            "title": "A wallpaper",
+            "description": "For your phone or your laptop. Something nice to look at between notifications.",
+            "text": "something, not nothing.",
+            "phone": "Phone wallpaper",
+            "desktop": "Desktop wallpaper"
+        },
+        "stickers": {
+            "title": "A sticker pack",
+            "description": "Six originals. Tap one to save it as an image with a transparent background.",
+            "items": [
+                {
+                    "id": "main",
+                    "lines": [
+                        "Main",
+                        "character"
+                    ]
+                },
+                {
+                    "id": "unbothered",
+                    "lines": [
+                        "Unbothered"
+                    ]
+                },
+                {
+                    "id": "delightful",
+                    "lines": [
+                        "Certified",
+                        "delightful"
+                    ]
+                },
+                {
+                    "id": "ooo",
+                    "lines": [
+                        "Out of office",
+                        "(emotionally)"
+                    ]
+                },
+                {
+                    "id": "snack",
+                    "lines": [
+                        "Snack",
+                        "break?"
+                    ]
+                },
+                {
+                    "id": "something",
+                    "lines": [
+                        "Something,",
+                        "not nothing"
+                    ]
+                }
+            ],
+            "download": "Save {name}"
+        },
+        "playlist": {
+            "title": "A playlist",
+            "description": "A soundtrack for this corner of the internet.",
+            "url": "",
+            "placeholder": "Still being put together. Good playlists take time.",
+            "open": "Open the playlist"
+        }
+    },
+    "note": {
+        "greeting": "Hi.",
+        "paragraphs": [
+            "I am not great at saying things like this, so I will keep it short.",
+            "I hope this made you smile at least once, even if it was at the unnecessary animations.",
+            "Thanks for being you. That is it. That is the note."
+        ],
+        "signoff": "Take care,"
+    }
 }
