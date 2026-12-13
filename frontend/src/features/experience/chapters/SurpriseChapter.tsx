@@ -11,6 +11,7 @@ import {
     renderWallpaper,
     type WallpaperSize,
 } from '../surprise/art';
+import { MysteryGift } from '../surprise/MysteryGift';
 import { Sticker } from '../surprise/Sticker';
 
 /** Friendly file names: lowercase, dashes, no surprises. */
@@ -59,11 +60,17 @@ export function SurpriseChapter() {
                 <WallpaperGift exporter={exporter} />
                 <StickerGift exporter={exporter} />
                 <PlaylistGift />
+                <GiftTile
+                    title={surprise.mystery.title}
+                    description={surprise.mystery.description}
+                    className="lg:col-span-2"
+                >
+                    <MysteryGift />
+                </GiftTile>
             </div>
 
             <p role="alert" className="mt-4 min-h-6 text-sm text-berry-deep">
-                {exporter.failed &&
-                    'That image refused to be made. Try again, or try another browser.'}
+                {exporter.failed && surprise.exportFailed}
             </p>
         </div>
     );
