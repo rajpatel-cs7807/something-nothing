@@ -23,7 +23,11 @@ export const adminCopy = {
     retry: 'Try again',
     /** `{storage}` and `{days}` are filled in. */
     summary: 'Storage: {storage}. Recordings are deleted automatically after {days} days.',
-    storageNames: { local: 'private local folder', s3: 'private bucket', none: 'not configured' },
+    storageNames: {
+        local: 'private local folder',
+        imagekit: 'private ImageKit folder',
+        none: 'not configured',
+    },
     notConfigured:
         'Voice-note storage isn’t configured, so nothing can be received. See .env.example.',
     empty: 'No voice notes yet.',

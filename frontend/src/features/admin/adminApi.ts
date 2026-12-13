@@ -10,7 +10,7 @@ export interface AdminVoiceNote {
 }
 
 export interface AdminOverview {
-    storage: 'local' | 's3' | 'none';
+    storage: 'local' | 'imagekit' | 'none';
     retentionDays: number;
     notes: AdminVoiceNote[];
 }
@@ -43,7 +43,7 @@ function parseNote(data: unknown): AdminVoiceNote {
 export function parseOverview(data: unknown): AdminOverview {
     const d = (data ?? {}) as Record<string, unknown>;
     if (
-        (d.storage !== 'local' && d.storage !== 's3' && d.storage !== 'none') ||
+        (d.storage !== 'local' && d.storage !== 'imagekit' && d.storage !== 'none') ||
         !isNumber(d.retentionDays) ||
         !Array.isArray(d.notes)
     ) {

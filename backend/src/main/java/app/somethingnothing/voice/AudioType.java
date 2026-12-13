@@ -43,6 +43,11 @@ public enum AudioType {
         return Arrays.stream(values()).filter(type -> type.mimeType.equals(base)).findFirst();
     }
 
+    /** Matches a stored file's extension, e.g. {@code webm}. */
+    public static Optional<AudioType> fromExtension(String extension) {
+        return Arrays.stream(values()).filter(type -> type.extension.equalsIgnoreCase(extension)).findFirst();
+    }
+
     /** True if {@code head} (the first bytes of the file) looks like this container. */
     public boolean matches(byte[] head) {
         return switch (this) {

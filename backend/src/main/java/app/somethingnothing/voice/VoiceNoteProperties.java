@@ -11,13 +11,14 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 /**
  * Settings for optional voice notes ({@code app.voice-notes.*}).
  *
  * <p>Storage is chosen by what's configured:
  * <ul>
- *   <li>{@code s3.bucket} set: a private S3-compatible bucket (production)</li>
+ *   <li>{@code imagekit.private-key} set: private files in an ImageKit folder (production)</li>
  *   <li>otherwise {@code dir} set: a private local folder (development)</li>
  *   <li>neither: voice notes are off. The site still lets her record and listen back
  *       locally, but says that sending isn't set up.</li>
@@ -25,7 +26,7 @@ import jakarta.validation.constraints.NotNull;
  * Setting both is refused at startup, so it's never unclear where recordings go.
  *
  * @param dir        local folder; keep it outside any web-served folder
- * @param s3         bucket settings
+ * @param imagekit   ImageKit settings
  * @param retention  how long a recording is kept before it is deleted automatically
  * @param maxSize    largest accepted recording
  * @param maxSeconds longest accepted recording; the recorder stops itself at this point
@@ -35,54 +36,48 @@ import jakarta.validation.constraints.NotNull;
 @ConfigurationProperties("app.voice-notes")
 public record VoiceNoteProperties(
         @DefaultValue("") String dir,
-        @DefaultValue @Valid S3 s3,
+        @DefaultValue @Valid ImageKit imagekit,
         @DefaultValue("60d") @NotNull Duration retention,
         @DefaultValue("5MB") @NotNull DataSize maxSize,
         @DefaultValue("120") @Min(5) @Max(600) int maxSeconds,
         @DefaultValue("20") @Min(1) int maxCount) {
 
     public VoiceNoteProperties {
-        if (!isBlank(dir) && s3 != null && s3.configured()) {
+        if (!isBlank(dir) && imagekit != null && imagekit.configured()) {
             throw new IllegalArgumentException(
-                    "Set either VOICE_NOTES_DIR or VOICE_NOTES_S3_BUCKET, not both");
+                    "Set either VOICE_NOTES_DIR or VOICE_NOTES_IMAGEKIT_PRIVATE_KEY, not both");
         }
     }
 
     /**
-     * A private S3-compatible bucket.
+     * ImageKit (https://imagekit.io). Recordings are uploaded as private files.
      *
-     * @param bucket          bucket name; blank means "not using S3"
-     * @param endpoint        e.g. {@code https://<account>.r2.cloudflarestorage.com}; blank for AWS
-     * @param region          {@code auto} for R2
-     * @param accessKeyId     leave blank to use the standard AWS credential chain
-     * @param secretAccessKey see {@code accessKeyId}
-     * @param prefix          folder-like prefix for all keys
+     * @param privateKey the account's private API key; blank means "not using ImageKit"
+     * @param folder     media library folder for the recordings, e.g. {@code /something-nothing/voice-notes}
      */
-    public record S3(
-            @DefaultValue("") String bucket,
-            @DefaultValue("") String endpoint,
-            @DefaultValue("auto") String region,
-            @DefaultValue("") String accessKeyId,
-            @DefaultValue("") String secretAccessKey,
-            @DefaultValue("voice-notes/") String prefix) {
+    public record ImageKit(
+            @DefaultValue("") String privateKey,
+            @DefaultValue("/something-nothing/voice-notes")
+            @Pattern(regexp = "^/[A-Za-z0-9_/-]*$", message = "VOICE_NOTES_IMAGEKIT_FOLDER must look like /a/b")
+            String folder) {
 
         public boolean configured() {
-            return !isBlank(bucket);
+            return !isBlank(privateKey);
         }
 
         @Override
         public String toString() {
-            // Never print the secret, even in a debug dump of the configuration.
-            return "S3[bucket=%s, endpoint=%s, region=%s, prefix=%s]".formatted(bucket, endpoint, region, prefix);
+            // Never print the key, even in a debug dump of the configuration.
+            return "ImageKit[folder=%s, privateKey=<hidden>]".formatted(folder);
         }
     }
 
     /** Which storage is in use. */
-    public enum Storage { NONE, LOCAL, S3 }
+    public enum Storage { NONE, LOCAL, IMAGEKIT }
 
     public Storage storage() {
-        if (s3 != null && s3.configured()) {
-            return Storage.S3;
+        if (imagekit != null && imagekit.configured()) {
+            return Storage.IMAGEKIT;
         }
         return isBlank(dir) ? Storage.NONE : Storage.LOCAL;
     }

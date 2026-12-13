@@ -7,11 +7,9 @@ import java.util.Optional;
 
 /**
  * Where voice notes live. Implementations: {@link LocalVoiceNoteStore} (a private
- * folder), {@link S3VoiceNoteStore} (a private bucket) and {@link DisabledVoiceNoteStore}.
- *
- * <p>Each note is two objects: the audio ({@code <id>.<ext>}) and its details
- * ({@code <id>.json}). The details are written last, so a note only "exists" once it's
- * complete.
+ * folder), {@link ImageKitVoiceNoteStore} (private ImageKit files) and
+ * {@link DisabledVoiceNoteStore}. Each implementation describes how it keeps a note's
+ * details next to its audio.
  */
 public interface VoiceNoteStore {
 

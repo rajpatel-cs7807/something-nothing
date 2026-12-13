@@ -37,18 +37,14 @@ app:
   cors:
     # Comma-separated. Empty (the default) refuses every cross-origin request.
     allowed-origins: ${CORS_ALLOWED_ORIGINS:}
-  # Optional voice notes. Off unless VOICE_NOTES_DIR is set (see .env.example).
+  # Optional voice notes. Off unless VOICE_NOTES_DIR or VOICE_NOTES_IMAGEKIT_PRIVATE_KEY is set.
   voice-notes:
     # Local folder (development) ...
     dir: ${VOICE_NOTES_DIR:}
-    # ... or a private S3-compatible bucket (production). Set one or the other.
-    s3:
-      bucket: ${VOICE_NOTES_S3_BUCKET:}
-      endpoint: ${VOICE_NOTES_S3_ENDPOINT:}
-      region: ${VOICE_NOTES_S3_REGION:auto}
-      access-key-id: ${VOICE_NOTES_S3_ACCESS_KEY_ID:}
-      secret-access-key: ${VOICE_NOTES_S3_SECRET_ACCESS_KEY:}
-      prefix: ${VOICE_NOTES_S3_PREFIX:voice-notes/}
+    # ... or private files in ImageKit (production). Set one or the other.
+    imagekit:
+      private-key: ${VOICE_NOTES_IMAGEKIT_PRIVATE_KEY:}
+      folder: ${VOICE_NOTES_IMAGEKIT_FOLDER:/something-nothing/voice-notes}
     retention: ${VOICE_NOTES_RETENTION:60d}
     max-size: ${VOICE_NOTES_MAX_SIZE:5MB}
     max-seconds: ${VOICE_NOTES_MAX_SECONDS:120}

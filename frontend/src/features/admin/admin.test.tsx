@@ -153,6 +153,8 @@ describe('parseOverview', () => {
         expect(() =>
             parseOverview({ storage: 'local', retentionDays: 60, notes: [{ id: 1 }] }),
         ).toThrow();
-        expect(parseOverview({ storage: 's3', retentionDays: 30, notes: [] }).storage).toBe('s3');
+        expect(parseOverview({ storage: 'imagekit', retentionDays: 30, notes: [] }).storage).toBe(
+            'imagekit',
+        );
     });
 });
