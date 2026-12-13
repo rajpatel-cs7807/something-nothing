@@ -1,12 +1,19 @@
 import '@testing-library/jest-dom/vitest';
 
 import { cleanup } from '@testing-library/react';
+import { MotionGlobalConfig } from 'motion/react';
 import { afterEach, vi } from 'vitest';
+
+// Animations complete instantly in tests: we test behaviour, not easing curves.
+MotionGlobalConfig.skipAnimations = true;
 
 afterEach(() => {
     cleanup();
     localStorage.clear();
 });
+
+// jsdom has no layout, so scrolling is a no-op we can observe.
+Element.prototype.scrollIntoView = vi.fn();
 
 // jsdom lacks these browser APIs; Motion's in-view and scroll helpers use them.
 class MockIntersectionObserver {

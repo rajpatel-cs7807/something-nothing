@@ -61,6 +61,7 @@
         color-scheme: light;
         -webkit-text-size-adjust: 100%;
         scroll-padding-top: 5rem; /* keeps anchored headings clear of the sticky header */
+        scroll-behavior: smooth; /* chapter links; turned off for reduced motion below */
     }
 
     body {
