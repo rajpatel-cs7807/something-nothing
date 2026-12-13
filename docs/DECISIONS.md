@@ -69,6 +69,8 @@ content that updates remotely. Then add `backend/`, or use a hosted service.
 - **React Router** for routes.
 - **zod** for validating the content file.
 - React Three Fiber is used only for two moments (the welcome and the mystery gift).
+  Later revised: plain three.js for the welcome (ADR-008), and CSS 3D for the mystery
+  gift (ADR-012).
   Each one is lazy-loaded and has a 2D fallback.
 - No GSAP and no Lenis.
 
@@ -222,4 +224,26 @@ and saved as PNG files.
 - Phase 04 is dedicated to games, and building them there keeps each phase reviewable.
 - No video clips were supplied, and copyrighted media is off the table. Clips can be added
   later if the creator provides their own.
+
+---
+
+## ADR-012: The mystery gift is CSS 3D, not WebGL
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+
+**Context:** ADR-004 named the mystery gift as the second 3D moment, alongside the welcome
+scene.
+
+**Decision:** The gift is a box built from CSS 3D transforms (`preserve-3d`, four sides and
+a lid), animated with Motion. three.js is still used only for the welcome scene.
+
+**Why:**
+- The puzzle depends on reading text printed on the box. CSS keeps that text sharp, and it
+  can be selected and translated.
+- No WebGL means no extra download (about 130 KB gzip for three.js), no fallback path and
+  no GPU cost.
+- Every action is a real button, so keyboard and screen-reader use is simple. The box
+  itself is decorative and a live region reads out the side that is showing.
+- Reduced motion is handled by the global `MotionConfig`.
 

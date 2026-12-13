@@ -41,8 +41,8 @@ warm, witty, playful and polished.
 | 01 | Foundation + design system | ✅ Done |
 | 02 | Real login (backend), disclaimer, welcome | ✅ Done |
 | 03 | Six chapters + progress | ✅ Done |
-| 04 | Five more Fun Zone games + mystery gift | ⏳ Next |
-| 05 | Final challenge, certificate PDF, voice-note afterparty | |
+| 04 | Five more Fun Zone games + mystery gift | ✅ Done |
+| 05 | Final challenge, certificate PDF, voice-note afterparty | ⏳ Next |
 | 06 | Voice storage, admin, security hardening | |
 | 07 | Polish, performance, accessibility, QA | |
 | 08 | Final review + README | |

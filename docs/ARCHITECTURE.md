@@ -51,10 +51,10 @@ still sees a single origin, just like production.
 | `features/intro/` | Disclaimer, welcome, `PaperScene` (three.js) + `WelcomeBackdrop` (2D fallback) |
 | `features/experience/` | `ExperiencePage` (one scrolling page), `ExperienceHeader` (nav + progress), `ChapterSection` (locked / open / done shell) |
 | `features/experience/chapters/` | One component per chapter body: Space, Happiness, Fun, Cinema, Surprise, Note |
-| `features/experience/activities/` | Fun Zone activities (`VibePicker` so far), registered in `FunChapter`'s `ACTIVITIES` map |
-| `features/experience/surprise/` | `art.ts` (canvas drawing for the downloadable card, wallpapers and stickers), `Sticker` (matching SVG preview) |
+| `features/experience/activities/` | The six Fun Zone games (`VibePicker`, `ThisOrThat`, `WouldYouRather`, `PersonalityQuiz`, `FortuneGenerator`, `ComplimentRoast`), registered in `FunChapter`'s `ACTIVITIES` map. Also `scoring.ts` (pure result logic) and `ChoiceButton` |
+| `features/experience/surprise/` | `art.ts` (canvas drawing for the downloadable card, wallpapers and stickers), `Sticker` (matching SVG preview), `MysteryGift` (CSS 3D box puzzle) |
 | `ui/` | `Button`/`ButtonLink`, `Container`, `Eyebrow`, `Reveal`, `StatusMessage` |
-| `lib/` | `api.ts` (fetch + CSRF), `progress.ts` (localStorage + unlock rules), `random.ts` (shuffles), `scroll.ts`, `device.ts`, `text.ts`, `cx.ts`, `format.ts` |
+| `lib/` | `api.ts` (fetch + CSRF), `progress.ts` (localStorage + unlock rules), `random.ts` (shuffles, no-repeat `Deck`), `useFocusOn.ts`, `scroll.ts`, `device.ts`, `text.ts`, `cx.ts`, `format.ts` |
 | `styles/index.css` | Tailwind import, design tokens, keyframes, base styles, paper grain, reduced motion |
 | `test/` | Setup, `renderRoute`, `mockApi` (an in-memory fake backend) |
 
@@ -86,6 +86,24 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 - The Surprise Room's downloads are drawn on a `<canvas>` in the browser (ADR-010).
   No server or third-party service is involved.
 
+### Fun Zone and mystery gift
+
+- **The game shelf** follows the WAI-ARIA tabs pattern (the arrow keys, Home and End move
+  between games).
+  - Hidden games stay mounted, so switching tabs never loses a game in progress.
+  - Game state is local React state and isn't saved; replaying is always one button away.
+- **Randomness:**
+  - Fortunes and compliments/roasts are dealt from a shuffled `Deck`: no repeats until
+    every item has come up, and never the same one twice in a row.
+  - Scoring lives in pure functions (`scoring.ts`) with unit tests. Quiz ties go to the
+    most recent of the tied answers.
+- **Focus:** when a game moves to a new screen (summary, result, next question), focus
+  moves to its heading (`useFocusOn`). Choice buttons that stay in place keep focus.
+- **The mystery gift** is a CSS 3D box (ADR-012).
+  - It turns with the buttons, the arrow keys, or a drag or swipe.
+  - Hints come one at a time, and after the last one an "open it anyway" button appears,
+    so it can't dead-end.
+
 ## Design system
 
 - **Palette** (tokens in `styles/index.css`): ivory, cream, blush, dusty rose, berry,
@@ -113,7 +131,7 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
   - skipped entirely for reduced motion, data saver, weak devices or no WebGL, with a
     2D SVG fallback in its place
 
-**Sizes (Phase 03 production build, gzip):**
+**Sizes (Phase 04 production build, gzip):**
 
 | Chunk | Size |
 |---|---|
@@ -121,6 +139,6 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 | Content provider + zod | ~25 KB |
 | Motion features | ~21 KB |
 | Disclaimer / welcome pages | ~1 / ~2 KB |
-| Experience page (all six chapters) | ~13 KB |
+| Experience page (all six chapters, six games, mystery gift) | ~17 KB |
 | Welcome 3D scene (lazy, capable devices only) | ~132 KB |
-| CSS | ~12 KB |
+| CSS | ~13 KB |
