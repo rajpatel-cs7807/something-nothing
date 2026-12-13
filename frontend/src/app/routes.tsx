@@ -14,6 +14,7 @@ import { RootLayout } from './RootLayout';
  * - `/hello/welcome` welcome animation ├ require a session (checked by the backend)
  * - `/space`         main experience   │
  * - `/finale`        challenge, certificate, voice note ┘
+ * - `/admin`         owner only (separate login, never linked)
  *
  * Everything behind the checkpoint is lazy-loaded, so the first visit only
  * downloads the entry screen.
@@ -59,6 +60,14 @@ export const routes: RouteObject[] = [
                             })),
                     },
                 ],
+            },
+            {
+                // The owner's voice-note review. Not linked from anywhere; it checks its
+                // own (separate) session, so it sits outside the visitor's guard.
+                id: 'admin',
+                path: '/admin',
+                lazy: () =>
+                    import('../features/admin/AdminPage').then((m) => ({ Component: m.AdminPage })),
             },
             { id: 'not-found', path: '*', element: <NotFoundPage /> },
         ],

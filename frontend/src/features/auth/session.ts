@@ -11,7 +11,7 @@ function parseSession(data: unknown): { authenticated: boolean } {
     throw new Error('Unexpected session response');
 }
 
-function parseRetryAfter(data: unknown): number {
+export function parseRetryAfter(data: unknown): number {
     if (typeof data === 'object' && data !== null && 'retryAfterSeconds' in data) {
         const seconds = data.retryAfterSeconds;
         if (typeof seconds === 'number' && seconds > 0) return seconds;

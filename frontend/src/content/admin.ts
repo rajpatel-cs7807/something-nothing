@@ -1,0 +1,40 @@
+/**
+ * Copy for the owner's review page (`/admin`). Only imported by that lazy-loaded
+ * page, so none of it ships in the visitor's bundle. Plain and functional on purpose.
+ */
+export const adminCopy = {
+    title: 'Voice notes',
+    checking: 'Checking your session…',
+    login: {
+        title: 'Owner sign-in',
+        username: 'Username',
+        password: 'Password',
+        submit: 'Sign in',
+        submitting: 'Signing in…',
+        invalid: 'Those details don’t match.',
+        /** `{minutes}` is filled in. */
+        rateLimited: 'Too many attempts. Try again in {minutes} min.',
+        failed: 'Couldn’t reach the server. Try again in a moment.',
+    },
+    logout: 'Sign out',
+    refresh: 'Refresh',
+    loading: 'Loading voice notes…',
+    loadFailed: 'Couldn’t load the voice notes.',
+    retry: 'Try again',
+    /** `{storage}` and `{days}` are filled in. */
+    summary: 'Storage: {storage}. Recordings are deleted automatically after {days} days.',
+    storageNames: { local: 'private local folder', s3: 'private bucket', none: 'not configured' },
+    notConfigured:
+        'Voice-note storage isn’t configured, so nothing can be received. See .env.example.',
+    empty: 'No voice notes yet.',
+    received: 'Received',
+    expires: 'Deleted automatically on',
+    /** `{label}` is the received date. */
+    player: 'Voice note received {label}',
+    delete: 'Delete',
+    confirmDelete: 'Delete this recording permanently?',
+    confirmYes: 'Yes, delete it',
+    confirmNo: 'Keep it',
+    deleted: 'Deleted.',
+    deleteFailed: 'Couldn’t delete it. Try again.',
+};

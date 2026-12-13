@@ -60,11 +60,20 @@ async function ensureCsrfCookie() {
  *
  * Resolves with the raw `Response` for any HTTP status; rejects only on network errors.
  */
-export async function postJson(path: string, body?: unknown): Promise<Response> {
+export function postJson(path: string, body?: unknown): Promise<Response> {
+    return sendWithCsrf('POST', path, body);
+}
+
+/** DELETE with the CSRF header. Same contract as `postJson`. */
+export function deleteRequest(path: string): Promise<Response> {
+    return sendWithCsrf('DELETE', path);
+}
+
+async function sendWithCsrf(method: 'POST' | 'DELETE', path: string, body?: unknown) {
     await ensureCsrfCookie();
 
     return fetch(path, {
-        method: 'POST',
+        method,
         credentials: 'same-origin',
         headers: {
             'Content-Type': 'application/json',
