@@ -52,6 +52,15 @@ npm run dev
 
 Then open http://localhost:5173. Every variable is explained in [.env.example](.env.example).
 
+### 3. Voice notes (optional)
+
+Set `VOICE_NOTES_DIR` in `.env` to a private folder (for example `../data/voice-notes`;
+`data/` is git-ignored) to let the afterparty send voice notes. Leave it empty and the
+page lets her record and listen back, but says that sending isn't set up.
+
+- Recordings are deleted automatically after `VOICE_NOTES_RETENTION` (default 60 days).
+- To delete one sooner, remove its `<id>.*` files from that folder.
+
 ## Checks
 
 ```bash

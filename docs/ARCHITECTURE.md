@@ -23,6 +23,7 @@ still sees a single origin, just like production.
 | `/hello` | Disclaimer (`features/intro`) | Session required |
 | `/hello/welcome` | Welcome animation + 3D backdrop | Session required |
 | `/space` | Main experience (`features/experience`) | Session required |
+| `/finale` | Challenge → certificate → voice note → closing (`features/finale`) | Session required; opens once all six chapters are done |
 
 - The guards are React Router loaders (`features/auth/session.ts`) that ask
   `/api/auth/session`. The backend enforces the same rules on every private API, so the
@@ -40,6 +41,30 @@ still sees a single origin, just like production.
    - On failure: a generic 401, or a 429 with `Retry-After` once the rate limit is hit.
 3. Any private API call without a session returns 401. The frontend then returns to `/`.
 
+## API
+
+All endpoints except `/api/auth/*` need the session cookie. Every POST needs the
+`X-XSRF-TOKEN` header.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/auth/session` | `{ authenticated }`; issues the CSRF cookie |
+| `POST /api/auth/login` | `{ username, password }` → 204, 401 or 429 |
+| `POST /api/auth/logout` | 204 |
+| `GET /api/content` | The private site copy |
+| `GET /api/voice-notes/config` | `{ enabled, maxSeconds, maxBytes, retentionDays }` |
+| `POST /api/voice-notes` | Multipart: `audio` + `durationSeconds` → 201 `{ id }` |
+
+Voice-note upload errors return a small JSON body `{ "error": "<code>" }`:
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_recording` | Bad duration or empty file |
+| 413 | `too_large` | Over the size limit |
+| 415 | `unsupported_type` | Not WebM, Ogg or MP4 audio |
+| 503 | `not_configured` | Storage isn't set up |
+| 507 | `storage_full` | The recording limit has been reached |
+
 ## Frontend (`frontend/src/`)
 
 | Path | What goes there |
@@ -52,6 +77,7 @@ still sees a single origin, just like production.
 | `features/experience/` | `ExperiencePage` (one scrolling page), `ExperienceHeader` (nav + progress), `ChapterSection` (locked / open / done shell) |
 | `features/experience/chapters/` | One component per chapter body: Space, Happiness, Fun, Cinema, Surprise, Note |
 | `features/experience/activities/` | The six Fun Zone games (`VibePicker`, `ThisOrThat`, `WouldYouRather`, `PersonalityQuiz`, `FortuneGenerator`, `ComplimentRoast`), registered in `FunChapter`'s `ACTIVITIES` map. Also `scoring.ts` (pure result logic) and `ChoiceButton` |
+| `features/finale/` | `FinalePage` (steps and saved progress), `Challenge`, `CertificateStep` + `CertificatePreview` (HTML likeness), `certificate.ts` (shared model), `certificatePdf.ts` (pdf-lib, lazy), `Afterparty` + `useRecorder` (MediaRecorder), `voice.ts` |
 | `features/experience/surprise/` | `art.ts` (canvas drawing for the downloadable card, wallpapers and stickers), `Sticker` (matching SVG preview), `MysteryGift` (CSS 3D box puzzle) |
 | `ui/` | `Button`/`ButtonLink`, `Container`, `Eyebrow`, `Reveal`, `StatusMessage` |
 | `lib/` | `api.ts` (fetch + CSRF), `progress.ts` (localStorage + unlock rules), `random.ts` (shuffles, no-repeat `Deck`), `useFocusOn.ts`, `scroll.ts`, `device.ts`, `text.ts`, `cx.ts`, `format.ts` |
@@ -68,6 +94,7 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 | `config` | `SecurityConfig`: access rules, CSRF, headers (CSP, Permissions-Policy…), session strategy, visitor user |
 | `auth` | `AuthController`, `LoginAttemptLimiter`, `VisitorProperties` (validated at startup), `Credentials` (normalisation), `HashPassword` (CLI tool) |
 | `content` | `ContentController`: serves `resources/content/site-content.json` (parsed at startup, `no-store`) |
+| `voice` | `VoiceNoteController` (config + upload), `VoiceNoteStore` (private folder, atomic writes), `AudioType` (content type + magic-byte check), `VoiceNoteRetention` (hourly purge), `UploadLimitAdvice` |
 
 ## Experience and progress
 
@@ -131,14 +158,16 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
   - skipped entirely for reduced motion, data saver, weak devices or no WebGL, with a
     2D SVG fallback in its place
 
-**Sizes (Phase 04 production build, gzip):**
+**Sizes (Phase 05 production build, gzip):**
 
 | Chunk | Size |
 |---|---|
-| Entry (includes the entry checkpoint) | ~121 KB |
+| Entry (includes the entry checkpoint) | ~122 KB |
 | Content provider + zod | ~25 KB |
 | Motion features | ~21 KB |
 | Disclaimer / welcome pages | ~1 / ~2 KB |
 | Experience page (all six chapters, six games, mystery gift) | ~17 KB |
+| Finale page | ~6 KB |
+| Certificate PDF builder (pdf-lib; loaded only on Download) | ~177 KB |
 | Welcome 3D scene (lazy, capable devices only) | ~132 KB |
 | CSS | ~13 KB |

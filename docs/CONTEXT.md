@@ -42,8 +42,8 @@ warm, witty, playful and polished.
 | 02 | Real login (backend), disclaimer, welcome | ✅ Done |
 | 03 | Six chapters + progress | ✅ Done |
 | 04 | Five more Fun Zone games + mystery gift | ✅ Done |
-| 05 | Final challenge, certificate PDF, voice-note afterparty | ⏳ Next |
-| 06 | Voice storage, admin, security hardening | |
+| 05 | Final challenge, certificate PDF, voice-note afterparty | ✅ Done |
+| 06 | Cloud voice storage, owner admin, security hardening | ⏳ Next |
 | 07 | Polish, performance, accessibility, QA | |
 | 08 | Final review + README | |
 
@@ -55,6 +55,8 @@ warm, witty, playful and polished.
   Set `surprise.playlist.url` (HTTPS only) in `site-content.json`.
 - The Mini Cinema has no video clips: none were supplied, so it uses original
   animated-typography scenes only (ADR-011). Real clips can be added later if provided.
+- Voice notes are off until `VOICE_NOTES_DIR` is set (ADR-014). Until the Phase 06 admin
+  page exists, the owner reviews and deletes recordings straight from that folder.
 - Visitor login: `VISITOR_USERNAME` / `VISITOR_PASSWORD_HASH` live in `.env` (not committed). The
   password must equal `login.secretWord` in `frontend/src/content/public.ts`. Default plan:
   username = her first name, password = "something". See ADR-009 for what the gate protects.

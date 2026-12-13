@@ -247,3 +247,68 @@ a lid), animated with Motion. three.js is still used only for the welcome scene.
   itself is decorative and a live region reads out the side that is showing.
 - Reduced motion is handled by the global `MotionConfig`.
 
+---
+
+## ADR-013: The certificate is a vector PDF made in the browser
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+
+**Decision:** The certificate PDF is drawn with **pdf-lib** in the browser, using the PDF
+standard fonts (Times and Helvetica), on one A4 landscape page.
+
+- pdf-lib is imported only when she presses "Download PDF" (about 177 KB gzip), so it
+  never affects page load.
+- The on-screen preview is an HTML likeness of the same layout. Both are built from one
+  shared model (`certificate.ts`), so the wording can't drift between them.
+- The certificate number and date are made once (with `crypto.getRandomValues`) and saved
+  in her browser, so every download is identical.
+
+**Why:**
+- It's a real PDF: real text that can be selected and searched, sharp at any zoom, and
+  correct when printed on A4. It isn't a screenshot.
+- Standard fonts are built into every PDF viewer, so nothing is embedded. The file is
+  about 5 KB and renders the same in desktop and mobile viewers.
+- No server round trip and no personal data leaves the browser.
+
+**Trade-off:** The PDF uses Times rather than the site's Fraunces. Embedding Fraunces
+would need font subsetting (fontkit, about 200 KB more) for little gain on paper.
+
+---
+
+## ADR-014: Voice notes are stored in a private local folder
+
+- **Date:** 2026-12-13
+- **Status:** Accepted (cloud storage and the owner admin page follow in Phase 06)
+
+**Decision:**
+- `POST /api/voice-notes` stores recordings in the folder named by `VOICE_NOTES_DIR`.
+- If that's unset, the feature is off: she can still record and listen back on her
+  device, and the page says sending isn't set up. Nothing pretends to upload.
+
+**How it's kept safe:**
+- **Access:** login and a CSRF token are required, and same-site cookies apply.
+- **Validation:**
+  - only WebM, Ogg or MP4 audio, with the declared type and the file's first bytes having
+    to agree
+  - size limit (`VOICE_NOTES_MAX_SIZE`, default 5 MB, under a hard 10 MB multipart limit)
+  - duration limit (`VOICE_NOTES_MAX_SECONDS`, default 120). The recorder stops itself
+    at that point. The server checks the reported length but doesn't decode the audio,
+    so the size limit is the real cap.
+- **Storage:**
+  - file names are random UUIDs made by the server, never taken from the client
+  - writes are atomic
+  - there are no static or public URLs
+  - at most `VOICE_NOTES_MAX_COUNT` (default 20) recordings are kept
+- **Retention:** each note records an `expiresAt` (`VOICE_NOTES_RETENTION`, default 60
+  days). Expired notes are deleted at startup and every hour.
+- **Logging:** only the size and length are logged, never the content.
+- **In the browser:**
+  - the microphone is requested only after she presses Start, and released as soon as
+    recording stops
+  - recording stops if the tab is hidden
+  - sending needs a second, explicit confirmation
+
+**Deletion until Phase 06:** the owner deletes `<id>.*` files from `VOICE_NOTES_DIR`.
+Phase 06 adds an owner-only admin page with play and delete.
+
