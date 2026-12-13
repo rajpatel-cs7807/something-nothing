@@ -11,6 +11,12 @@ spring:
     import:
       - optional:file:.env[.properties]
       - optional:file:../.env[.properties]
+  # Hard ceiling for any upload. The voice-note limit (app.voice-notes.max-size)
+  # is checked separately and should stay below this.
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
 
 app:
   visitor:
@@ -20,6 +26,13 @@ app:
     # Generous on purpose: the entry screen is a puzzle and guessing is part of it.
     max-failures: ${LOGIN_MAX_FAILURES:20}
     failure-window: ${LOGIN_FAILURE_WINDOW:15m}
+  # Optional voice notes. Off unless VOICE_NOTES_DIR is set (see .env.example).
+  voice-notes:
+    dir: ${VOICE_NOTES_DIR:}
+    retention: ${VOICE_NOTES_RETENTION:60d}
+    max-size: ${VOICE_NOTES_MAX_SIZE:5MB}
+    max-seconds: ${VOICE_NOTES_MAX_SECONDS:120}
+    max-count: ${VOICE_NOTES_MAX_COUNT:20}
   cookies:
     # Keep true anywhere served over HTTPS. Set false only for plain-http local dev.
     secure: ${COOKIE_SECURE:true}

@@ -13,6 +13,9 @@ target/
 .env.*
 !.env.example
 
+# Local data (voice notes in development)
+data/
+
 # Logs
 *.log
 npm-debug.log*
