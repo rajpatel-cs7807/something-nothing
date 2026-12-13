@@ -1,0 +1,88 @@
+# The whole site, production-like, on one machine:
+#
+#   cp .env.example .env      # then fill in the hashes (single-quoted, see .env.example)
+#   docker compose up --build -d
+#   open http://localhost:8080
+#
+# Two containers:
+#   frontend  nginx with the built app; the only one reachable from outside. It proxies
+#             /api to the backend, so the browser sees a single origin.
+#   backend   Spring Boot API; reachable only on the internal network.
+#
+# There is no database: progress lives in the visitor's browser, sessions in the backend's
+# memory, and voice notes in a volume or a private bucket (see docs/DECISIONS.md, ADR-018).
+#
+# Over the internet, put an HTTPS proxy (Caddy, a tunnel, the host's load balancer) in
+# front of the frontend port and keep COOKIE_SECURE=true.
+
+name: something-nothing
+
+services:
+    backend:
+        build: ./backend
+        image: something-nothing-backend
+        env_file: .env
+        environment:
+            # Fixed, because the frontend's BACKEND_URL points at it.
+            PORT: "8080"
+            # nginx sets X-Forwarded-For; trust it so rate limiting sees the real client.
+            FORWARD_HEADERS_STRATEGY: framework
+            # Voice notes go to the volume below, not any host path set in .env for local
+            # development. To use a private bucket instead, remove both lines and set the
+            # VOICE_NOTES_S3_* values in .env.
+            VOICE_NOTES_DIR: /data/voice-notes
+            VOICE_NOTES_S3_BUCKET: ""
+        volumes:
+            - voice-notes:/data/voice-notes
+        # Not published: only the frontend container can reach it.
+        expose:
+            - "8080"
+        healthcheck:
+            # The JRE image has no curl or wget; bash can still speak HTTP.
+            test:
+                - CMD
+                - bash
+                - -c
+                - exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3
+            interval: 15s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
+        read_only: true
+        tmpfs:
+            # Tomcat buffers uploads here.
+            - /tmp
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        restart: unless-stopped
+
+    frontend:
+        build:
+            context: ./frontend
+            additional_contexts:
+                # The site content, needed by the type check during the build.
+                content: ./backend/src/main/resources/content
+        image: something-nothing-frontend
+        environment:
+            BACKEND_URL: http://backend:8080
+        ports:
+            - "${HTTP_PORT:-8080}:8080"
+        depends_on:
+            backend:
+                condition: service_healthy
+        healthcheck:
+            test: [CMD, wget, -q, --spider, http://127.0.0.1:8080/]
+            interval: 15s
+            timeout: 5s
+            retries: 3
+        read_only: true
+        tmpfs:
+            # nginx writes its pid and temp files here, and renders its config into conf.d.
+            - /tmp
+            - /etc/nginx/conf.d
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        restart: unless-stopped
+
+volumes:
+    voice-notes:

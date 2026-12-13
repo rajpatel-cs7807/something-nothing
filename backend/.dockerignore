@@ -1,0 +1,5 @@
+# Keep the build context small and free of secrets.
+target
+.env
+.env.*
+src/main/resources/static

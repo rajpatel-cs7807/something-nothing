@@ -1,0 +1,70 @@
+# Rendered at container start: ${BACKEND_URL} is filled in from the environment
+# (nginx's own $variables are left alone, as only defined env vars are substituted).
+
+server {
+    listen 8080;
+    server_name _;
+    server_tokens off;
+    root /usr/share/nginx/html;
+
+    # Above the voice-note limit (5 MB by default); the backend enforces the real limits.
+    client_max_body_size 10m;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 1024;
+
+    # --- API: everything goes to the backend, which sets its own headers ---------
+    location /api/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        # nginx is the edge here, so overwrite any client-sent value: the backend's
+        # login rate limiting trusts this address. If another proxy sits in front,
+        # configure set_real_ip_from for it instead of passing its header through.
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $forwarded_proto;
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-Port "";
+        proxy_set_header Forwarded "";
+        proxy_read_timeout 60s;
+    }
+
+    location = /actuator/health {
+        proxy_pass ${BACKEND_URL};
+    }
+
+    # Nothing else from actuator is ever exposed.
+    location /actuator/ {
+        return 404;
+    }
+
+    # --- Static files --------------------------------------------------------------
+    # Hashed build output: safe to cache forever.
+    location /assets/ {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    # Any other path with a file extension is a real file or a 404, never the app.
+    location ~ \.[A-Za-z0-9]+$ {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+        try_files $uri =404;
+    }
+
+    # Client-side routes (/, /experience, /finale, /admin, ...) all get the app shell,
+    # revalidated on every visit so a new deploy is picked up straight away.
+    location / {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+        try_files /index.html =404;
+    }
+}
+
+# Keep the original scheme when a TLS-terminating proxy is in front; otherwise use ours.
+map $http_x_forwarded_proto $forwarded_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
