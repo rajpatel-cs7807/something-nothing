@@ -5,36 +5,52 @@ when something important changes.
 
 ## What this is
 
-**Something Nothing** is a personal gift website for the creator's best friend (19, female).
-It should feel like opening a fun, slightly mysterious present: playful, interactive and 3D.
+**Something Nothing** is a personal gift website for the creator's best friend, Aarti
+(19, a university student). It should feel like a carefully art-directed little experience:
+warm, witty, playful and polished.
 
 ## Hard rules (do not break)
 
-1. **Recipient's name** ("Aarti"): use it sparingly. A few well-placed moments, not on every screen.
-2. **Creator's name**: the creator's real name never appears anywhere on the site.
-   If the creator is credited at all, use the alias **"Sisis"**, and only rarely.
-3. **Tone**: jokes, fun, teasing and *light* flirting. The relationship is "more than a
-   friend, less than a girlfriend", so keep the flirting charming and cheeky, never
-   heavy-romantic or over the top.
-4. **Feel**: cool, interesting, interactive, 3D and *smooth*. Performance matters as much
-   as visuals.
-5. **No tool or vendor credits** in the code, comments, commits or site copy.
+1. **Her name** ("Aarti"): use it naturally but sparingly. Otherwise use second-person wording.
+   No invented nicknames.
+2. **Creator's name**: the creator's real name never appears anywhere: not in copy, metadata,
+   the certificate or the code. If a signature is genuinely needed, use **"Sisis"**, rarely.
+   A test checks the content file for this.
+3. **No invented facts**: no made-up memories, traits, preferences, promises or feelings.
+   There are no photos.
+4. **Tone**: mature, warm, witty, playful.
+   - Gentle teasing is fine, but never insulting or pressuring.
+   - At most one or two lightly flirty lines in the whole site.
+   - No baby-talk, mascots, heart overload or sugary filler.
+5. **Bigg Boss**: at most one tiny, harmless wink. Never mock her for watching it.
+6. **No tool or vendor credits** in the code, comments, commits or site copy.
 
 ## Workflow
 
 - Work directly on `main`. Small, frequent commits with clear messages.
 - No CI pipeline.
-- Keep the docs in this folder up to date as the project evolves.
+- Never commit `tmp/` (it's git-ignored).
+- Keep the docs in this folder up to date.
 - Write clear comments in code: explain *why*, not just *what*.
 
-## Current status
+## Phases
 
-- [x] Repo created, folder structure and docs in place
-- [ ] Frontend scaffolded
-- [ ] Content and experience design (waiting on the creator's input)
+| Phase | Scope | Status |
+|---|---|---|
+| 00 | Plan | ✅ Approved |
+| 01 | Foundation + design system | ✅ Done |
+| 02 | Real login (backend), disclaimer, welcome | ⏳ Next |
+| 03 | Six chapters + progress | |
+| 04 | Games and interactions | |
+| 05 | Final challenge, certificate PDF, voice-note afterparty | |
+| 06 | Voice storage, admin, security hardening | |
+| 07 | Polish, performance, accessibility, QA | |
+| 08 | Final review + README | |
 
-## Open questions
+## Open items
 
-- What sections and moments should the site have? (Inside jokes, memories, games, a message?)
-- Any photos, songs or specific references to include?
-- Where will it be hosted? (Vercel or Netlify static hosting would be easiest.)
+- Hosting provider: the default is a single Docker container plus a private
+  S3-compatible bucket (ADR-007). It needs confirming before Phase 06.
+- The playlist link in the Surprise Room is a placeholder until the creator supplies one.
+- The visitor's login credentials will be set through environment variables (Phase 02).
+  The on-page clues must match them.
