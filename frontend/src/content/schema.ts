@@ -24,12 +24,44 @@ export const chapterSchema = z.object({
     summary: text,
 });
 
+const introSchema = z.object({
+    disclaimer: z.object({
+        eyebrow: text,
+        title: text,
+        paragraphs: z.array(text).min(1).max(4),
+        slider: z.object({
+            label: text,
+            /** One entry per slider stop, lowest expectation first. */
+            levels: z
+                .array(z.object({ label: text, response: text }))
+                .min(3)
+                .max(7),
+            /** Index into `levels` the slider starts at. */
+            initial: z.number().int().nonnegative(),
+        }),
+        continue: text,
+        footnote: text,
+    }),
+    welcome: z.object({
+        eyebrow: text,
+        /** `{name}` is replaced with `meta.recipientName`. */
+        greeting: text,
+        lines: z.array(text).min(1).max(3),
+        enter: text,
+        skip: text,
+    }),
+});
+
 export const siteContentSchema = z.object({
     meta: z.object({
         recipientName: text,
         /** Creator's sign-off. Use sparingly: certificate issuer, maybe the note. */
         signature: text,
     }),
+    intro: introSchema.refine(
+        (intro) => intro.disclaimer.slider.initial < intro.disclaimer.slider.levels.length,
+        { message: 'intro.disclaimer.slider.initial must point at one of the levels' },
+    ),
     chapters: z
         .array(chapterSchema)
         .length(CHAPTER_IDS.length)

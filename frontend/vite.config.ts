@@ -18,6 +18,10 @@ export default defineConfig(({ mode }) => {
         build: {
             // Modern browsers only; keeps the output small.
             target: 'es2022',
+            // The largest chunk is three.js for the welcome scene (~530 kB raw, ~130 kB gzip).
+            // It is lazy-loaded and only fetched on capable devices, so allow it,
+            // but still warn if anything grows beyond that.
+            chunkSizeWarningLimit: 560,
         },
         test: {
             environment: 'jsdom',

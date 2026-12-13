@@ -33,6 +33,27 @@
 
     --shadow-paper: 0 1px 0 rgb(58 22 33 / 0.04), 0 12px 32px -12px rgb(58 22 33 / 0.18);
     --shadow-lift: 0 2px 0 rgb(58 22 33 / 0.05), 0 24px 48px -16px rgb(58 22 33 / 0.24);
+
+    /* Slow, small drift for decorative shapes (stilled by the reduced-motion rule below). */
+    --animate-drift: drift 22s ease-in-out infinite alternate;
+
+    @keyframes drift {
+        from {
+            transform: translate3d(0, 0, 0);
+        }
+        to {
+            transform: translate3d(40px, -24px, 0);
+        }
+    }
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
 }
 
 @layer base {

@@ -3,6 +3,55 @@
         "recipientName": "Aarti",
         "signature": "Sisis"
     },
+    "intro": {
+        "disclaimer": {
+            "eyebrow": "Before you continue",
+            "title": "A small disclaimer.",
+            "paragraphs": [
+                "This is not a five-star holiday, a stadium concert or an award-winning film. It is a small corner of the internet, made for exactly one person, and that person happens to be you.",
+                "There may be more animation than strictly necessary. There will be no exams, no homework and nobody checking whether you read every word.",
+                "Please proceed with appropriately curious expectations."
+            ],
+            "slider": {
+                "label": "Set your expectation level",
+                "initial": 1,
+                "levels": [
+                    {
+                        "label": "Zero",
+                        "response": "Bold strategy. From here, everything is a pleasant surprise."
+                    },
+                    {
+                        "label": "Mildly curious",
+                        "response": "The ideal setting, honestly. Very sensible of you."
+                    },
+                    {
+                        "label": "Cautiously optimistic",
+                        "response": "Respectable. The site will try to earn it."
+                    },
+                    {
+                        "label": "Quite high",
+                        "response": "Oh. Okay. No pressure at all. None whatsoever."
+                    },
+                    {
+                        "label": "Unreasonably high",
+                        "response": "Wildly bold. Fine. Let us see what happens."
+                    }
+                ]
+            },
+            "continue": "Understood. Proceed.",
+            "footnote": "Terms and conditions: none. You can leave whenever you like, though the site would quietly prefer you stayed."
+        },
+        "welcome": {
+            "eyebrow": "Welcome in",
+            "greeting": "Hello, {name}.",
+            "lines": [
+                "This little corner of the internet is yours for a while.",
+                "Wander, click things, take your time. Nothing here is graded."
+            ],
+            "enter": "Enter",
+            "skip": "Skip intro"
+        }
+    },
     "chapters": [
         {
             "id": "space",
