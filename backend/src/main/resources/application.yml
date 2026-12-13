@@ -1,0 +1,31 @@
+# Base configuration. Secrets never live here: they come from environment
+# variables (see ../.env.example).
+spring:
+  application:
+    name: something-nothing
+  main:
+    banner-mode: off
+
+server:
+  port: ${PORT:8080}
+  # Shown to clients as plain JSON errors; never leak stack traces.
+  error:
+    include-stacktrace: never
+    include-message: never
+
+# Only the health check is exposed. Everything else in actuator stays off.
+management:
+  endpoints:
+    access:
+      default: none
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      access: read-only
+      show-details: never
+
+logging:
+  level:
+    root: INFO
