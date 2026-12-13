@@ -5,6 +5,7 @@ import { afterEach, vi } from 'vitest';
 
 afterEach(() => {
     cleanup();
+    localStorage.clear();
 });
 
 // jsdom lacks these browser APIs; Motion's in-view and scroll helpers use them.

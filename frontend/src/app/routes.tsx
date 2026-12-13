@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 
-import { StartPage } from '../features/start/StartPage';
+import { redirectIfLoggedIn, requireSession } from '../features/auth/session';
+import { LoginPage } from '../features/login/LoginPage';
 import { NotFoundPage } from './NotFoundPage';
 import { RootLayout } from './RootLayout';
 
@@ -8,22 +9,50 @@ import { RootLayout } from './RootLayout';
  * All routes in one place. Exported as plain objects so tests can mount them
  * in a memory router.
  *
- * Everything behind the entry screen is lazy-loaded: the first paint only
- * downloads what the entry screen needs.
+ * - `/`              entry checkpoint (public)
+ * - `/hello`         disclaimer        ┐
+ * - `/hello/welcome` welcome animation ├ require a session (checked by the backend)
+ * - `/space`         main experience   ┘
+ *
+ * Everything behind the checkpoint is lazy-loaded, so the first visit only
+ * downloads the entry screen.
  */
 export const routes: RouteObject[] = [
     {
+        id: 'root',
         element: <RootLayout />,
         children: [
-            { path: '/', element: <StartPage /> },
+            { id: 'login', path: '/', loader: redirectIfLoggedIn, element: <LoginPage /> },
             {
-                path: '/space',
+                id: 'private',
+                loader: requireSession,
                 lazy: () =>
-                    import('../features/experience/ExperiencePage').then((m) => ({
-                        Component: m.ExperiencePage,
-                    })),
+                    import('./ProtectedLayout').then((m) => ({ Component: m.ProtectedLayout })),
+                children: [
+                    {
+                        path: '/hello',
+                        lazy: () =>
+                            import('../features/intro/DisclaimerPage').then((m) => ({
+                                Component: m.DisclaimerPage,
+                            })),
+                    },
+                    {
+                        path: '/hello/welcome',
+                        lazy: () =>
+                            import('../features/intro/WelcomePage').then((m) => ({
+                                Component: m.WelcomePage,
+                            })),
+                    },
+                    {
+                        path: '/space',
+                        lazy: () =>
+                            import('../features/experience/ExperiencePage').then((m) => ({
+                                Component: m.ExperiencePage,
+                            })),
+                    },
+                ],
             },
-            { path: '*', element: <NotFoundPage /> },
+            { id: 'not-found', path: '*', element: <NotFoundPage /> },
         ],
     },
 ];

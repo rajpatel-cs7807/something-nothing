@@ -1,28 +1,15 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import content from '../../../../backend/src/main/resources/content/site-content.json';
+import { jsonResponse, mockApi, realContent as content } from '../../test/mockApi';
 import { renderRoute } from '../../test/renderRoute';
 
-const jsonResponse = (body: unknown, status = 200) =>
-    new Response(JSON.stringify(body), {
-        status,
-        headers: { 'Content-Type': 'application/json' },
-    });
-
 describe('ExperiencePage', () => {
-    const fetchMock = vi.fn<typeof fetch>();
-
-    beforeEach(() => {
-        vi.stubGlobal('fetch', fetchMock);
-        fetchMock.mockReset();
-    });
-
     it('shows a loading state, then every chapter as a headed section', async () => {
-        // Hold the response back so the loading state can be observed.
+        // Hold the content response back so the loading state can be observed.
         let respond!: (response: Response) => void;
-        fetchMock.mockReturnValue(new Promise((resolve) => (respond = resolve)));
+        mockApi({ loggedIn: true, content: () => new Promise((resolve) => (respond = resolve)) });
         renderRoute('/space');
 
         expect(await screen.findByRole('status')).toHaveTextContent('Setting the table');
@@ -33,11 +20,10 @@ describe('ExperiencePage', () => {
                 await screen.findByRole('heading', { level: 2, name: chapter.title }),
             ).toBeInTheDocument();
         }
-        expect(fetchMock).toHaveBeenCalledWith('/api/content', expect.anything());
     });
 
     it('links each chapter from the desktop navigation', async () => {
-        fetchMock.mockResolvedValue(jsonResponse(content));
+        mockApi({ loggedIn: true });
         renderRoute('/space');
 
         const nav = await screen.findByRole('navigation', { name: 'Chapters' });
@@ -48,7 +34,7 @@ describe('ExperiencePage', () => {
 
     it('opens and closes the mobile chapter menu', async () => {
         const user = userEvent.setup();
-        fetchMock.mockResolvedValue(jsonResponse(content));
+        mockApi({ loggedIn: true });
         renderRoute('/space');
 
         const toggle = await screen.findByRole('button', { name: 'Open chapter menu' });
@@ -65,9 +51,8 @@ describe('ExperiencePage', () => {
     it('shows an error with a working retry when content fails to load', async () => {
         const user = userEvent.setup();
         vi.spyOn(console, 'error').mockImplementation(() => {});
-        fetchMock
-            .mockResolvedValueOnce(jsonResponse({ error: 'nope' }, 500))
-            .mockResolvedValueOnce(jsonResponse(content));
+        const responses = [jsonResponse({ error: 'nope' }, 500), jsonResponse(content)];
+        mockApi({ loggedIn: true, content: () => responses.shift()! });
         renderRoute('/space');
 
         const alert = await screen.findByRole('alert');
@@ -76,14 +61,27 @@ describe('ExperiencePage', () => {
         expect(
             await screen.findByRole('heading', { level: 2, name: content.chapters[0]!.title }),
         ).toBeInTheDocument();
-        expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
     it('treats malformed content as an error instead of rendering half a page', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
-        fetchMock.mockResolvedValue(jsonResponse({ chapters: [] }));
+        mockApi({ loggedIn: true, content: () => jsonResponse({ chapters: [] }) });
         renderRoute('/space');
 
         expect(await screen.findByRole('alert')).toBeInTheDocument();
+    });
+
+    it('returns to the checkpoint if the session has expired', async () => {
+        // The session passes the route check, then expires before content loads.
+        const api = mockApi({
+            loggedIn: true,
+            content: () => {
+                api.setLoggedIn(false);
+                return jsonResponse({}, 401);
+            },
+        });
+        const { router } = renderRoute('/space');
+
+        await waitFor(() => expect(router.state.location.pathname).toBe('/'));
     });
 });

@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
-import { getJson } from '../lib/api';
+import { useNavigate } from 'react-router';
+
+import { ApiError, getJson } from '../lib/api';
 import { StatusMessage } from '../ui/StatusMessage';
 import { publicCopy } from './public';
 import { siteContentSchema, type SiteContent } from './schema';
@@ -18,20 +20,26 @@ type State =
 export function ContentProvider({ children }: { children: ReactNode }) {
     const [state, setState] = useState<State>({ status: 'loading' });
     const [attempt, setAttempt] = useState(0);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const controller = new AbortController();
 
-        getJson('/api/content', siteContentSchema, controller.signal)
+        getJson('/api/content', (data) => siteContentSchema.parse(data), controller.signal)
             .then((content) => setState({ status: 'ready', content }))
             .catch((error: unknown) => {
                 if (controller.signal.aborted) return;
+                // Session expired (e.g. server restart): back to the checkpoint, no scary error.
+                if (error instanceof ApiError && error.status === 401) {
+                    navigate('/', { replace: true });
+                    return;
+                }
                 console.error('Could not load site content', error);
                 setState({ status: 'error' });
             });
 
         return () => controller.abort();
-    }, [attempt]);
+    }, [attempt, navigate]);
 
     const retry = useCallback(() => {
         setState({ status: 'loading' });

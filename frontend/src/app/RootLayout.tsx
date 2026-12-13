@@ -1,12 +1,15 @@
 import { LazyMotion, MotionConfig } from 'motion/react';
-import { Outlet, ScrollRestoration } from 'react-router';
+import { ScrollRestoration, useMatches } from 'react-router';
 
 import { publicCopy } from '../content/public';
+import { RouteTransition } from './RouteTransition';
 
 const loadMotionFeatures = () => import('./motionFeatures').then((module) => module.default);
 
 /**
- * Wraps every route: skip link, global motion settings and scroll restoration.
+ * Wraps every route: skip link, global motion settings, scroll restoration and
+ * the fade between top-level areas (checkpoint ↔ private area ↔ 404). Pages inside
+ * the private area cross-fade in ProtectedLayout, which stays mounted throughout.
  * Each page renders its own `<main id="main">`.
  *
  * Motion setup: `LazyMotion` + `m.*` components keep Motion's footprint small,
@@ -14,6 +17,9 @@ const loadMotionFeatures = () => import('./motionFeatures').then((module) => mod
  * accidental use of the heavier `motion.*` components throw in development.
  */
 export function RootLayout() {
+    // matches[0] is this layout; matches[1] is the top-level area being shown.
+    const area = useMatches()[1]?.id ?? 'root';
+
     return (
         // "user" = follow the OS reduced-motion setting: transforms are skipped,
         // opacity fades are kept so things still appear gracefully.
@@ -25,7 +31,7 @@ export function RootLayout() {
                 >
                     {publicCopy.skipToContent}
                 </a>
-                <Outlet />
+                <RouteTransition transitionKey={area} />
                 <ScrollRestoration />
             </LazyMotion>
         </MotionConfig>
