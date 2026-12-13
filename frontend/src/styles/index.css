@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens.
+ *
+ * Contrast notes (WCAG, measured against ivory):
+ *   ink 14.8:1, ink-soft 6.8:1, berry 8.5:1, lavender-deep 5.7:1, rose-deep 4.6:1.
+ *   `rose`, `blush` and `lavender` are decorative only: never use them for text.
+ */
+@theme {
+    --color-ivory: #fbf6ee;
+    --color-cream: #f2e8d9;
+    --color-blush: #efd3cb;
+    --color-rose: #c48a8a;
+    --color-rose-deep: #9e5f63;
+    --color-berry: #7a2e45;
+    --color-berry-deep: #5e2034;
+    --color-ink: #3a1621;
+    --color-ink-soft: #6e4e56;
+    --color-lavender: #b9aad4;
+    --color-lavender-deep: #6a5a8c;
+
+    --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+    --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Display sizes scale fluidly between phone and desktop. */
+    --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);
+    --text-display--line-height: 1;
+    --text-title: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+    --text-title--line-height: 1.08;
+
+    --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --shadow-paper: 0 1px 0 rgb(58 22 33 / 0.04), 0 12px 32px -12px rgb(58 22 33 / 0.18);
+    --shadow-lift: 0 2px 0 rgb(58 22 33 / 0.05), 0 24px 48px -16px rgb(58 22 33 / 0.24);
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+        -webkit-text-size-adjust: 100%;
+        scroll-padding-top: 5rem; /* keeps anchored headings clear of the sticky header */
+    }
+
+    body {
+        @apply bg-ivory font-sans text-ink antialiased;
+        min-height: 100dvh;
+        text-rendering: optimizeLegibility;
+    }
+
+    /*
+     * Paper grain: a tiny inline SVG noise tile, fixed behind everything.
+     * Inline so it costs no extra request, and fixed so it never repaints on scroll.
+     */
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.35;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .09 0 0 0 0 .13 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display text-balance;
+        font-optical-sizing: auto;
+    }
+
+    p {
+        @apply text-pretty;
+    }
+
+    ::selection {
+        @apply bg-blush text-ink;
+    }
+
+    /* One consistent, clearly visible focus ring for keyboard users. */
+    :focus-visible {
+        @apply outline-2 outline-offset-3 outline-berry;
+    }
+}
+
+/* Visitors who prefer less motion get (almost) none. Motion for React honours this too. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
