@@ -26,7 +26,10 @@ describe('ExperiencePage: loading', () => {
         mockApi({ loggedIn: true, content: () => new Promise((resolve) => (respond = resolve)) });
         renderRoute('/space');
 
-        expect(await screen.findByRole('status')).toHaveTextContent('Setting the table');
+        // The private area is a lazy chunk; on a cold start it can take over a second to load.
+        expect(await screen.findByRole('status', {}, { timeout: 5000 })).toHaveTextContent(
+            'Setting the table',
+        );
         respond(jsonResponse(content));
 
         for (const chapter of chapters) {
