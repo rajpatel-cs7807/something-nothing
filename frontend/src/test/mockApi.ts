@@ -16,7 +16,16 @@ interface MockApiOptions {
     login?: Handler;
     /** Content response; defaults to the real content file (401 if logged out). */
     content?: () => Response | Promise<Response>;
+    /** Voice-note config response; defaults to "enabled, 120 s, 5 MB, 60 days". */
+    voiceConfig?: () => Response | Promise<Response>;
 }
+
+export const VOICE_CONFIG = {
+    enabled: true,
+    maxSeconds: 120,
+    maxBytes: 5_242_880,
+    retentionDays: 60,
+};
 
 /**
  * A tiny in-memory stand-in for the backend, installed as `fetch`.
@@ -42,6 +51,11 @@ export function mockApi(options: MockApiOptions = {}) {
         if (url === '/api/content') {
             if (!loggedIn) return jsonResponse({}, 401);
             return options.content ? options.content() : jsonResponse(realContent);
+        }
+
+        if (url === '/api/voice-notes/config') {
+            if (!loggedIn) return jsonResponse({}, 401);
+            return options.voiceConfig ? options.voiceConfig() : jsonResponse(VOICE_CONFIG);
         }
 
         return jsonResponse({ error: 'not_found' }, 404);

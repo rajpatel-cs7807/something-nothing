@@ -12,7 +12,8 @@ import { RootLayout } from './RootLayout';
  * - `/`              entry checkpoint (public)
  * - `/hello`         disclaimer        ┐
  * - `/hello/welcome` welcome animation ├ require a session (checked by the backend)
- * - `/space`         main experience   ┘
+ * - `/space`         main experience   │
+ * - `/finale`        challenge, certificate, voice note ┘
  *
  * Everything behind the checkpoint is lazy-loaded, so the first visit only
  * downloads the entry screen.
@@ -48,6 +49,13 @@ export const routes: RouteObject[] = [
                         lazy: () =>
                             import('../features/experience/ExperiencePage').then((m) => ({
                                 Component: m.ExperiencePage,
+                            })),
+                    },
+                    {
+                        path: '/finale',
+                        lazy: () =>
+                            import('../features/finale/FinalePage').then((m) => ({
+                                Component: m.FinalePage,
                             })),
                     },
                 ],

@@ -7,6 +7,7 @@ import type { Chapter } from '../../content/schema';
 import { isChapterUnlocked } from '../../lib/progress';
 import { scrollToId } from '../../lib/scroll';
 import { fillTemplate } from '../../lib/text';
+import { ButtonLink } from '../../ui/Button';
 import { CinemaChapter } from './chapters/CinemaChapter';
 import { FunChapter } from './chapters/FunChapter';
 import { HappinessChapter } from './chapters/HappinessChapter';
@@ -76,12 +77,14 @@ export function ExperiencePage() {
                 })}
 
                 {done === chapters.length && (
-                    <p
-                        role="status"
-                        className="bg-ivory px-5 py-16 text-center font-display text-2xl text-berry italic"
-                    >
-                        {ui.allDone}
-                    </p>
+                    <div className="grid justify-items-center gap-8 bg-ivory px-5 py-16 text-center">
+                        <p role="status" className="font-display text-2xl text-berry italic">
+                            {ui.allDone}
+                        </p>
+                        <ButtonLink to="/finale" size="lg">
+                            {ui.toFinale} <span aria-hidden>→</span>
+                        </ButtonLink>
+                    </div>
                 )}
             </main>
         </>
