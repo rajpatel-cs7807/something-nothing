@@ -2,8 +2,8 @@ import { m, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 
+import { useProgress } from '../../app/ProgressProvider';
 import { useContent } from '../../content/ContentProvider';
-import { saveProgress } from '../../lib/progress';
 import { fillTemplate } from '../../lib/text';
 import { Button } from '../../ui/Button';
 import { Eyebrow } from '../../ui/Eyebrow';
@@ -22,6 +22,7 @@ export function WelcomePage() {
     const { meta, intro } = useContent();
     const { welcome } = intro;
     const navigate = useNavigate();
+    const { markIntroSeen } = useProgress();
     const reducedMotion = useReducedMotion();
     const [skipped, setSkipped] = useState(false);
     const instant = skipped || Boolean(reducedMotion);
@@ -44,7 +45,7 @@ export function WelcomePage() {
     }, [skipped]);
 
     const enter = () => {
-        saveProgress({ seenIntro: true });
+        markIntroSeen();
         navigate('/space');
     };
 

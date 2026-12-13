@@ -1,36 +1,79 @@
+import { CHAPTER_IDS, MOOD_IDS, type ChapterId, type MoodId } from '../content/ids';
+
 /**
- * Visitor progress, saved in localStorage on her device only.
+ * Visitor progress, saved in localStorage on her device only. Nothing here
+ * is sent to the server.
  * Versioned key, so a future shape change can simply start fresh.
  */
 const STORAGE_KEY = 'something-nothing:progress:v1';
 
 export interface Progress {
     seenIntro: boolean;
+    /** Completed chapters, always kept in reading order. */
+    completedChapters: ChapterId[];
+    mood: MoodId | null;
+    /** Ids of Happiness Department memos she chose to keep. */
+    favouriteNotes: string[];
 }
 
-const EMPTY: Progress = { seenIntro: false };
+export const EMPTY_PROGRESS: Progress = {
+    seenIntro: false,
+    completedChapters: [],
+    mood: null,
+    favouriteNotes: [],
+};
+
+const isOneOf = <T extends string>(options: readonly T[], value: unknown): value is T =>
+    typeof value === 'string' && (options as readonly string[]).includes(value);
+
+/** Validates stored data field by field, so a partly broken entry keeps what it can. */
+function parse(data: unknown): Progress {
+    if (typeof data !== 'object' || data === null) return EMPTY_PROGRESS;
+    const stored = data as Record<string, unknown>;
+    const list = (value: unknown) => (Array.isArray(value) ? value : []);
+
+    return {
+        seenIntro: stored.seenIntro === true,
+        completedChapters: CHAPTER_IDS.filter((id) => list(stored.completedChapters).includes(id)),
+        mood: isOneOf(MOOD_IDS, stored.mood) ? stored.mood : null,
+        favouriteNotes: [
+            ...new Set(
+                list(stored.favouriteNotes).filter((v): v is string => typeof v === 'string'),
+            ),
+        ],
+    };
+}
 
 export function loadProgress(): Progress {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return EMPTY;
-        const data: unknown = JSON.parse(raw);
-        if (typeof data !== 'object' || data === null) return EMPTY;
-        // Field by field, so a partially valid entry keeps what it can.
-        const stored = data as Record<string, unknown>;
-        return { seenIntro: stored.seenIntro === true };
+        return raw ? parse(JSON.parse(raw)) : EMPTY_PROGRESS;
     } catch {
         // Private browsing / storage disabled / corrupted JSON: behave like a first visit.
-        return EMPTY;
+        return EMPTY_PROGRESS;
     }
 }
 
 export function saveProgress(update: Partial<Progress>): Progress {
-    const next = { ...loadProgress(), ...update };
+    const next = parse({ ...loadProgress(), ...update });
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
         // Storage unavailable: progress just won't survive a refresh.
     }
     return next;
+}
+
+/**
+ * A chapter is open if it is the first one or the one before it is done.
+ * Completed chapters stay open, so everything can be revisited.
+ */
+export function isChapterUnlocked(progress: Progress, id: ChapterId): boolean {
+    const index = CHAPTER_IDS.indexOf(id);
+    return index <= 0 || progress.completedChapters.includes(CHAPTER_IDS[index - 1]!);
+}
+
+/** The first chapter not yet done, or null when all are. */
+export function nextChapter(progress: Progress): ChapterId | null {
+    return CHAPTER_IDS.find((id) => !progress.completedChapters.includes(id)) ?? null;
 }
