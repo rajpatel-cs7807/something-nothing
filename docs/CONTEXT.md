@@ -44,8 +44,8 @@ warm, witty, playful and polished.
 | 04 | Five more Fun Zone games + mystery gift | ✅ Done |
 | 05 | Final challenge, certificate PDF, voice-note afterparty | ✅ Done |
 | 06 | Cloud voice storage, owner admin, security hardening, Docker | ✅ Done |
-| 07 | Polish, performance, accessibility, QA | ⏳ Next |
-| 08 | Final review + README | |
+| 07 | Polish, performance, accessibility, QA | ✅ Done |
+| 08 | Final review + README | ⏳ Next |
 
 ## Open items
 
