@@ -23,7 +23,8 @@ import jakarta.validation.constraints.Pattern;
  *   <li>neither: voice notes are off. The site still lets her record and listen back
  *       locally, but says that sending isn't set up.</li>
  * </ul>
- * Setting both is refused at startup, so it's never unclear where recordings go.
+ * ImageKit wins when both are set (Docker Compose always sets {@code dir} to its volume),
+ * and the startup log names the storage in use, so it's never unclear where recordings go.
  *
  * @param dir        local folder; keep it outside any web-served folder
  * @param imagekit   ImageKit settings
@@ -41,13 +42,6 @@ public record VoiceNoteProperties(
         @DefaultValue("5MB") @NotNull DataSize maxSize,
         @DefaultValue("120") @Min(5) @Max(600) int maxSeconds,
         @DefaultValue("20") @Min(1) int maxCount) {
-
-    public VoiceNoteProperties {
-        if (!isBlank(dir) && imagekit != null && imagekit.configured()) {
-            throw new IllegalArgumentException(
-                    "Set either VOICE_NOTES_DIR or VOICE_NOTES_IMAGEKIT_PRIVATE_KEY, not both");
-        }
-    }
 
     /**
      * ImageKit (https://imagekit.io). Recordings are uploaded as private files.

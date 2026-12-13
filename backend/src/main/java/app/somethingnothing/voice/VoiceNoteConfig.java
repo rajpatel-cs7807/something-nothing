@@ -32,6 +32,9 @@ public class VoiceNoteConfig {
                     clock);
         };
         log.info("Voice-note storage: {}", properties.storage());
+        if (properties.storage() == VoiceNoteProperties.Storage.IMAGEKIT && !properties.dir().isBlank()) {
+            log.info("VOICE_NOTES_DIR is ignored because ImageKit is configured");
+        }
         return store;
     }
 }

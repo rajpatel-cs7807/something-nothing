@@ -27,11 +27,10 @@ services:
             PORT: "8080"
             # nginx sets X-Forwarded-For; trust it so rate limiting sees the real client.
             FORWARD_HEADERS_STRATEGY: framework
-            # Voice notes go to the volume below, not any host path set in .env for local
-            # development. To use a private bucket instead, remove both lines and set the
-            # VOICE_NOTES_S3_* values in .env.
+            # Voice notes go to ImageKit when VOICE_NOTES_IMAGEKIT_PRIVATE_KEY is set in .env
+            # (it takes priority); otherwise to the volume below, never to a host path set
+            # in .env for local development.
             VOICE_NOTES_DIR: /data/voice-notes
-            VOICE_NOTES_S3_BUCKET: ""
         volumes:
             - voice-notes:/data/voice-notes
         # Not published: only the frontend container can reach it.
