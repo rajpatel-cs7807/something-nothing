@@ -45,19 +45,19 @@ warm, witty, playful and polished.
 | 05 | Final challenge, certificate PDF, voice-note afterparty | ✅ Done |
 | 06 | Cloud voice storage, owner admin, security hardening, Docker | ✅ Done |
 | 07 | Polish, performance, accessibility, QA | ✅ Done |
-| 08 | Final review + README | ⏳ Next |
+| 08 | Final review + README | ✅ Done |
 
 ## Open items
 
 - Hosting: two containers via `docker-compose.yml` (ADR-017), behind an HTTPS proxy, with
-  voice notes in a private S3-compatible bucket (ADR-016). Which host and bucket are used
+  voice notes as private ImageKit files (ADR-019). Which host is used
   is still the creator's choice. Behind any proxy other than the bundled nginx, check that
   client addresses reach the backend correctly (`docs/SECURITY.md`).
 - The playlist link in the Surprise Room is a placeholder until the creator supplies one.
   Set `surprise.playlist.url` (HTTPS only) in `site-content.json`.
 - The Mini Cinema has no video clips: none were supplied, so it uses original
   animated-typography scenes only (ADR-011). Real clips can be added later if provided.
-- Voice notes are off until `VOICE_NOTES_DIR` or `VOICE_NOTES_S3_BUCKET` is set, and `/admin`
+- Voice notes are off until `VOICE_NOTES_DIR` or `VOICE_NOTES_IMAGEKIT_PRIVATE_KEY` is set, and `/admin`
   stays shut until `OWNER_USERNAME` / `OWNER_PASSWORD_HASH` are set. Both are the creator's to
   fill in.
 - Visitor login: `VISITOR_USERNAME` / `VISITOR_PASSWORD_HASH` live in `.env` (not committed). The

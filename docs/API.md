@@ -72,7 +72,7 @@ Voice-note upload errors:
 | `GET /api/admin/voice-notes/{id}/audio` | `200` the recording, or `404` |
 | `DELETE /api/admin/voice-notes/{id}` | `204`, or `404` |
 
-- `storage` is `none`, `local` or `s3`.
+- `storage` is `none`, `local` or `imagekit`.
 - Each note has `{ id, createdAt, expiresAt, contentType, sizeBytes, durationSec }`.
   Times are ISO-8601 UTC.
 - `durationSec` is what the browser reported. It isn't verified by decoding.

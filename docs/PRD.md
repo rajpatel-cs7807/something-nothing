@@ -1,6 +1,6 @@
 # PRD: Something Nothing
 
-> Status: **Approved plan** (Phase 00). The rules that copy must follow are in
+> Status: **Delivered** (Phases 00 to 08). The rules that copy must follow are in
 > [CONTEXT.md](CONTEXT.md#hard-rules-do-not-break).
 
 ## 1. Purpose
@@ -20,7 +20,7 @@ not fabricated personal history.
 |---|---|---|---|
 | 1 | Login | `/` | Single-visitor entry. Clues sit on the page itself, a hint button gives bigger hints step by step, and wrong guesses get kind, witty replies. Real server-side check. |
 | 2 | Disclaimer | `/hello` | Self-aware note that lowers expectations, plus an "expectation level" slider. |
-| 3 | Welcome | `/hello` | Cinematic type reveal over a light 3D scene (with a 2D fallback). Skip and Enter. No sound. |
+| 3 | Welcome | `/hello/welcome` | Cinematic type reveal over a light 3D scene (with a 2D fallback). Skip and Enter. No sound. |
 | 4 | Main experience | `/space` | One scrolling page with six chapters. They unlock in turn but always stay revisitable, and progress is saved locally. |
 | 5 | Final challenge | `/finale` | ~5 questions about things shown on the site. Hints and a skip option. |
 | 6 | Certificate | `/finale` | Preview, then a real A4 PDF with her name, the date and an ID. Optionally signed "Sisis". |
@@ -67,5 +67,6 @@ not fabricated personal history.
 
 - **Saved in her browser:** completed chapters, mood, favourite notes, challenge done,
   certificate ID, whether the intro has been seen.
-- **Saved on the server:** voice notes only (the audio plus a small JSON file with id,
-  createdAt, expiresAt, contentType, sizeBytes and durationSec).
+- **Stored by the server:** voice notes only. In a local folder, that's the audio plus a small
+  JSON file (id, createdAt, expiresAt, contentType, sizeBytes, durationSec). In ImageKit, it's
+  one private file per note, with the duration and expiry as tags.

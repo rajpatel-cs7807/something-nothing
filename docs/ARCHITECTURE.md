@@ -11,7 +11,7 @@ Browser ──HTTPS──▶ (host's TLS proxy) ──▶ frontend: nginx
                                                                         ├── /api/content    visitor only
                                                                         ├── /api/voice-notes visitor only
                                                                         ├── /api/admin/*    owner only
-                                                                        └── voice-note storage: local folder or private bucket
+                                                                        └── voice-note storage: local folder or private ImageKit files
 ```
 
 - **Docker Compose** runs the two containers (ADR-017). Only nginx is published.
@@ -84,7 +84,7 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 | `auth` | `AuthController` (visitor), `SessionLogin` (shared login steps: rate limit, check, session rotation, fresh CSRF token), `LoginAttemptLimiter`, `VisitorProperties` / `OwnerProperties` (validated at startup), `Credentials` (normalisation, quote handling), `HashPassword` (CLI tool, `--owner` for the exact-case owner password) |
 | `admin` | `OwnerAuthController` (owner session + login), `AdminVoiceNoteController` (list, stream with Range support, delete) |
 | `content` | `ContentController`: serves `resources/content/site-content.json` (parsed at startup, `no-store`) |
-| `voice` | `VoiceNoteController` (config + upload), `VoiceNoteStore` with three implementations chosen by `VoiceNoteConfig`: `LocalVoiceNoteStore` (private folder, atomic writes), `S3VoiceNoteStore` (private bucket), `DisabledVoiceNoteStore`. Also `AudioType` (content type + magic-byte check), `VoiceNoteRetention` (hourly purge), `UploadLimitAdvice` |
+| `voice` | `VoiceNoteController` (config + upload), `VoiceNoteStore` with three implementations chosen by `VoiceNoteConfig`: `LocalVoiceNoteStore` (private folder, atomic writes), `ImageKitVoiceNoteStore` (private ImageKit files, details in tags) over `HttpImageKitApi` (upload, list, delete, signed downloads; no SDK), `DisabledVoiceNoteStore`. Also `AudioType` (content type + magic-byte check), `VoiceNoteRetention` (hourly purge), `UploadLimitAdvice` |
 | `web` | `FrontendConfig`: serves a bundled frontend when there is one (not used in Docker, where nginx does it) |
 
 ## Deployment files

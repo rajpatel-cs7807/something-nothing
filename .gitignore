@@ -5,7 +5,8 @@ node_modules/
 dist/
 build/
 target/
-# Built frontend copied in by the Docker build
+coverage/
+# A built frontend copied into the jar for a one-process deploy (see docs/ARCHITECTURE.md)
 backend/src/main/resources/static/
 .mvn/wrapper/maven-wrapper.jar
 *.local

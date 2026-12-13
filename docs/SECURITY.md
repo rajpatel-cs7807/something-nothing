@@ -35,8 +35,9 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
 **Storage**
 - Recordings are never publicly reachable. There is no static or signed URL: the owner
   plays them through `/api/admin/...` with a session.
-- In production, the bucket is private, and the app's key is scoped to that one bucket
-  with object read and write only (ADR-016).
+- In production, recordings are **private** ImageKit files (ADR-019). Their URLs don't work
+  without a signature; the backend signs one for a single minute, downloads the audio itself,
+  and never sends a URL to anyone.
 - Recordings expire after `VOICE_NOTES_RETENTION` (default 60 days). They are purged at
   startup and every hour.
 
@@ -65,7 +66,7 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
 | One voice note | `/admin` → **Delete** (or `DELETE /api/admin/voice-notes/{id}`) |
 | All voice notes, local folder | Stop the app, then delete the files in `VOICE_NOTES_DIR` |
 | All voice notes, Docker volume | `docker compose down -v` (this removes the `voice-notes` volume) |
-| All voice notes, bucket | Delete everything under `VOICE_NOTES_S3_PREFIX` in the bucket console, or delete the bucket |
+| All voice notes, ImageKit | Delete the `VOICE_NOTES_IMAGEKIT_FOLDER` folder in the ImageKit media library |
 | Her progress, certificate id and choices | They exist only in her browser: clearing the site's data removes them |
 | Sessions | Restarting the backend ends every session |
 
@@ -93,7 +94,7 @@ nobody acts.
 - **The audio isn't scanned.** Uploads are checked by type and magic bytes only. They are
   only ever played back in the owner's browser, never processed on the server.
 - **Retention isn't a hard guarantee.** Purges run hourly, so a note can outlive its expiry
-  by up to an hour. Bucket versioning or backups, if turned on, keep their own copies.
+  by up to an hour. ImageKit notes that deleting a file doesn't purge its CDN cache. A private file is only served with a valid signature, and the ones made here expire after a minute.
 - **No audit log or two-factor login** for the owner. With one owner and a short-lived
   site, that's a deliberate trade-off.
 - **HTTPS is the host's job.** The containers speak plain HTTP. In production a

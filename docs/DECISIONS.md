@@ -136,8 +136,8 @@ A frontend test validates the real JSON against the schema, so an editing mistak
 **Decision:**
 - The minimal real login (login, session check, protected content) is built in Phase 02,
   not Phase 06, so there is never a fake gate.
-- Voice notes are stored in a local folder in development and in a private S3-compatible
-  bucket (e.g. Cloudflare R2) in production.
+- Voice notes are stored in a local folder in development and in private cloud storage in
+  production (ImageKit, ADR-019).
 - A minimal owner-only `/admin` page lets the owner listen to and delete voice notes.
 
 ---
@@ -342,10 +342,10 @@ other way to delete them.
 
 ---
 
-## ADR-016: Production voice notes go to a private S3-compatible bucket
+## ADR-016: Production voice notes go to a private S3-compatible bucket (superseded)
 
 - **Date:** 2026-12-13
-- **Status:** Accepted (extends ADR-014)
+- **Status:** Superseded by ADR-019 (the creator uses ImageKit)
 
 **Decision:**
 - `VOICE_NOTES_S3_*` stores recordings in an S3-compatible bucket: Cloudflare R2, AWS S3,
@@ -410,7 +410,7 @@ costs nothing at this size, and keeps recordings off the web server.
 - Nothing needs one:
   - two fixed accounts, set in the environment
   - copy in a JSON file
-  - recordings in files or a bucket, with a small JSON file each
+  - recordings in files (with a small JSON file each) or private ImageKit files (with tags)
   - sessions in memory
 - Cross-device progress would be the only reason to store progress, and the experience is
   made to be done in one sitting, on one device.
@@ -419,3 +419,34 @@ costs nothing at this size, and keeps recordings off the web server.
 
 **Revisit if:** progress must follow her between devices, or the site runs on more than one
 instance (then sessions and rate limits would need shared storage too).
+
+---
+
+## ADR-019: Production voice notes are private ImageKit files
+
+- **Date:** 2026-12-13
+- **Status:** Accepted (supersedes ADR-016)
+
+**Decision:**
+- With `VOICE_NOTES_IMAGEKIT_PRIVATE_KEY` set, each recording is uploaded to ImageKit as a
+  **private** file, `<id>.<ext>`, in `VOICE_NOTES_IMAGEKIT_FOLDER`.
+- A note's other details are ImageKit tags: `sn-voice-note`, `ms-<duration>` and
+  `exp-<expiry>`. ImageKit supplies the creation time and size. Custom metadata would
+  have needed fields set up in the dashboard first; tags need nothing.
+- The backend calls ImageKit's HTTP API directly (upload, list, delete) with the JDK's
+  HTTP client. The AWS SDK is gone, and no ImageKit SDK is added.
+- To play a note, the backend signs the file's URL for one minute (HMAC-SHA1, ImageKit's
+  documented scheme), downloads the audio, and streams it to the owner. No URL ever
+  reaches a browser.
+- If a local folder is also set, ImageKit wins. Docker Compose always sets the folder to its
+  volume, so adding the key is enough to switch.
+
+**Trade-offs:**
+- ImageKit's private key manages the whole account; it can't be narrowed to one folder.
+  It lives only in the server's environment, and a separate ImageKit account just for this
+  site keeps the blast radius small.
+- Every admin action starts with one listing of the folder. With at most
+  `VOICE_NOTES_MAX_COUNT` notes, that is a single cheap call.
+- This was written from ImageKit's API documentation and tested against a fake of its API,
+  not against a live account. Do a first real upload, play and delete after setting the
+  key (see the README).
