@@ -156,17 +156,20 @@ export function Afterparty({
 
                 {status === 'recording' && (
                     <div>
-                        <p role="status" className="flex items-center gap-3 text-lg font-semibold">
+                        {/* Only "Recording" is announced. The clock is a timer, which screen
+                            readers don't read out every second, but can still be read on demand. */}
+                        <div className="flex items-center gap-3 text-lg">
                             <span
                                 aria-hidden
                                 className="size-3 rounded-full bg-berry motion-safe:animate-pulse"
                             />
-                            {copy.recording}
-                            <span className="font-normal text-ink-soft tabular-nums">
-                                <span className="sr-only">: </span>
+                            <p role="status" className="font-semibold">
+                                {copy.recording}
+                            </p>
+                            <span role="timer" className="text-ink-soft tabular-nums">
                                 {formatClock(recorder.elapsed)} / {formatClock(maxSeconds)}
                             </span>
-                        </p>
+                        </div>
                         <div
                             aria-hidden
                             className="mt-4 h-1 overflow-hidden rounded-full bg-ink/10"
@@ -204,7 +207,9 @@ export function Afterparty({
                             className="mt-3 w-full"
                         />
                         {recorder.autoStopped && (
-                            <p className="mt-3 text-sm text-ink-soft">{copy.autoStopped}</p>
+                            <p role="status" className="mt-3 text-sm text-ink-soft">
+                                {copy.autoStopped}
+                            </p>
                         )}
 
                         {upload.state === 'confirming' ? (
