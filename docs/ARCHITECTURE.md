@@ -44,14 +44,17 @@ still sees a single origin, just like production.
 
 | Path | What goes there |
 |------|-----------------|
-| `app/` | Routes, layouts (`RootLayout`, `ProtectedLayout`), `RouteTransition`, not-found page, Motion setup |
-| `content/` | `schema.ts` (shape of the private content), `ContentProvider` (loads it), `public.ts` (pre-login copy) |
+| `app/` | Routes, layouts (`RootLayout`, `ProtectedLayout`), `ProgressProvider` (saved progress as React state), `RouteTransition`, not-found page, Motion setup |
+| `content/` | `schema.ts` (shape of the private content), `ids.ts` (chapter / mood / activity / sticker ids, zod-free), `ContentProvider` (loads it), `public.ts` (pre-login copy) |
 | `features/auth/` | Session check, login call, route guards |
 | `features/login/` | Entry checkpoint |
 | `features/intro/` | Disclaimer, welcome, `PaperScene` (three.js) + `WelcomeBackdrop` (2D fallback) |
-| `features/experience/` | Chapters, header |
+| `features/experience/` | `ExperiencePage` (one scrolling page), `ExperienceHeader` (nav + progress), `ChapterSection` (locked / open / done shell) |
+| `features/experience/chapters/` | One component per chapter body: Space, Happiness, Fun, Cinema, Surprise, Note |
+| `features/experience/activities/` | Fun Zone activities (`VibePicker` so far), registered in `FunChapter`'s `ACTIVITIES` map |
+| `features/experience/surprise/` | `art.ts` (canvas drawing for the downloadable card, wallpapers and stickers), `Sticker` (matching SVG preview) |
 | `ui/` | `Button`/`ButtonLink`, `Container`, `Eyebrow`, `Reveal`, `StatusMessage` |
-| `lib/` | `api.ts` (fetch + CSRF), `progress.ts` (localStorage), `device.ts`, `text.ts`, `cx.ts`, `format.ts` |
+| `lib/` | `api.ts` (fetch + CSRF), `progress.ts` (localStorage + unlock rules), `random.ts` (shuffles), `scroll.ts`, `device.ts`, `text.ts`, `cx.ts`, `format.ts` |
 | `styles/index.css` | Tailwind import, design tokens, keyframes, base styles, paper grain, reduced motion |
 | `test/` | Setup, `renderRoute`, `mockApi` (an in-memory fake backend) |
 
@@ -65,6 +68,23 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 | `config` | `SecurityConfig`: access rules, CSRF, headers (CSP, Permissions-Policy…), session strategy, visitor user |
 | `auth` | `AuthController`, `LoginAttemptLimiter`, `VisitorProperties` (validated at startup), `Credentials` (normalisation), `HashPassword` (CLI tool) |
 | `content` | `ContentController`: serves `resources/content/site-content.json` (parsed at startup, `no-store`) |
+
+## Experience and progress
+
+- `/space` is one continuous page with six chapters, in `CHAPTER_IDS` order.
+- A chapter is **locked** until the one before it is done. A locked chapter shows a short
+  teaser and isn't linked from the nav.
+- **Open** chapters show their body and a "Continue" button. Pressing it marks the chapter
+  done and scrolls to the next one.
+- **Done** chapters stay fully usable, so everything can be revisited.
+- Progress (chapters done, mood, kept memos, whether the intro was seen) is stored in
+  `localStorage` under `something-nothing:progress:v1`.
+  - It is parsed field by field, so a corrupt or old value falls back to safe defaults.
+  - `ProgressProvider` keeps it as React state.
+- Nothing depends on animation: the cinema has Play/Pause and a transcript, and every
+  control is a real button, link or radio.
+- The Surprise Room's downloads are drawn on a `<canvas>` in the browser (ADR-010).
+  No server or third-party service is involved.
 
 ## Design system
 
@@ -93,13 +113,14 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
   - skipped entirely for reduced motion, data saver, weak devices or no WebGL, with a
     2D SVG fallback in its place
 
-**Sizes (Phase 02 production build, gzip):**
+**Sizes (Phase 03 production build, gzip):**
 
 | Chunk | Size |
 |---|---|
 | Entry (includes the entry checkpoint) | ~121 KB |
 | Content provider + zod | ~25 KB |
 | Motion features | ~21 KB |
-| Disclaimer / welcome / experience pages | ~1 / ~2 / ~5 KB |
+| Disclaimer / welcome pages | ~1 / ~2 KB |
+| Experience page (all six chapters) | ~13 KB |
 | Welcome 3D scene (lazy, capable devices only) | ~132 KB |
-| CSS | ~10 KB |
+| CSS | ~12 KB |

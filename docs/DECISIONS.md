@@ -184,3 +184,42 @@ and removed.
   - responses carry a strict CSP and `noindex`
 - If the creator wants a stronger gate, they can change `secretWord` to a word sent
   privately alongside the link, and reword the clue copy. No code change is needed.
+
+---
+
+## ADR-010: Surprise Room gifts are drawn in the browser
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+
+**Decision:** The digital card, wallpapers (phone 1179×2556, desktop 2560×1440) and
+stickers are drawn on a `<canvas>` in the browser (`features/experience/surprise/art.ts`)
+and saved as PNG files.
+
+**Why:**
+- No image files to design, store or serve, and nothing leaves the browser.
+- The text comes from the content file, so changing the copy changes the downloads.
+- The page fonts are reused (after `document.fonts.ready`), so the downloads match the
+  site.
+- If the browser can't make the image, a friendly message appears and the rest of the
+  page keeps working.
+
+---
+
+## ADR-011: Scope split for the Fun Zone and the Mini Cinema
+
+- **Date:** 2026-12-13
+- **Status:** Accepted
+
+**Decision:**
+- **Fun Zone:** Phase 03 ships the activity framework (an `ACTIVITIES` registry keyed by
+  `ACTIVITY_IDS`) and one activity, *Pick your vibe*. The other five games come in
+  Phase 04.
+- **Mini Cinema:** it uses only original animated-typography scenes. It plays only while
+  on screen, can be paused, and has a transcript.
+
+**Why:**
+- Phase 04 is dedicated to games, and building them there keeps each phase reviewable.
+- No video clips were supplied, and copyrighted media is off the table. Clips can be added
+  later if the creator provides their own.
+

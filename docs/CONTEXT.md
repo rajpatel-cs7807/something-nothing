@@ -40,8 +40,8 @@ warm, witty, playful and polished.
 | 00 | Plan | ✅ Approved |
 | 01 | Foundation + design system | ✅ Done |
 | 02 | Real login (backend), disclaimer, welcome | ✅ Done |
-| 03 | Six chapters + progress | ⏳ Next |
-| 04 | Games and interactions | |
+| 03 | Six chapters + progress | ✅ Done |
+| 04 | Five more Fun Zone games + mystery gift | ⏳ Next |
 | 05 | Final challenge, certificate PDF, voice-note afterparty | |
 | 06 | Voice storage, admin, security hardening | |
 | 07 | Polish, performance, accessibility, QA | |
@@ -52,6 +52,9 @@ warm, witty, playful and polished.
 - Hosting provider: the default is a single Docker container plus a private
   S3-compatible bucket (ADR-007). It needs confirming before Phase 06.
 - The playlist link in the Surprise Room is a placeholder until the creator supplies one.
+  Set `surprise.playlist.url` (HTTPS only) in `site-content.json`.
+- The Mini Cinema has no video clips: none were supplied, so it uses original
+  animated-typography scenes only (ADR-011). Real clips can be added later if provided.
 - Visitor login: `VISITOR_USERNAME` / `VISITOR_PASSWORD_HASH` live in `.env` (not committed). The
   password must equal `login.secretWord` in `frontend/src/content/public.ts`. Default plan:
   username = her first name, password = "something". See ADR-009 for what the gate protects.
