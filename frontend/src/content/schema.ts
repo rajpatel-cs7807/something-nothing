@@ -90,6 +90,7 @@ const uiSchema = z.object({
     jumpTo: text,
     progress: text,
     allDone: text,
+    toFinale: text,
 });
 
 const spaceSchema = z.object({
@@ -292,6 +293,104 @@ const surpriseSchema = z.object({
     }),
 });
 
+const challengeSchema = z.object({
+    title: text,
+    intro: text,
+    /** `{n}` and `{total}` are filled in. */
+    progress: text,
+    hint: text,
+    skipQuestion: text,
+    skipAll: text,
+    next: text,
+    finish: text,
+    /** One is picked at random after a right answer. */
+    correct: texts(1, 10),
+    /** One is picked at random after a wrong answer. Keep them kind. */
+    wrong: texts(1, 10),
+    /** Every question must be answerable from something shown on the site. */
+    questions: uniqueIds(
+        z
+            .object({
+                id: slug,
+                prompt: text,
+                options: texts(2, 4),
+                /** Index of the right option. */
+                answer: z.number().int().min(0),
+                hint: text,
+            })
+            .refine((q) => q.answer < q.options.length, {
+                message: 'answer must point at one of the options',
+            }),
+        3,
+    ),
+    /** `{score}` and `{total}` are filled in. */
+    results: z.object({ perfect: text, other: text }),
+    continue: text,
+});
+
+const certificateSchema = z.object({
+    eyebrow: text,
+    title: text,
+    lead: text,
+    smallTitle: text,
+    largeTitle: text,
+    presented: text,
+    body: text,
+    terms: text,
+    dateLabel: text,
+    issuerLabel: text,
+    idLabel: text,
+    /** Runs around the seal; keep it under 50 characters. */
+    seal: text.max(50),
+    download: text,
+    downloading: text,
+    failed: text,
+    printNote: text,
+    continue: text,
+});
+
+const afterpartySchema = z.object({
+    eyebrow: text,
+    title: text,
+    invite: text,
+    /** `{days}` is filled in with the retention period. */
+    privacy: text,
+    notConfigured: text,
+    configFailed: text,
+    /** `{minutes}` is filled in. */
+    limit: text,
+    start: text,
+    requesting: text,
+    recording: text,
+    stop: text,
+    cancel: text,
+    autoStopped: text,
+    previewLabel: text,
+    rerecord: text,
+    send: text,
+    confirmTitle: text,
+    confirm: text,
+    notYet: text,
+    /** `{percent}` is filled in. */
+    sending: text,
+    failed: text,
+    tooLarge: text,
+    retry: text,
+    denied: text,
+    unsupported: text,
+    micError: text,
+    skip: text,
+});
+
+const finaleSchema = z.object({
+    locked: z.object({ title: text, body: text, back: text }),
+    steps: z.object({ label: text, challenge: text, certificate: text, afterparty: text }),
+    challenge: challengeSchema,
+    certificate: certificateSchema,
+    afterparty: afterpartySchema,
+    closing: z.object({ sent: text, text, again: text, toSite: text }),
+});
+
 const noteSchema = z.object({
     greeting: text,
     paragraphs: texts(1, 5),
@@ -322,6 +421,7 @@ export const siteContentSchema = z.object({
     cinema: cinemaSchema,
     surprise: surpriseSchema,
     note: noteSchema,
+    finale: finaleSchema,
 });
 
 export type Chapter = z.infer<typeof chapterSchema>;

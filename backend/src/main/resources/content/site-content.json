@@ -61,7 +61,8 @@
         "welcomeBack": "Welcome back. Pick up where you left off:",
         "jumpTo": "Jump to {title}",
         "progress": "{done} of {total} chapters done",
-        "allDone": "All six chapters, done. Not bad for a site called nothing."
+        "allDone": "All six chapters, done. Not bad for a site called nothing.",
+        "toFinale": "On to the finale"
     },
     "chapters": [
         {
@@ -854,5 +855,161 @@
             "Thanks for being you. That is it. That is the note."
         ],
         "signoff": "Take care,"
+    },
+    "finale": {
+        "locked": {
+            "title": "Not quite yet",
+            "body": "The finale opens once all six chapters are done. It is worth the wait. Probably.",
+            "back": "Back to the chapters"
+        },
+        "steps": {
+            "label": "Finale steps",
+            "challenge": "The challenge",
+            "certificate": "Your certificate",
+            "afterparty": "The afterparty"
+        },
+        "challenge": {
+            "title": "One last challenge",
+            "intro": "Five questions about things you have already seen on this site. Not an exam: there are hints, wrong answers are allowed, and you can skip the lot.",
+            "progress": "Question {n} of {total}",
+            "hint": "Hint, please",
+            "skipQuestion": "Skip this one",
+            "skipAll": "Skip to the certificate",
+            "next": "Next question",
+            "finish": "See how you did",
+            "correct": [
+                "Correct. Your attention to detail has been noted.",
+                "Exactly right. Suspiciously good memory.",
+                "Yes! The department is impressed.",
+                "Correct. Take a small bow."
+            ],
+            "wrong": [
+                "Not quite, but that answer had confidence. Try again?",
+                "Close. Well, not close. Have another go.",
+                "Nope, but it was a very stylish guess.",
+                "Not that one. The hint button is right there, no judgement."
+            ],
+            "questions": [
+                {
+                    "id": "wallpaper",
+                    "prompt": "What does the wallpaper in the Surprise Room say?",
+                    "options": [
+                        "nothing, not something.",
+                        "something, not nothing.",
+                        "everything, all at once.",
+                        "live, laugh, nap."
+                    ],
+                    "answer": 1,
+                    "hint": "It is also, more or less, the name of this site."
+                },
+                {
+                    "id": "stamp",
+                    "prompt": "What stamp did the memos in the Happiness Department carry?",
+                    "options": [
+                        "Urgent",
+                        "Classified",
+                        "Approved",
+                        "Return to sender"
+                    ],
+                    "answer": 2,
+                    "hint": "Very official. Very positive."
+                },
+                {
+                    "id": "mood",
+                    "prompt": "Which of these was not one of the moods in A Little Space for You?",
+                    "options": [
+                        "Feeling good",
+                        "Just browsing",
+                        "Plotting world domination",
+                        "Ready for a surprise"
+                    ],
+                    "answer": 2,
+                    "hint": "Three of these were on offer. One is more of a hobby."
+                },
+                {
+                    "id": "fortune",
+                    "prompt": "What does the fortune department guarantee?",
+                    "options": [
+                        "Accuracy",
+                        "Optimism",
+                        "Lottery numbers",
+                        "Free snacks"
+                    ],
+                    "answer": 1,
+                    "hint": "Definitely not accuracy."
+                },
+                {
+                    "id": "cinema",
+                    "prompt": "Which of these was showing at the Mini Cinema?",
+                    "options": [
+                        "Snacks: The Musical",
+                        "Return of the Nap",
+                        "The Morning Briefing",
+                        "Seven Tabs Open"
+                    ],
+                    "answer": 2,
+                    "hint": "It sounds like a meeting, but a fun one."
+                }
+            ],
+            "results": {
+                "perfect": "{score} out of {total} on the first try. Frankly, show-off behaviour.",
+                "other": "{score} out of {total} on the first try. Certificate approved regardless: the department is generous."
+            },
+            "continue": "Claim your certificate"
+        },
+        "certificate": {
+            "eyebrow": "Officially official",
+            "title": "Your certificate",
+            "lead": "Issued today, valid forever. Download it as a PDF to keep, print or frame.",
+            "smallTitle": "Certificate of",
+            "largeTitle": "Best Friendship",
+            "presented": "This certifies that",
+            "body": "is hereby recognised as a best friend of distinction, with every right and privilege that comes with it, including first claim on the last snack and the final say on the playlist.",
+            "terms": "Valid indefinitely. Non-transferable. No renewal, exam or paperwork required.",
+            "dateLabel": "Date of issue",
+            "issuerLabel": "Issued by",
+            "idLabel": "Certificate no.",
+            "seal": "SOMETHING NOTHING • DEPARTMENT OF FRIENDSHIP •",
+            "download": "Download PDF",
+            "downloading": "Preparing your PDF…",
+            "failed": "The PDF did not come out. Try again in a moment, or try another browser.",
+            "printNote": "A4, landscape, ready to print.",
+            "continue": "One last thing"
+        },
+        "afterparty": {
+            "eyebrow": "The afterparty",
+            "title": "Say something, if you like",
+            "invite": "If you'd like, leave a little voice note. It can be a review, a hello, a complaint about the games, or absolutely anything. No pressure.",
+            "privacy": "Only the person who made this site can listen to it. It is stored privately on this site's server, never shared, and deleted automatically after {days} days. Nothing is recorded until you press the button, and nothing is sent until you say so.",
+            "notConfigured": "Sending is not set up on this site yet, so nothing will leave your device. You can still record and listen back; the recording disappears when you leave this page.",
+            "configFailed": "Sending is not available right now. You can still record and listen back; the recording disappears when you leave this page.",
+            "limit": "Up to {minutes} minutes.",
+            "start": "Start recording",
+            "requesting": "Waiting for microphone permission…",
+            "recording": "Recording",
+            "stop": "Stop",
+            "cancel": "Cancel",
+            "autoStopped": "That is the time limit, so the recording stopped there.",
+            "previewLabel": "Your voice note",
+            "rerecord": "Delete and record again",
+            "send": "Send it",
+            "confirmTitle": "Send this voice note?",
+            "confirm": "Yes, send it",
+            "notYet": "Not yet",
+            "sending": "Sending… {percent}%",
+            "failed": "That did not send. Your recording is still here; try again in a moment.",
+            "tooLarge": "That recording is too large to send. Try a shorter one?",
+            "retry": "Try again",
+            "denied": "The microphone is blocked for this site, so nothing was recorded. You can allow it in your browser settings and try again, or simply skip this.",
+            "unsupported": "This browser cannot record audio here. No problem at all: you can skip this.",
+            "micError": "The microphone could not be started. Check that one is connected, or skip this.",
+            "skip": "Not now"
+        },
+        "closing": {
+            "sent": "Voice note sent. Thank you.",
+            "text": "I hope this little corner of the internet made your day a little brighter. That's all. Take care of yourself.",
+            "again": "See the certificate again",
+            "toSite": "Back to the chapters"
+        }
     }
 }
