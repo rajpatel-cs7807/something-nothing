@@ -11,8 +11,18 @@ export type ChapterId = (typeof CHAPTER_IDS)[number];
 export const MOOD_IDS = ['good', 'break', 'browsing', 'surprise'] as const;
 export type MoodId = (typeof MOOD_IDS)[number];
 
-/** Fun Zone activities that have an implementation. */
-export const ACTIVITY_IDS = ['vibe'] as const;
+/**
+ * Fun Zone activities that have an implementation. Each id is also the key of
+ * that activity's copy inside `fun` in the content file.
+ */
+export const ACTIVITY_IDS = [
+    'vibe',
+    'thisOrThat',
+    'wouldYouRather',
+    'quiz',
+    'fortune',
+    'complimentRoast',
+] as const;
 export type ActivityId = (typeof ACTIVITY_IDS)[number];
 
 /** Stickers; each id maps to a shape and colours in code. */
@@ -25,3 +35,7 @@ export const STICKER_IDS = [
     'something',
 ] as const;
 export type StickerId = (typeof STICKER_IDS)[number];
+
+/** The two leanings a This-or-That option can count towards. */
+export const LEAN_IDS = ['cosy', 'bold'] as const;
+export type LeanId = (typeof LEAN_IDS)[number];

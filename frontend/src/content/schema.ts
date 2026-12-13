@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { ACTIVITY_IDS, CHAPTER_IDS, MOOD_IDS, STICKER_IDS } from './ids';
+import { ACTIVITY_IDS, CHAPTER_IDS, LEAN_IDS, MOOD_IDS, STICKER_IDS } from './ids';
 
 /**
  * Shape of the private site content served by `GET /api/content`.
@@ -116,16 +116,104 @@ const happinessSchema = z.object({
     }),
 });
 
+const thisOrThatOption = z.object({ label: text, lean: z.enum(LEAN_IDS) });
+
+const archetypeIds = (quiz: { archetypes: { id: string }[] }) =>
+    new Set(quiz.archetypes.map((a) => a.id));
+
+const quizSchema = z
+    .object({
+        disclaimer: text,
+        /** `{n}` and `{total}` are filled in. */
+        progress: text,
+        back: text,
+        resultEyebrow: text,
+        retake: text,
+        archetypes: uniqueIds(z.object({ id: slug, title: text, description: text }), 2),
+        questions: uniqueIds(
+            z.object({
+                id: slug,
+                prompt: text,
+                /** Each answer counts towards one archetype (by id). */
+                options: z
+                    .array(z.object({ label: text, archetype: slug }))
+                    .min(2)
+                    .max(5),
+            }),
+            5,
+        ).max(7),
+    })
+    .refine(
+        (quiz) =>
+            quiz.questions.every((q) =>
+                q.options.every((o) => archetypeIds(quiz).has(o.archetype)),
+            ),
+        { message: 'Every quiz answer must point at one of the archetypes' },
+    );
+
 const funSchema = z.object({
     intro: text,
-    activities: uniqueIds(
+    /** Label for the list of games (read by screen readers). */
+    shelfLabel: text,
+    /** The games, in the order they appear on the shelf. */
+    activities: eachIdOnce(
         z.object({ id: z.enum(ACTIVITY_IDS), title: text, description: text }),
-        1,
+        ACTIVITY_IDS,
     ),
     vibe: z.object({
         prompt: text,
         options: uniqueIds(z.object({ id: slug, label: text, result: text }), 3),
         again: text,
+    }),
+    thisOrThat: z.object({
+        /** `{n}` and `{total}` are filled in. */
+        progress: text,
+        or: text,
+        pairs: uniqueIds(z.object({ id: slug, a: thisOrThatOption, b: thisOrThatOption }), 4),
+        summaryTitle: text,
+        /** One verdict for a mostly-cosy, mostly-bold or evenly split set of picks. */
+        verdicts: z.object({ cosy: text, bold: text, even: text }),
+        replay: text,
+    }),
+    wouldYouRather: z.object({
+        /** `{n}` and `{total}` are filled in. */
+        progress: text,
+        or: text,
+        questions: uniqueIds(
+            z.object({
+                id: slug,
+                a: z.object({ label: text, response: text }),
+                b: z.object({ label: text, response: text }),
+            }),
+            3,
+        ),
+        next: text,
+        finished: text,
+        restart: text,
+    }),
+    quiz: quizSchema,
+    fortune: z.object({
+        disclaimer: text,
+        reveal: text,
+        another: text,
+        copy: text,
+        copied: text,
+        share: text,
+        copyFailed: text,
+        /** Appended to a shared or copied fortune. */
+        shareSuffix: text,
+        fortunes: texts(6, 40),
+    }),
+    complimentRoast: z.object({
+        modeLabel: text,
+        compliment: text,
+        roast: text,
+        reveal: text,
+        another: text,
+        /** Shown under every roast. */
+        roastNote: text,
+        compliments: texts(4, 40),
+        roasts: texts(4, 40),
     }),
 });
 
@@ -145,6 +233,29 @@ const cinemaSchema = z.object({
 
 const surpriseSchema = z.object({
     intro: text,
+    /** Shown if the browser cannot make a downloadable image. */
+    exportFailed: text,
+    mystery: z.object({
+        title: text,
+        description: text,
+        /**
+         * Writing on the box's four sides: front, right, back, left.
+         * The gift tag is always on the back (the third side).
+         */
+        faces: z.array(text.max(60)).length(4),
+        /** Read out after each turn; `{side}` is filled in with the side's text. */
+        facing: text,
+        turnLeft: text,
+        turnRight: text,
+        pull: text,
+        hint: text,
+        moreHint: text,
+        hints: texts(2, 4),
+        /** Offered once every hint is out, so the puzzle never dead-ends. */
+        openAnyway: text,
+        opened: z.object({ eyebrow: text, title: text, body: text, note: text }),
+        rewrap: text,
+    }),
     card: z.object({
         title: text,
         front: text,

@@ -209,12 +209,37 @@
         }
     },
     "fun": {
-        "intro": "Short games with nothing at stake. Play one, play all, or skip ahead. No scores are kept, except by you.",
+        "intro": "Six small games with nothing at stake. Play one, play all, or skip ahead. No scores are kept, except by you.",
         "activities": [
             {
                 "id": "vibe",
                 "title": "Pick your vibe",
                 "description": "Choose a setting for the rest of today. Results are official-ish."
+            },
+            {
+                "id": "thisOrThat",
+                "title": "This or that",
+                "description": "Eight quick choices. No wrong answers, only revealing ones."
+            },
+            {
+                "id": "wouldYouRather",
+                "title": "Would you rather",
+                "description": "Seven slightly ridiculous dilemmas. Choose wisely, or at least quickly."
+            },
+            {
+                "id": "quiz",
+                "title": "Which archetype are you?",
+                "description": "Six questions, four fictional characters, zero science."
+            },
+            {
+                "id": "fortune",
+                "title": "Fortune department",
+                "description": "Predictions from a department with no qualifications whatsoever."
+            },
+            {
+                "id": "complimentRoast",
+                "title": "Compliment or gentle roast",
+                "description": "Pick your mode. Both come from a place of deep respect."
             }
         ],
         "vibe": {
@@ -252,6 +277,417 @@
                 }
             ],
             "again": "Pick another"
+        },
+        "shelfLabel": "Games",
+        "thisOrThat": {
+            "progress": "{n} of {total}",
+            "or": "or",
+            "pairs": [
+                {
+                    "id": "night",
+                    "a": {
+                        "label": "Night in",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "Night out",
+                        "lean": "bold"
+                    }
+                },
+                {
+                    "id": "plans",
+                    "a": {
+                        "label": "Plan everything",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "Wing it",
+                        "lean": "bold"
+                    }
+                },
+                {
+                    "id": "weather",
+                    "a": {
+                        "label": "Rain on the window",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "Sun on your face",
+                        "lean": "bold"
+                    }
+                },
+                {
+                    "id": "message",
+                    "a": {
+                        "label": "A perfectly crafted text",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "A five-minute voice note",
+                        "lean": "bold"
+                    }
+                },
+                {
+                    "id": "flavour",
+                    "a": {
+                        "label": "Sweet",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "Spicy",
+                        "lean": "bold"
+                    }
+                },
+                {
+                    "id": "watch",
+                    "a": {
+                        "label": "Re-watch a favourite",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "Something completely new",
+                        "lean": "bold"
+                    }
+                },
+                {
+                    "id": "hours",
+                    "a": {
+                        "label": "Early bird",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "Night owl",
+                        "lean": "bold"
+                    }
+                },
+                {
+                    "id": "trip",
+                    "a": {
+                        "label": "A cabin with a fireplace",
+                        "lean": "cosy"
+                    },
+                    "b": {
+                        "label": "A city you have never seen",
+                        "lean": "bold"
+                    }
+                }
+            ],
+            "summaryTitle": "Your picks",
+            "verdicts": {
+                "cosy": "Verdict: certified cosy. You know exactly what you like, and it usually involves a blanket.",
+                "bold": "Verdict: quietly adventurous. Your comfort zone has a revolving door.",
+                "even": "Verdict: perfectly balanced. Impossible to predict, which is half the charm."
+            },
+            "replay": "Play again"
+        },
+        "wouldYouRather": {
+            "progress": "Dilemma {n} of {total}",
+            "or": "or",
+            "questions": [
+                {
+                    "id": "pause",
+                    "a": {
+                        "label": "Have a pause button for real life",
+                        "response": "Excellent. A nap is now scheduled for the middle of every Monday."
+                    },
+                    "b": {
+                        "label": "Have a skip button for the boring bits",
+                        "response": "Bold. Queues are over in seconds, and you miss nothing of value."
+                    }
+                },
+                {
+                    "id": "talk",
+                    "a": {
+                        "label": "Be able to talk to cats",
+                        "response": "Prepare for a lot of complaints about dinner timing."
+                    },
+                    "b": {
+                        "label": "Be able to talk to plants",
+                        "response": "Very peaceful. Mostly they just ask for water and compliments."
+                    }
+                },
+                {
+                    "id": "perfect",
+                    "a": {
+                        "label": "Always know the perfect comeback",
+                        "response": "Arguments: won. Friends: slightly scared, but impressed."
+                    },
+                    "b": {
+                        "label": "Always know the perfect song for the moment",
+                        "response": "Life with a soundtrack. Every walk home becomes a music video."
+                    }
+                },
+                {
+                    "id": "house",
+                    "a": {
+                        "label": "Live in a house that always smells like fresh bread",
+                        "response": "Dangerous. You would never leave the kitchen again."
+                    },
+                    "b": {
+                        "label": "Live where the weather is always exactly right",
+                        "response": "No umbrella, ever. Truly the dream."
+                    }
+                },
+                {
+                    "id": "pet",
+                    "a": {
+                        "label": "Own a tiny dragon the size of a teacup",
+                        "response": "Adorable. Please keep it away from the curtains."
+                    },
+                    "b": {
+                        "label": "Have a small cloud that follows you and gives shade",
+                        "response": "Portable shade and dramatic entrances. Strong pick."
+                    }
+                },
+                {
+                    "id": "days",
+                    "a": {
+                        "label": "Replay any day from your past",
+                        "response": "Sentimental. Keep the good ones on repeat."
+                    },
+                    "b": {
+                        "label": "Preview any day of next week",
+                        "response": "Practical. You would never pack the wrong jacket again."
+                    }
+                },
+                {
+                    "id": "volume",
+                    "a": {
+                        "label": "Never be able to whisper again",
+                        "response": "Every secret is now a public announcement. Brave lifestyle."
+                    },
+                    "b": {
+                        "label": "Hum without stopping, forever",
+                        "response": "Everyone near you now knows your favourite song. By heart. Whether they like it or not."
+                    }
+                }
+            ],
+            "next": "Next dilemma",
+            "finished": "That is every dilemma. Your decision-making has been noted, and admired.",
+            "restart": "Start over"
+        },
+        "quiz": {
+            "disclaimer": "Just for fun: this is not a real personality test, and every result is fictional.",
+            "progress": "Question {n} of {total}",
+            "back": "Back",
+            "resultEyebrow": "You are",
+            "retake": "Take it again",
+            "archetypes": [
+                {
+                    "id": "velvet",
+                    "title": "The Velvet Strategist",
+                    "description": "Calm on the outside, three steps ahead on the inside. You have a plan, a backup plan and a snack for later."
+                },
+                {
+                    "id": "sunbeam",
+                    "title": "The Sunbeam",
+                    "description": "You make rooms warmer just by walking into them. Mildly unfair to everyone else, honestly."
+                },
+                {
+                    "id": "midnight",
+                    "title": "The Midnight Philosopher",
+                    "description": "Your best ideas arrive at 1 a.m. and refuse to be written down. The universe has questions, and so do you."
+                },
+                {
+                    "id": "plot-twist",
+                    "title": "The Plot Twist",
+                    "description": "Nobody can predict you, including you. Life around you is many things, but never boring."
+                }
+            ],
+            "questions": [
+                {
+                    "id": "saturday",
+                    "prompt": "A completely free Saturday. First move?",
+                    "options": [
+                        {
+                            "label": "Make a list. Ignore half of it.",
+                            "archetype": "velvet"
+                        },
+                        {
+                            "label": "Message someone and make plans",
+                            "archetype": "sunbeam"
+                        },
+                        {
+                            "label": "Sleep in, then think about the meaning of brunch",
+                            "archetype": "midnight"
+                        },
+                        {
+                            "label": "Leave the house and see what happens",
+                            "archetype": "plot-twist"
+                        }
+                    ]
+                },
+                {
+                    "id": "power",
+                    "prompt": "Pick a superpower, valid for one day only:",
+                    "options": [
+                        {
+                            "label": "Perfect timing, always",
+                            "archetype": "velvet"
+                        },
+                        {
+                            "label": "Making anyone laugh",
+                            "archetype": "sunbeam"
+                        },
+                        {
+                            "label": "Talking to the stars",
+                            "archetype": "midnight"
+                        },
+                        {
+                            "label": "Teleporting, destination random",
+                            "archetype": "plot-twist"
+                        }
+                    ]
+                },
+                {
+                    "id": "chat",
+                    "prompt": "Your role in the group chat:",
+                    "options": [
+                        {
+                            "label": "The one who actually books things",
+                            "archetype": "velvet"
+                        },
+                        {
+                            "label": "The hype department",
+                            "archetype": "sunbeam"
+                        },
+                        {
+                            "label": "The 2 a.m. deep question",
+                            "archetype": "midnight"
+                        },
+                        {
+                            "label": "A mystery photo, no context",
+                            "archetype": "plot-twist"
+                        }
+                    ]
+                },
+                {
+                    "id": "door",
+                    "prompt": "Choose a door:",
+                    "options": [
+                        {
+                            "label": "A library with a hidden passage",
+                            "archetype": "velvet"
+                        },
+                        {
+                            "label": "A garden in full bloom",
+                            "archetype": "sunbeam"
+                        },
+                        {
+                            "label": "A rooftop under the stars",
+                            "archetype": "midnight"
+                        },
+                        {
+                            "label": "No door. A slide.",
+                            "archetype": "plot-twist"
+                        }
+                    ]
+                },
+                {
+                    "id": "soundtrack",
+                    "prompt": "The soundtrack to your week:",
+                    "options": [
+                        {
+                            "label": "Instrumental, for focus",
+                            "archetype": "velvet"
+                        },
+                        {
+                            "label": "Anything you can dance badly to",
+                            "archetype": "sunbeam"
+                        },
+                        {
+                            "label": "Rainy-day lo-fi",
+                            "archetype": "midnight"
+                        },
+                        {
+                            "label": "Shuffle on everything, no skips",
+                            "archetype": "plot-twist"
+                        }
+                    ]
+                },
+                {
+                    "id": "cancelled",
+                    "prompt": "Someone cancels plans at the last minute. You:",
+                    "options": [
+                        {
+                            "label": "Already had a plan B",
+                            "archetype": "velvet"
+                        },
+                        {
+                            "label": "Reschedule immediately, with enthusiasm",
+                            "archetype": "sunbeam"
+                        },
+                        {
+                            "label": "Feel secretly, deeply relieved",
+                            "archetype": "midnight"
+                        },
+                        {
+                            "label": "Make new, much stranger plans",
+                            "archetype": "plot-twist"
+                        }
+                    ]
+                }
+            ]
+        },
+        "fortune": {
+            "disclaimer": "Fortunes are made up on the spot. Accuracy not guaranteed. Optimism guaranteed.",
+            "reveal": "Crack open a fortune",
+            "another": "Another one",
+            "copy": "Copy",
+            "copied": "Copied",
+            "share": "Share",
+            "copyFailed": "That did not copy. You can select the text and copy it yourself.",
+            "shareSuffix": "(from the fortune department)",
+            "fortunes": [
+                "A small, excellent surprise is likely to find you this week. Probably snack-shaped.",
+                "Someone is going to laugh at your joke harder than it deserves. Accept it graciously.",
+                "The stars suggest a nap. The stars are usually right about naps.",
+                "You might find money in an old jacket. Even if it only covers one coffee, it counts.",
+                "A song you love may come on at exactly the right moment. Act surprised.",
+                "Your next good idea is hiding in the shower. Allow extra time.",
+                "Something you were nervous about could go better than expected. Remember this fortune when it does.",
+                "Somebody, somewhere, is thinking about how much better you make things. The department declines to name names.",
+                "You may soon win an argument you did not even mean to have.",
+                "The forecast recommends one fewer worry and one extra dessert.",
+                "A stranger’s dog may choose you as its favourite person. Be worthy.",
+                "Expect a message that makes you smile at your phone like a mysterious person in a film.",
+                "Your to-do list will shrink, possibly because you lose it. Either way: progress.",
+                "This week’s lucky colour is whatever you are already wearing.",
+                "An ordinary afternoon could turn into a story you tell for years. Keep your shoes nearby.",
+                "Good news is on its way. It is taking the scenic route, but it is on its way."
+            ]
+        },
+        "complimentRoast": {
+            "modeLabel": "Choose your mode",
+            "compliment": "Compliment",
+            "roast": "Gentle roast",
+            "reveal": "Reveal one",
+            "another": "Another one",
+            "roastNote": "General-issue roast. Not based on any real evidence. Mostly.",
+            "compliments": [
+                "You have the rare ability to make ordinary plans feel like an event.",
+                "Your taste is suspiciously good. Who approved this?",
+                "You are the kind of person people save their best stories for.",
+                "Talking to you is like finding the cool side of the pillow.",
+                "You turn \"five more minutes\" of conversation into an hour, and nobody minds.",
+                "You are proof that kind and funny can live in the same person.",
+                "Somewhere, a group chat is better just because you are in it.",
+                "If your company came with a loyalty card, people would fill it in a week.",
+                "You make being yourself look effortless, which is very annoying for the rest of us.",
+                "Honestly? Overqualified for the role of main character."
+            ],
+            "roasts": [
+                "You have forty tabs open and remember why for exactly three of them.",
+                "You set five alarms with the full confidence of someone who will snooze all five.",
+                "Your \"I will just watch one episode\" has a perfect record of not happening.",
+                "You reply to messages in your head and then wonder why nobody heard back.",
+                "Your camera roll is mostly screenshots you will \"look at later\".",
+                "You cannot decide what to eat, but you will veto every single suggestion.",
+                "Your playlists have names only you understand. Mysterious. Slightly concerning.",
+                "You treat \"five minutes away\" as a feeling, not a measurement.",
+                "You say you are not hungry and then thoughtfully eat half of someone else’s fries.",
+                "You start a new hobby with total commitment, for about one week."
+            ]
         }
     },
     "cinema": {
@@ -309,6 +745,36 @@
     },
     "surprise": {
         "intro": "A few small things to open, download and keep. No wrapping paper to clean up.",
+        "exportFailed": "That image refused to be made. Try again, or try another browser.",
+        "mystery": {
+            "title": "A mystery gift",
+            "description": "Somewhere on this box is a way in. Turn it around and have a look.",
+            "faces": [
+                "Handle with care. Contents: something.",
+                "Warmer. Keep turning.",
+                "Tag: For you. Pull the ribbon.",
+                "Getting close. Tags like to hide at the back."
+            ],
+            "facing": "This side says: {side}",
+            "turnLeft": "Turn left",
+            "turnRight": "Turn right",
+            "pull": "Pull the ribbon",
+            "hint": "Need a hint?",
+            "moreHint": "Another hint",
+            "hints": [
+                "Boxes have more than one side.",
+                "Turn it with the arrows, or drag it sideways.",
+                "The tag is on the back. Once you can see it, pull the ribbon."
+            ],
+            "openAnyway": "Skip the puzzle and open it",
+            "opened": {
+                "eyebrow": "Voucher",
+                "title": "Good for one afternoon of nothing",
+                "body": "Redeemable any day, together with the person who made this site. Snacks included. No expiry date.",
+                "note": "Screenshot this. It counts."
+            },
+            "rewrap": "Wrap it up again"
+        },
         "card": {
             "title": "A card, for no reason",
             "front": "A card for no particular reason.",
