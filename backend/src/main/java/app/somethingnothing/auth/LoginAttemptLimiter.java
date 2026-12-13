@@ -9,16 +9,15 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
-
 /**
  * Counts failed logins per client address in a sliding time window.
  *
  * <p>In memory on purpose: one server, one visitor, so no Redis. A restart clears the
  * counters, which is acceptable for this threat model (casual guessing, not a botnet).
+ *
+ * <p>Two instances exist (see SecurityConfig): a generous one for the visitor's puzzle,
+ * and a strict one for the owner login.
  */
-@Component
 public class LoginAttemptLimiter {
 
     /** Upper bound on tracked addresses so a flood of fake IPs can't grow memory forever. */
@@ -29,10 +28,7 @@ public class LoginAttemptLimiter {
     private final Duration window;
     private final Clock clock;
 
-    public LoginAttemptLimiter(
-            @Value("${app.login.max-failures}") int maxFailures,
-            @Value("${app.login.failure-window}") Duration window,
-            Clock clock) {
+    public LoginAttemptLimiter(int maxFailures, Duration window, Clock clock) {
         this.maxFailures = maxFailures;
         this.window = window;
         this.clock = clock;

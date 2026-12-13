@@ -20,7 +20,7 @@ class ContentControllerTests {
     private MockMvc mvc;
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void servesContentFileAsUncachedJsonToTheVisitor() throws Exception {
         mvc.perform(get("/api/content"))
                 .andExpect(status().isOk())

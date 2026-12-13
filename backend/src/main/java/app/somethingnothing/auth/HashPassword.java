@@ -9,12 +9,21 @@ import java.nio.charset.StandardCharsets;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 /**
- * Tiny command-line tool that prints the BCrypt hash for {@code VISITOR_PASSWORD_HASH}.
+ * Tiny command-line tool that prints a BCrypt hash for {@code VISITOR_PASSWORD_HASH}
+ * or, with {@code --owner}, for {@code OWNER_PASSWORD_HASH}.
  *
  * <p>Run from {@code backend/}:
- * <pre>./mvnw -q compile exec:java -Dexec.mainClass=app.somethingnothing.auth.HashPassword</pre>
+ * <pre>
+ * ./mvnw -q compile exec:java -Dexec.mainClass=app.somethingnothing.auth.HashPassword
+ * ./mvnw -q compile exec:java -Dexec.mainClass=app.somethingnothing.auth.HashPassword -Dexec.args=--owner
+ * </pre>
  * It reads the password from the console (hidden) or stdin, so it never ends up in
- * shell history, and applies the same normalisation as login.
+ * shell history.
+ * <ul>
+ *   <li>Visitor passwords are normalised the same way as at login.</li>
+ *   <li>Owner passwords are taken exactly as typed, and must be at least
+ *       {@value Credentials#OWNER_MIN_PASSWORD_LENGTH} characters.</li>
+ * </ul>
  */
 public final class HashPassword {
 
@@ -22,12 +31,19 @@ public final class HashPassword {
     }
 
     public static void main(String[] args) throws IOException {
+        boolean owner = args.length > 0 && args[0].equals("--owner");
         String password = readPassword();
-        if (Credentials.normalize(password).isEmpty()) {
+        if (owner && password.length() < Credentials.OWNER_MIN_PASSWORD_LENGTH) {
+            System.err.println("The owner password must be at least "
+                    + Credentials.OWNER_MIN_PASSWORD_LENGTH + " characters.");
+            System.exit(1);
+        }
+        if (!owner && Credentials.normalize(password).isEmpty()) {
             System.err.println("Password must not be empty.");
             System.exit(1);
         }
-        System.out.println(new BCryptPasswordEncoder(12).encode(Credentials.normalize(password)));
+        String toHash = owner ? password : Credentials.normalize(password);
+        System.out.println(new BCryptPasswordEncoder(12).encode(toHash));
     }
 
     private static String readPassword() throws IOException {

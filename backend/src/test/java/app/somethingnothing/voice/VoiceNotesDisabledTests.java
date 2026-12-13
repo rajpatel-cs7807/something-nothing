@@ -23,7 +23,7 @@ class VoiceNotesDisabledTests {
     private MockMvc mvc;
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void saysSendingIsNotSetUp() throws Exception {
         mvc.perform(get("/api/voice-notes/config"))
                 .andExpect(status().isOk())

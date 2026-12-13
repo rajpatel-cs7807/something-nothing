@@ -64,7 +64,7 @@ class VoiceNoteControllerTests {
     }
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void reportsItsLimits() throws Exception {
         mvc.perform(get("/api/voice-notes/config"))
                 .andExpect(status().isOk())
@@ -81,13 +81,13 @@ class VoiceNoteControllerTests {
     }
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void requiresCsrfToken() throws Exception {
         mvc.perform(upload(WEBM, "audio/webm", "5")).andExpect(status().isForbidden());
     }
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void storesAValidRecordingWithItsDetails() throws Exception {
         mvc.perform(upload(WEBM, "audio/webm;codecs=opus", "12.5").with(csrf()))
                 .andExpect(status().isCreated())
@@ -104,7 +104,7 @@ class VoiceNoteControllerTests {
     }
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void refusesAFileThatIsNotTheAudioItClaims() throws Exception {
         byte[] png = Arrays.copyOf(new byte[] {(byte) 0x89, 'P', 'N', 'G'}, 64);
         mvc.perform(upload(png, "audio/webm", "5").with(csrf()))
@@ -115,7 +115,7 @@ class VoiceNoteControllerTests {
     }
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void refusesBadDurations() throws Exception {
         for (String seconds : new String[] {"0", "-3", "63", "NaN"}) {
             mvc.perform(upload(WEBM, "audio/webm", seconds).with(csrf()))
@@ -124,7 +124,7 @@ class VoiceNoteControllerTests {
     }
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void refusesOversizedRecordings() throws Exception {
         byte[] big = Arrays.copyOf(WEBM, 4096);
         mvc.perform(upload(big, "audio/webm", "5").with(csrf()))
@@ -133,7 +133,7 @@ class VoiceNoteControllerTests {
     }
 
     @Test
-    @WithMockUser
+    @WithMockUser(roles = "VISITOR")
     void stopsAcceptingOnceTheLimitIsReached() throws Exception {
         mvc.perform(upload(WEBM, "audio/webm", "5").with(csrf())).andExpect(status().isCreated());
         mvc.perform(upload(WEBM, "audio/webm", "5").with(csrf())).andExpect(status().isCreated());

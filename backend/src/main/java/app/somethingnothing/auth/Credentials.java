@@ -9,8 +9,14 @@ import java.util.Locale;
  * " something " and "SOMETHING" should all count. So both username and
  * password are trimmed and lower-cased before hashing and before checking.
  * The trade-off (a smaller password space) is covered by login rate limiting.
+ *
+ * <p>The owner login is different: only the username is normalised; the password is
+ * checked exactly as typed.
  */
 public final class Credentials {
+
+    /** Enforced by the hash tool for the owner password. */
+    public static final int OWNER_MIN_PASSWORD_LENGTH = 12;
 
     private Credentials() {
     }

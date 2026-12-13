@@ -1,6 +1,7 @@
 package app.somethingnothing.config;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -9,6 +10,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -28,24 +30,39 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
+import org.springframework.security.web.header.writers.CacheControlHeadersWriter;
+import org.springframework.security.web.header.writers.DelegatingRequestMatcherHeaderWriter;
 import org.springframework.security.web.header.writers.StaticHeadersWriter;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import app.somethingnothing.auth.Credentials;
+import app.somethingnothing.auth.LoginAttemptLimiter;
+import app.somethingnothing.auth.LoginManagers;
+import app.somethingnothing.auth.OwnerProperties;
 import app.somethingnothing.auth.VisitorProperties;
 
 /**
- * Security for a single-visitor site.
+ * Security for a site with one visitor and one owner.
  *
  * <ul>
- *   <li>Every {@code /api/**} route needs a session, except auth and health.</li>
- *   <li>Unauthenticated API calls get a plain 401 (no redirects or login pages).</li>
- *   <li>CSRF uses the cookie-to-header pattern for SPAs: {@code XSRF-TOKEN} cookie,
- *       {@code X-XSRF-TOKEN} header. Login itself is CSRF-protected too.</li>
- *   <li>Strict security headers, including a same-origin-only Content Security Policy.</li>
+ *   <li><b>Roles.</b> The visitor ({@code VISITOR}) can read the site content and send a
+ *       voice note. The owner ({@code OWNER}) can only review and delete voice notes. Each
+ *       role is refused the other's API.</li>
+ *   <li><b>Errors.</b> Unauthenticated API calls get a plain 401 and wrong-role calls a 403,
+ *       with no redirects or login pages.</li>
+ *   <li><b>CSRF.</b> The cookie-to-header pattern for SPAs: {@code XSRF-TOKEN} cookie and
+ *       {@code X-XSRF-TOKEN} header. Both logins are CSRF-protected too.</li>
+ *   <li><b>CORS.</b> Closed: the site is same-origin. Extra origins can be allowed with
+ *       {@code CORS_ALLOWED_ORIGINS}, but normally none should be.</li>
+ *   <li><b>Headers.</b> Strict: a same-origin-only Content Security Policy, {@code noindex},
+ *       and HSTS on HTTPS.</li>
  * </ul>
  */
 @Configuration
-@EnableConfigurationProperties(VisitorProperties.class)
+@EnableConfigurationProperties({VisitorProperties.class, OwnerProperties.class})
 public class SecurityConfig {
 
     static final String CONTENT_SECURITY_POLICY = String.join("; ",
@@ -65,13 +82,19 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             CookieCsrfTokenRepository csrfTokenRepository,
-            SecurityContextRepository securityContextRepository) throws Exception {
+            SecurityContextRepository securityContextRepository,
+            CorsConfigurationSource corsConfigurationSource) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/actuator/health", "/api/auth/**").permitAll()
-                        .requestMatchers("/api/**").authenticated()
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/api/auth/session", "/api/auth/login", "/api/auth/logout",
+                                "/api/admin/session", "/api/admin/login").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("OWNER")
+                        .requestMatchers("/api/**").hasRole("VISITOR")
                         // Static frontend files: the app shell is public, its data is not.
                         .anyRequest().permitAll())
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokenRepository))
                 .securityContext(context -> context.securityContextRepository(securityContextRepository))
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
@@ -80,14 +103,40 @@ public class SecurityConfig {
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
                         .deleteCookies("sn_session"))
                 .headers(headers -> headers
+                        // API responses are never cached. Static files set their own caching
+                        // (see StaticCacheConfig), so the blanket default is scoped to /api.
+                        .cacheControl(cache -> cache.disable())
+                        .addHeaderWriter(new DelegatingRequestMatcherHeaderWriter(
+                                PathPatternRequestMatcher.withDefaults().matcher("/api/**"),
+                                new CacheControlHeadersWriter()))
                         .contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY))
                         .referrerPolicy(referrer -> referrer.policy(ReferrerPolicy.SAME_ORIGIN))
+                        .httpStrictTransportSecurity(hsts -> hsts.maxAgeInSeconds(Duration.ofDays(365).toSeconds()))
                         .addHeaderWriter(new StaticHeadersWriter(
-                                "Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")))
+                                "Permissions-Policy", "camera=(), geolocation=(), microphone=(self)"))
+                        // A private site: keep it out of search engines, even if a link leaks.
+                        .addHeaderWriter(new StaticHeadersWriter("X-Robots-Tag", "noindex, nofollow")))
                 .requestCache(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable);
         return http.build();
+    }
+
+    /**
+     * Cross-origin access. Empty by default, which refuses every cross-origin request;
+     * same-origin requests (the site itself) are unaffected.
+     */
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${app.cors.allowed-origins:}") List<String> allowedOrigins) {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(allowedOrigins.stream().filter(origin -> !origin.isBlank()).toList());
+        config.setAllowedMethods(List.of("GET", "POST", "DELETE"));
+        config.setAllowedHeaders(List.of("Content-Type", "Accept", "X-XSRF-TOKEN"));
+        config.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
     }
 
     /** Readable by page scripts (that's the point of the pattern); SameSite + Secure like the session. */
@@ -111,20 +160,56 @@ public class SecurityConfig {
                 new CsrfAuthenticationStrategy(csrfTokenRepository)));
     }
 
+    /** The visitor and owner credential checks, kept apart (see LoginManagers). */
     @Bean
-    UserDetailsService userDetailsService(VisitorProperties visitor) {
-        return new InMemoryUserDetailsManager(User
-                .withUsername(Credentials.normalize(visitor.username()))
-                .password("{bcrypt}" + visitor.passwordHash())
-                .roles("VISITOR")
-                .build());
+    LoginManagers loginManagers(VisitorProperties visitor, OwnerProperties owner) {
+        AuthenticationManager ownerManager = owner.configured()
+                ? managerFor(Credentials.normalize(owner.username()), owner.passwordHash(), "OWNER")
+                : authentication -> {
+                    throw new BadCredentialsException("Owner login is not configured");
+                };
+        return new LoginManagers(
+                managerFor(Credentials.normalize(visitor.username()), visitor.passwordHash(), "VISITOR"),
+                ownerManager);
     }
 
+    /**
+     * Deliberately empty. There's no global login (form login and HTTP Basic are off):
+     * every login goes through its own controller and LoginManagers. Declaring this also
+     * stops Spring Boot from creating its default user with a generated password.
+     */
     @Bean
-    AuthenticationManager authenticationManager(UserDetailsService userDetailsService) {
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
+    UserDetailsService noGlobalUsers() {
+        return new InMemoryUserDetailsManager();
+    }
+
+    private static AuthenticationManager managerFor(String username, String bcryptHash, String role) {
+        var users = new InMemoryUserDetailsManager(User
+                .withUsername(username)
+                .password("{bcrypt}" + bcryptHash)
+                .roles(role)
+                .build());
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
         provider.setPasswordEncoder(PasswordEncoderFactories.createDelegatingPasswordEncoder());
         return new ProviderManager(provider);
+    }
+
+    /** Generous: the visitor's entry screen is a puzzle, and guessing is part of it. */
+    @Bean
+    LoginAttemptLimiter visitorLoginLimiter(
+            @Value("${app.login.max-failures}") int maxFailures,
+            @Value("${app.login.failure-window}") Duration window,
+            Clock clock) {
+        return new LoginAttemptLimiter(maxFailures, window, clock);
+    }
+
+    /** Strict: the owner has nothing to guess. */
+    @Bean
+    LoginAttemptLimiter ownerLoginLimiter(
+            @Value("${app.owner-login.max-failures}") int maxFailures,
+            @Value("${app.owner-login.failure-window}") Duration window,
+            Clock clock) {
+        return new LoginAttemptLimiter(maxFailures, window, clock);
     }
 
     @Bean
