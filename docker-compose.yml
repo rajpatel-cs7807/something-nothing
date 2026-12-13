@@ -77,9 +77,10 @@ services:
             retries: 3
         read_only: true
         tmpfs:
-            # nginx writes its pid and temp files here, and renders its config into conf.d.
+            # nginx writes its pid and temp files here, and renders its config into conf.d
+            # at start-up, as its own user (uid 101), so that mount must belong to it.
             - /tmp
-            - /etc/nginx/conf.d
+            - /etc/nginx/conf.d:uid=101,gid=101,mode=0755
         cap_drop: [ALL]
         security_opt: [no-new-privileges:true]
         restart: unless-stopped
