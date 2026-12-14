@@ -206,7 +206,7 @@ function Envelope() {
             onViewportEnter={() => track('letter', 'opened the envelope')}
             variants={{ closed: { rotate: 0 }, open: { rotate: [0, -4, 3, -2, 0] } }}
             transition={{ duration: 0.5 }}
-            className="relative z-10 mx-auto -mb-8 h-[clamp(7rem,18svh,9.5rem)] w-[min(80%,30rem)] [perspective:900px]"
+            className="relative z-10 mx-auto -mb-8 h-[clamp(7rem,18svh,9.5rem)] w-[min(80%,30rem)] [perspective:900px] max-sm:w-[64%]"
         >
             {/* Inside of the envelope: a darker lining with tiny hearts. */}
             <div className="absolute inset-0 rounded-xl bg-rose bg-[radial-gradient(circle,rgb(255_255_255/0.35)_1.5px,transparent_2px)] bg-[length:14px_14px] shadow-[0_22px_34px_-18px_rgb(0_0_0/0.5)]" />
