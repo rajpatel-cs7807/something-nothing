@@ -104,6 +104,51 @@
             transform: translateX(8px);
         }
     }
+    @keyframes scroll-dot {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        70% {
+            transform: translateY(14px);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(14px);
+            opacity: 0;
+        }
+    }
+    @keyframes paper-sway {
+        0%,
+        100% {
+            transform: rotate(0deg) translateY(0);
+        }
+        50% {
+            transform: rotate(0.8deg) translateY(-6px);
+        }
+    }
+    @keyframes marquee {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    @keyframes drift {
+        0%,
+        100% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+            transform: translate(10px, -18px) rotate(8deg);
+        }
+        66% {
+            transform: translate(-8px, -8px) rotate(-6deg);
+        }
+    }
+    @keyframes shimmer {
+        to {
+            background-position: 200% center;
+        }
+    }
 }
 
 /* ---------------------------------------------------------------- themes */

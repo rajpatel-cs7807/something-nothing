@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
 import { Button } from '../../../ui/Button';
+import { Kitty } from '../../../ui/Kitty';
 import { Confetti } from '../../../ui/Confetti';
 import { useJourney } from '../JourneyProvider';
 import { achievements } from '../keepsakes/achievements';
@@ -68,7 +69,11 @@ export function CeremonySection() {
     );
 
     return (
-        <Section id="ceremony" layout="flow" className="max-lg:pt-[44svh]">
+        <Section
+            id="ceremony"
+            layout="flow"
+            className="pt-[clamp(6rem,22svh,12rem)] max-lg:pt-[44svh]"
+        >
             <div className="grid gap-8 lg:max-w-[min(36rem,44vw)]">
                 <div>
                     <Eyebrow>{copy.eyebrow}</Eyebrow>
@@ -87,9 +92,16 @@ export function CeremonySection() {
                             onProgress={onProgress}
                         />
                     ) : (
-                        <p className="max-w-[9rem] font-hand text-3xl leading-tight text-cream">
-                            {copy.done}
-                        </p>
+                        <div className="flex max-w-[11rem] flex-col items-start gap-1">
+                            <Kitty
+                                spot="ceremony"
+                                mood="happy"
+                                className="size-[clamp(5rem,13svh,7rem)]"
+                            />
+                            <p className="font-hand text-3xl leading-tight text-cream">
+                                {copy.done}
+                            </p>
+                        </div>
                     )}
                     <ol className="grid min-w-0 flex-1 basis-60 gap-2">
                         <AnimatePresence initial={false}>

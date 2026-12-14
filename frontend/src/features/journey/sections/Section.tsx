@@ -1,5 +1,5 @@
 import { m } from 'motion/react';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
 import type { SectionId } from '../../../content/ids';
 import { cx } from '../../../lib/cx';
@@ -60,7 +60,11 @@ export function Eyebrow({ children }: { children: ReactNode }) {
     return <p className="eyebrow">{children}</p>;
 }
 
-/** A section title whose words rise into place one after another. */
+/**
+ * A section title whose words rise into place one after another. The heading
+ * itself is what watches the viewport: each word starts tucked below its own
+ * clipped line, where the browser would never report it as visible.
+ */
 export function Title({
     id,
     children,
@@ -72,8 +76,11 @@ export function Title({
 }) {
     const words = children.split(' ');
     return (
-        <h2
+        <m.h2
             id={id}
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.2 }}
             className={cx(
                 'mt-4',
                 size === 'hero' && 'text-hero',
@@ -84,25 +91,26 @@ export function Title({
             <span className="sr-only">{children}</span>
             <span aria-hidden>
                 {words.map((word, i) => (
-                    <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-                        <m.span
-                            className="inline-block"
-                            initial={{ y: '105%' }}
-                            whileInView={{ y: 0 }}
-                            viewport={{ once: true, amount: 0.6 }}
-                            transition={{
-                                duration: 0.8,
-                                delay: i * 0.06,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
-                        >
-                            {word}
-                            {i < words.length - 1 && ' '}
-                        </m.span>
-                    </span>
+                    <Fragment key={i}>
+                        {/* The space sits between the boxes: inside an inline-block it would collapse. */}
+                        {i > 0 && ' '}
+                        <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                            <m.span
+                                className="inline-block"
+                                variants={{ hidden: { y: '105%' }, shown: { y: 0 } }}
+                                transition={{
+                                    duration: 0.8,
+                                    delay: i * 0.06,
+                                    ease: [0.22, 1, 0.36, 1],
+                                }}
+                            >
+                                {word}
+                            </m.span>
+                        </span>
+                    </Fragment>
                 ))}
             </span>
-        </h2>
+        </m.h2>
     );
 }
 

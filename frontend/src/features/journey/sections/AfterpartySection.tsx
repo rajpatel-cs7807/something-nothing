@@ -7,7 +7,7 @@ export function AfterpartySection() {
     const { afterparty } = useContent();
 
     return (
-        <Section id="afterparty" layout="flow">
+        <Section id="afterparty" layout="flow" className="max-lg:pt-[42svh]">
             <div className="max-w-2xl">
                 <Eyebrow>{afterparty.eyebrow}</Eyebrow>
                 <Title id="afterparty-title">{afterparty.title}</Title>

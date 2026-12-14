@@ -2,6 +2,7 @@ import { AnimatePresence, m } from 'motion/react';
 
 import { useContent } from '../../../content/ContentProvider';
 import { Button } from '../../../ui/Button';
+import { Kitty } from '../../../ui/Kitty';
 import { GIFT_PHASES } from '../giftPhases';
 import { useStage } from '../stage';
 import { useWorldMode } from '../worldMode';
@@ -57,7 +58,29 @@ export function GiftSection() {
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.6, delay: 0.9 }}
                         >
-                            <p className="font-display text-title font-bold">{copy.reveal.title}</p>
+                            <div className="flex items-center gap-3">
+                                <p className="font-display text-title font-bold">
+                                    {copy.reveal.title}
+                                </p>
+                                <m.span
+                                    aria-hidden
+                                    className="shrink-0"
+                                    initial={{ opacity: 0, scale: 0.3, rotate: -20 }}
+                                    animate={{ opacity: 1, scale: 1, rotate: 6 }}
+                                    transition={{
+                                        delay: 2.4,
+                                        type: 'spring',
+                                        stiffness: 240,
+                                        damping: 12,
+                                    }}
+                                >
+                                    <Kitty
+                                        spot="gift"
+                                        mood="happy"
+                                        className="size-[clamp(5rem,13svh,7.5rem)]"
+                                    />
+                                </m.span>
+                            </div>
                             {mode === 'flat' && (
                                 <>
                                     <p className="mt-4 font-display text-[clamp(3rem,12vw,7rem)] leading-none font-extrabold text-marigold">

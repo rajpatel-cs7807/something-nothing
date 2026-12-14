@@ -118,11 +118,11 @@ export function Afterparty() {
                 {fillTemplate(copy.limit, { minutes: String(Math.round(maxSeconds / 60)) })}
             </p>
 
-            <div className="relative mt-16 max-w-xl rounded-[1.75rem] border border-cream/15 bg-dusk/80 p-[clamp(1.25rem,3vw,2rem)] backdrop-blur">
+            <div className="relative mt-[clamp(4.5rem,12svh,6.5rem)] max-w-xl rounded-[1.75rem] border border-cream/15 bg-dusk/80 p-[clamp(1.25rem,3vw,2rem)] backdrop-blur">
                 <Kitty
                     spot="voice"
                     mood={outcome === 'sent' ? 'happy' : live ? 'idle' : 'wave'}
-                    className="absolute -top-14 right-6 size-20"
+                    className="absolute -top-[clamp(4.5rem,11svh,6rem)] right-4 size-[clamp(5.5rem,14svh,7.5rem)]"
                 />
 
                 {outcome ? (
