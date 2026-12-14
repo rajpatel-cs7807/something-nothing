@@ -168,6 +168,8 @@ export const siteContentSchema = z.object({
     note: z.object({
         eyebrow: text,
         greeting: text,
+        /** The button on the sealed envelope. */
+        open: text,
         lines: texts(2, 10),
         /** `{name}` is filled in with the signature. */
         signoff: text,
