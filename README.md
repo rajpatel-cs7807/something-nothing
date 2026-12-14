@@ -1,9 +1,9 @@
 # Something Nothing
 
 A small, private, interactive website made as a gift for one person. It's mostly
-"nothing", except it's actually something: a short, art-directed experience with
-chapters to scroll through, little games, things to download, a certificate and an
-optional voice note at the end.
+"nothing", except it's actually something: a cinematic, scroll-driven 3D journey
+with a few things to play with, keepsakes to download, a certificate she earns, and an
+optional voice note at the end. The copy is in Hinglish.
 
 There is one visitor (the person it's made for) and one owner (the person who made it).
 
@@ -30,30 +30,30 @@ There is one visitor (the person it's made for) and one owner (the person who ma
 ## The experience
 
 ```
-Entry checkpoint → Disclaimer → Welcome → Six chapters (one scrolling page) → Finale
-      /             /hello      /hello/welcome          /space                 /finale
+Entry checkpoint  →  The journey (one scrolling page over a 3D world)
+      /                 /journey
 ```
 
 1. **Entry checkpoint** (`/`). A login with a puzzle: the password is hidden in plain
    sight on the page, and the hints give it away in the end.
-2. **Disclaimer** (`/hello`). An "expectation level" slider with a reply for each level.
-3. **Welcome** (`/hello/welcome`). A greeting over a small 3D paper scene, or a 2D version
-   on weak devices, with data saver on, or with reduced motion.
-4. **Six chapters** (`/space`). One scrolling page. Each chapter opens when the one before
-   it is done, and done chapters stay open to revisit.
-   - **A Little Space for You:** how are you arriving today?
-   - **The Happiness Department:** memos, one at a time, to keep or shuffle
-   - **The Fun Zone:** six small games
-   - **The Mini Cinema:** three short animated-typography films, with transcripts
-   - **The Surprise Room:** a mystery gift box, a card, wallpapers, stickers and a playlist
-   - **A Little Note:** a short one
-5. **Finale** (`/finale`, opens once all chapters are done).
-   1. A five-question challenge about the site, with hints and skips.
-   2. A certificate to download as an A4 PDF.
-   3. An optional voice note (the "afterparty").
-   4. A closing screen.
+2. **The journey** (`/journey`). One continuous page; as she scrolls, the camera flies
+   through a dark 3D world between nine sections:
+   - **Arrival:** her name, while dust gathers into a glowing orb
+   - **Vibe check:** her mood recolours the orb and the world's light
+   - **Taareef ka dabba:** a glass jar; each tap pulls a compliment (or a general-issue roast)
+   - **Apna aasmaan:** she taps stars onto the sky, names her constellation, and
+     downloads it as a phone wallpaper
+   - **Surprise:** shake, untie and open a gift box. It's empty; then sparks rise out of
+     it and spell her name
+   - **Chitthi:** a short note
+   - **Certificate:** no quiz; she presses and holds a wax seal, the server issues her
+     certificate number, and an A4 PDF lists "official findings" from what she did
+   - **Afterparty:** an optional voice note
+   - **The end:** a wide shot of what she made
 
-Progress is saved in the browser, so a refresh or a later visit picks up where she left off.
+Her journey is saved on the server (and in her browser), so it follows her between
+devices and the certificate can quote it. The old addresses (`/hello`, `/space`, …)
+redirect to `/journey`.
 
 The owner reviews voice notes at **`/admin`**, with a separate login.
 
@@ -63,24 +63,19 @@ The owner reviews voice notes at **`/admin`**, with a separate login.
   Sessions use HttpOnly, SameSite=Strict cookies with CSRF protection and rate limiting.
 - **Private copy.** Everything after the entry screen comes from `GET /api/content`, served
   only after login. None of it is in the public JavaScript bundle.
-- **Fun Zone games:** Pick your vibe, This or that, Would you rather, a just-for-fun
-  personality quiz, a fortune generator (no repeats until the deck runs out), and
-  compliment or gentle roast.
-- **Mystery gift:** a CSS 3D box. Turn it with buttons, arrow keys or a drag, find the
-  tag, and pull the ribbon. There are hints and a "skip the puzzle" way out.
-- **Downloads drawn in the browser:** a card, phone and desktop wallpapers, and six
-  transparent-background stickers, saved as PNG.
-- **Certificate:** an on-screen preview and a vector A4 landscape PDF made in the browser,
-  with her name, the issue date and a certificate number.
+- **Real 3D:** React Three Fiber, lazy-loaded only on capable devices. Every 3D action
+  also has a normal button, and there is a flat version for no WebGL or reduced motion.
+- **Keepsakes drawn in the browser:** a constellation wallpaper (PNG) and the
+  certificate (A4 PDF at 300 dpi, using the site's fonts).
+- **Copy in Hinglish:** all of it in `site-content.json`, validated by a schema.
 - **Voice note:** record, listen back, re-record, then send after a second confirmation.
   The microphone is requested only when she presses Start and released when recording
   stops. Sending is optional, and so is the whole step.
-- **Owner page** (`/admin`): list, play and delete voice notes.
+- **Owner page** (`/admin`): list, play and delete voice notes; see or reset her journey.
 - **Accessibility:**
   - semantic headings, landmarks and a skip link
   - full keyboard support and visible focus
   - announced status messages
-  - a transcript for every film
   - reduced motion respected throughout
 - **Performance:**
   - every page after the entry screen is a lazy chunk
@@ -96,8 +91,7 @@ The owner reviews voice notes at **`/admin`**, with a separate login.
 | Screen | Image |
 |---|---|
 | Entry checkpoint | _screenshot to come_ (`docs/screenshots/login.png`) |
-| Welcome | _screenshot to come_ (`docs/screenshots/welcome.png`) |
-| Chapters | _screenshot to come_ (`docs/screenshots/chapters.png`) |
+| Journey | _screenshot to come_ (`docs/screenshots/journey.png`) |
 | Certificate | _screenshot to come_ (`docs/screenshots/certificate.png`) |
 | Afterparty | _screenshot to come_ (`docs/screenshots/afterparty.png`) |
 
@@ -105,11 +99,11 @@ The owner reviews voice notes at **`/admin`**, with a separate login.
 
 | Part | Stack |
 |---|---|
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, Motion, React Router, zod, three.js (welcome scene), pdf-lib (certificate) |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, Motion, React Router, zod, three.js with React Three Fiber and drei (the 3D world), pdf-lib (certificate) |
 | Backend | Java 25, Spring Boot 4.2, Spring Security. Built with the Maven wrapper |
 | Serving | nginx (unprivileged) for the frontend, proxying `/api` to the backend |
 | Voice-note storage | A local folder (development) or private files in ImageKit (production) |
-| Database | None (see [Database](#database)) |
+| Database | PostgreSQL in production, an H2 file locally (see [Database](#database)) |
 
 ```mermaid
 flowchart LR
@@ -120,7 +114,8 @@ flowchart LR
     S --> V{voice-note storage}
     V --> F[(local folder / Docker volume)]
     V --> I[(ImageKit<br/>private files)]
-    B -. progress, certificate id .-> L[(browser localStorage)]
+    S --> D[(PostgreSQL<br/>her journey)]
+    B -. offline copy .-> L[(browser localStorage)]
 ```
 
 - The browser only ever talks to one origin. So there's no CORS, and cookies stay
@@ -149,9 +144,9 @@ something-nothing/
 │   └── Dockerfile
 ├── frontend/                   React app
 │   ├── src/
-│   │   ├── app/                routes, layouts, progress provider
+│   │   ├── app/                routes and layouts
 │   │   ├── content/            content schema, public copy (public.ts), admin copy
-│   │   ├── features/           login, intro, experience (chapters, games, surprise), finale, admin
+│   │   ├── features/           login, journey (page, sections, 3D world, keepsakes, voice), admin
 │   │   ├── ui/ lib/ styles/    shared components, helpers, design tokens
 │   │   └── test/               test setup and an in-memory fake API
 │   ├── nginx/                  server config and security headers for the container
@@ -238,8 +233,8 @@ npm run dev
 
 Open http://localhost:5173. The owner page is http://localhost:5173/admin.
 
-To clear her saved progress while testing, clear the site's data in the browser. Progress
-is stored under the `localStorage` key `something-nothing:progress:v1`.
+To reset her journey while testing, use "Reset her journey" at `/admin` and clear the
+site's data in the browser (the local copy is under `something-nothing:journey`).
 
 ## Environment variables
 
@@ -281,6 +276,14 @@ Every variable is also explained in [.env.example](.env.example).
 | `VOICE_NOTES_MAX_SIZE` | `5MB` | Largest recording accepted (hard request ceiling: 10 MB) |
 | `VOICE_NOTES_MAX_SECONDS` | `120` | Longest recording. The recorder stops itself there |
 | `VOICE_NOTES_MAX_COUNT` | `20` | Most recordings kept at once |
+
+**Database**
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DB_URL` | an H2 file in `backend/data/` | JDBC URL, e.g. `jdbc:postgresql://HOST:5432/DB?sslmode=require`. Leave unset (not empty) locally |
+| `DB_USERNAME` | `sa` | Database user |
+| `DB_PASSWORD` | empty | Database password. Required by Docker Compose for its PostgreSQL |
 
 **Server and networking**
 
@@ -335,14 +338,19 @@ docker build -t something-nothing-frontend \
 
 ## Database
 
-**There is no database, so there is nothing to set up or migrate.**
-- The two logins come from environment variables.
-- The site copy is a JSON file.
-- Sessions live in the backend's memory.
-- Her progress lives in her own browser.
-- Voice notes are files: local, or in ImageKit.
+One small table holds her journey: a JSON state (sections reached, mood, jar counts,
+constellation, gift, sealed) plus the certificate number and issue date. Flyway creates it
+on start-up; there is nothing to run by hand.
 
-[ADR-018](docs/DECISIONS.md) explains why, and when it would be worth revisiting.
+- **Locally:** leave `DB_*` unset. The backend uses an H2 file in `backend/data/`
+  (git-ignored). Delete that folder to start over.
+- **Docker Compose:** a `db` container runs PostgreSQL 17 with a `db-data` volume. Set
+  `DB_PASSWORD` in `.env`; Compose sets `DB_URL` and `DB_USERNAME`.
+- **Production:** any PostgreSQL works. A free Neon or Render Postgres database is plenty:
+  set `DB_URL` (with `sslmode=require`), `DB_USERNAME` and `DB_PASSWORD` on the backend.
+
+Sessions and login rate limits still live in memory, and the copy is still a JSON file.
+[ADR-020](docs/DECISIONS.md) explains the choice.
 
 ## Checks: tests, lint, types, build
 
@@ -473,14 +481,11 @@ The full list, and the honest limitations, are in [docs/SECURITY.md](docs/SECURI
   limit is the real cap.
 - The ImageKit storage was built from ImageKit's API documentation and tested against a
   fake of its API, not a live account. Do the one-time real check above.
-- The playlist link is a placeholder until a real one is added
-  (`surprise.playlist.url` in `site-content.json`). Until then the site says it's still
-  being put together; it doesn't show a dead button.
-- The Mini Cinema uses animated typography, not video, because no clips were supplied.
+- The certificate PDF is a 300 dpi image of the drawing, so its text isn't selectable.
 - There are no screenshots in the repo yet.
 
 **Future ideas** (only if needed)
-- Add a real playlist link and screenshots.
+- Add screenshots.
 - Two-factor login for the owner.
 - An email or push notification to the owner when a voice note arrives.
 

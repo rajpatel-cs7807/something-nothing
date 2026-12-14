@@ -19,23 +19,26 @@ not fabricated personal history.
 | # | Screen | Route | Summary |
 |---|---|---|---|
 | 1 | Login | `/` | Single-visitor entry. Clues sit on the page itself, a hint button gives bigger hints step by step, and wrong guesses get kind, witty replies. Real server-side check. |
-| 2 | Disclaimer | `/hello` | Self-aware note that lowers expectations, plus an "expectation level" slider. |
-| 3 | Welcome | `/hello/welcome` | Cinematic type reveal over a light 3D scene (with a 2D fallback). Skip and Enter. No sound. |
-| 4 | Main experience | `/space` | One scrolling page with six chapters. They unlock in turn but always stay revisitable, and progress is saved locally. |
-| 5 | Final challenge | `/finale` | ~5 questions about things shown on the site. Hints and a skip option. |
-| 6 | Certificate | `/finale` | Preview, then a real A4 PDF with her name, the date and an ID. Optionally signed "Sisis". |
-| 7 | Afterparty | `/finale` | Optional voice note (opt-in, preview, delete, re-record, explicit send) or "Not now". Then a short closing line. |
-| — | Admin | `/admin` | Owner only: list, play and delete voice notes. |
+| 2 | The journey | `/journey` | One continuous scrolling page over a 3D world. The camera flies between stations as she scrolls; nothing is locked and a chapter rail (or "03 / 09" menu on phones) jumps anywhere. |
+| — | Admin | `/admin` | Owner only: voice notes (list, play, delete) and her journey (summary, reset). |
 
-**The six chapters:**
-1. A Little Space for You: welcome and a mood picker
-2. The Happiness Department: flip cards, shuffle, favourites
-3. The Fun Zone: This or That, Would You Rather, the personality quiz, the fortune
-   generator, Compliment or Roast, Pick Your Vibe
-4. The Mini Cinema: original animated-type scenes with captions
-5. The Surprise Room: card, wallpaper, sticker pack, playlist placeholder, mystery gift
-   (3D)
-6. A Little Note: short, simple and editable
+Old addresses (`/hello`, `/hello/welcome`, `/space`, `/finale`) redirect to `/journey`.
+
+**The sections:**
+1. Arrival: "Hi, Aarti." while dust gathers into a glowing orb
+2. Vibe check: her mood recolours the orb and the world's light
+3. Taareef ka dabba: a glass jar of compliments (or general-issue roasts), one chit per tap
+4. Apna aasmaan: she places stars on the sky, names the constellation, and downloads it as
+   a phone wallpaper
+5. Surprise: shake, untie and open a gift box; it is empty, then sparks spell her name
+6. Chitthi: a short typographic note, signed "Sisis"
+7. Certificate: she holds down a wax seal (no quiz); the server issues her certificate
+   number, and an A4 PDF lists "official findings" from what she actually did
+8. Afterparty: optional voice note (opt-in, preview, re-record, explicit send)
+9. The end: a wide shot of the orb, her sky and the seal
+
+Every 3D action also has a normal page control, and devices without WebGL (or with
+reduced motion) get a flat version.
 
 ## 4. Non-goals
 
@@ -65,8 +68,9 @@ not fabricated personal history.
 
 ## 6. Data
 
-- **Saved in her browser:** completed chapters, mood, favourite notes, challenge done,
-  certificate ID, whether the intro has been seen.
-- **Stored by the server:** voice notes only. In a local folder, that's the audio plus a small
+- **Her journey** (sections reached, mood, jar counts, constellation, gift opened, sealed)
+  is saved to the server's database, with a copy in her browser so it works offline.
+  The certificate number and issue date are created once, on the server.
+- **Voice notes:** In a local folder, that's the audio plus a small
   JSON file (id, createdAt, expiresAt, contentType, sizeBytes, durationSec). In ImageKit, it's
   one private file per note, with the duration and expiry as tags.

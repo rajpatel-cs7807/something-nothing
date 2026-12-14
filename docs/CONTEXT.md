@@ -6,8 +6,9 @@ when something important changes.
 ## What this is
 
 **Something Nothing** is a personal gift website for the creator's best friend, Aarti
-(19, a university student). It should feel like a carefully art-directed little experience:
-warm, witty, playful and polished.
+(19, a university student). Since the creative overhaul it is one
+continuous, cinematic 3D journey: a dark "midnight and marigold" world behind a single
+scrolling page (ADR-021). Warm, witty, slightly flirty, polished.
 
 ## Hard rules (do not break)
 
@@ -18,10 +19,12 @@ warm, witty, playful and polished.
    A test checks the content file for this.
 3. **No invented facts**: no made-up memories, traits, preferences, promises or feelings.
    There are no photos.
-4. **Tone**: mature, warm, witty, playful.
-   - Gentle teasing is fine, but never insulting or pressuring.
-   - At most one or two lightly flirty lines in the whole site.
-   - No baby-talk, mascots, heart overload or sugary filler.
+4. **Tone and language**: natural Hinglish mixed with simple English, the way Indian
+   college students actually talk. Funny, witty, warm, occasionally sarcastic.
+   - Light flirting is welcome, but not in every line, and never pressuring.
+   - Teasing is fine; insults and body jokes are not. Roasts are "general-issue".
+   - No overdone Hindi, Bollywood dialogue, cringe pickup lines, baby-talk or heart overload.
+   - All copy lives in `site-content.json` (private) and `public.ts` (entry screen).
 5. **Bigg Boss**: at most one tiny, harmless wink. Never mock her for watching it.
 6. **No tool or vendor credits** in the code, comments, commits or site copy.
 
@@ -46,6 +49,7 @@ warm, witty, playful and polished.
 | 06 | Cloud voice storage, owner admin, security hardening, Docker | ✅ Done |
 | 07 | Polish, performance, accessibility, QA | ✅ Done |
 | 08 | Final review + README | ✅ Done |
+| — | Creative overhaul: single-page 3D journey, Hinglish copy, journey saved in a database | ✅ Done |
 
 ## Open items
 
@@ -53,10 +57,8 @@ warm, witty, playful and polished.
   voice notes as private ImageKit files (ADR-019). Which host is used
   is still the creator's choice. Behind any proxy other than the bundled nginx, check that
   client addresses reach the backend correctly (`docs/SECURITY.md`).
-- The playlist link in the Surprise Room is a placeholder until the creator supplies one.
-  Set `surprise.playlist.url` (HTTPS only) in `site-content.json`.
-- The Mini Cinema has no video clips: none were supplied, so it uses original
-  animated-typography scenes only (ADR-011). Real clips can be added later if provided.
+- Production needs a PostgreSQL database for her journey (`DB_URL`, `DB_USERNAME`,
+  `DB_PASSWORD`; ADR-020). Locally the backend uses a file database in `backend/data/`.
 - Voice notes are off until `VOICE_NOTES_DIR` or `VOICE_NOTES_IMAGEKIT_PRIVATE_KEY` is set, and `/admin`
   stays shut until `OWNER_USERNAME` / `OWNER_PASSWORD_HASH` are set. Both are the creator's to
   fill in.

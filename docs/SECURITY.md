@@ -41,6 +41,15 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
 - Recordings expire after `VOICE_NOTES_RETENTION` (default 60 days). They are purged at
   startup and every hour.
 
+**Her journey**
+- `PUT /api/journey` accepts only the bounded shape in `JourneyState` (ids and mood by
+  pattern, counts 0–9999, at most 12 stars in the unit square, a 40-character name with no
+  control characters or `<>`); anything else is a `400`. It is visitor-only and needs CSRF.
+- The certificate number is made on the server with `SecureRandom`, once; the browser
+  can't choose or change it.
+- The database is only reachable by the backend (internal network in Compose,
+  `sslmode=require` for hosted PostgreSQL) and its password comes from the environment.
+
 **HTTP**
 - A strict same-origin Content Security Policy, with no inline scripts or styles and no
   third-party hosts. Also `frame-ancestors 'none'`, nosniff, a same-origin referrer,
@@ -67,7 +76,7 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
 | All voice notes, local folder | Stop the app, then delete the files in `VOICE_NOTES_DIR` |
 | All voice notes, Docker volume | `docker compose down -v` (this removes the `voice-notes` volume) |
 | All voice notes, ImageKit | Delete the `VOICE_NOTES_IMAGEKIT_FOLDER` folder in the ImageKit media library |
-| Her progress, certificate id and choices | They exist only in her browser: clearing the site's data removes them |
+| Her journey and certificate number | `/admin` → **Reset her journey** (or `DELETE /api/admin/journey`); her browser keeps a copy until its site data is cleared |
 | Sessions | Restarting the backend ends every session |
 
 Deleting through `/admin` removes both the recording and its details file at once.
@@ -82,7 +91,7 @@ nobody acts.
   the site's copy and the upload form.
 - **Restarts reset some state.** Sessions and rate-limit counters live in memory. A restart
   logs everyone out and also clears failed-login counts. There's one instance, so that's
-  accepted (ADR-005, ADR-018).
+  accepted (ADR-005, ADR-020).
 - **Rate limits are per address.** Visitors behind one shared network share a limit, and an
   attacker with many addresses gets many attempts. The owner password's length (at least
   12 characters, case-sensitive) is the real defence there.

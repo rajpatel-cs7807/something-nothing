@@ -145,7 +145,7 @@ A frontend test validates the real JSON against the schema, so an editing mistak
 ## ADR-008: Plain three.js for the 3D moments (no React Three Fiber)
 
 - **Date:** 2026-12-13
-- **Status:** Accepted (amends ADR-004)
+- **Status:** Superseded by ADR-021
 
 **Decision:** The welcome scene is written against plain three.js with named imports, inside
 one React component that owns the renderer and its cleanup. React Three Fiber was tried
@@ -192,7 +192,7 @@ and removed.
 ## ADR-010: Surprise Room gifts are drawn in the browser
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Superseded by ADR-021
 
 **Decision:** The digital card, wallpapers (phone 1179×2556, desktop 2560×1440) and
 stickers are drawn on a `<canvas>` in the browser (`features/experience/surprise/art.ts`)
@@ -211,7 +211,7 @@ and saved as PNG files.
 ## ADR-011: Scope split for the Fun Zone and the Mini Cinema
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Superseded by ADR-021
 
 **Decision:**
 - **Fun Zone:** Phase 03 ships the activity framework (an `ACTIVITIES` registry keyed by
@@ -230,7 +230,7 @@ and saved as PNG files.
 ## ADR-012: The mystery gift is CSS 3D, not WebGL
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Superseded by ADR-021
 
 **Context:** ADR-004 named the mystery gift as the second 3D moment, alongside the welcome
 scene.
@@ -252,7 +252,7 @@ a lid), animated with Motion. three.js is still used only for the welcome scene.
 ## ADR-013: The certificate is a vector PDF made in the browser
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Superseded by ADR-021
 
 **Decision:** The certificate PDF is drawn with **pdf-lib** in the browser, using the PDF
 standard fonts (Times and Helvetica), on one A4 landscape page.
@@ -399,7 +399,7 @@ costs nothing at this size, and keeps recordings off the web server.
 ## ADR-018: Still no database, and progress stays in the browser
 
 - **Date:** 2026-12-13
-- **Status:** Accepted (confirms ADR-005)
+- **Status:** Superseded by ADR-020
 
 **Decision:**
 - No PostgreSQL, Redis or any other database, in the code or in Docker Compose.
@@ -450,3 +450,61 @@ instance (then sessions and rate limits would need shared storage too).
 - This was written from ImageKit's API documentation and tested against a fake of its API,
   not against a live account. Do a first real upload, play and delete after setting the
   key (see the README).
+
+---
+
+## ADR-020: Her journey is saved in a database (PostgreSQL in production)
+
+- **Date:** 2026-12-14
+- **Status:** Accepted (supersedes ADR-018)
+
+**Decision:**
+- One table, `journey`, with a single row: her journey as a small JSON document (sections
+  reached, mood, jar counts, constellation, gift opened, sealed), plus the certificate
+  number and issue date. Flyway creates it.
+- `GET/PUT /api/journey` read and replace the state; `POST /api/journey/certificate`
+  issues the number once (`SN-YYYY-XXXX-XXXX`) and returns the same one every time after.
+- Production uses PostgreSQL (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`; Neon or Render
+  Postgres both work). Locally, with nothing set, it is an H2 file in `backend/data/`;
+  tests use an in-memory H2. Docker Compose runs a `postgres` container.
+- The browser keeps a copy in `localStorage` and merges the two, keeping whichever shows
+  more progress, so an offline visit isn't lost.
+
+**Why:** the certificate quotes what she actually did, so it should be the same on her
+phone and her laptop, and its number should be real and stable rather than made up in the
+browser. The state is tiny, strictly validated (`JourneyState`), and holds nothing
+sensitive.
+
+**Not added:** Redis, more tables, or per-user rows. Sessions and rate limits stay in
+memory (one instance).
+
+---
+
+## ADR-021: One scrolling page over a React Three Fiber world
+
+- **Date:** 2026-12-14
+- **Status:** Accepted (supersedes ADR-008, ADR-010, ADR-011, ADR-012 and ADR-013)
+
+**Decision:**
+- The intro, the six chapters and the finale became one page, `/journey`, with a fixed
+  full-screen canvas behind it. Native scrolling drives the camera between per-section
+  shots (`world/layout.ts`); there is no scroll hijacking.
+- The world uses React Three Fiber and drei. It is lazy-loaded (~280 KB gzip), only on
+  devices that pass `canRender3D()`, with the pixel ratio capped and fewer particles on
+  phones. Objects outside their section are hidden.
+- The question games, the Mini Cinema, the stickers and the quiz before the certificate
+  are gone. In their place: the compliment jar, a constellation she draws (exported as a
+  wallpaper), the gift that spells her name in particles, and a seal she presses.
+- The certificate is drawn on a canvas at 300 dpi with the site's own fonts and placed
+  in an A4 PDF; the on-screen preview is the same drawing.
+- Every 3D action has a page control. Without WebGL, with reduced motion, or if the scene
+  fails, a still sky replaces the world and a flat pad replaces the sky board.
+
+**Why:** the brief asked for a cinematic, genuinely 3D experience with a few strong
+moments. With several interactive objects sharing state with the page, React Three
+Fiber's components and context bridging are far simpler than hand-wiring plain three.js,
+and the extra bundle size only lands on capable devices, after login.
+
+**Trade-off:** the PDF text is an image, not selectable text, in exchange for the real
+fonts and an exact match with the preview.
+
