@@ -19,11 +19,13 @@ scrolling page (ADR-021). Warm, witty, slightly flirty, polished.
    A test checks the content file for this.
 3. **No invented facts**: no made-up memories, traits, preferences, promises or feelings.
    There are no photos.
-4. **Tone and language**: natural Hinglish mixed with simple English, the way Indian
-   college students actually talk. Funny, witty, warm, occasionally sarcastic.
+4. **Tone and language**: English only, in easy everyday words (no Hindi or Hinglish,
+   and no fancy words she would have to look up). Warm, a little funny, quietly humble:
+   no ego and no attitude towards her, a bit soft and shy, but never needy or desperate.
+   Every line should leave her feeling special.
    - Light flirting is welcome, but not in every line, and never pressuring.
    - Teasing is fine; insults and body jokes are not. Roasts are "general-issue".
-   - No overdone Hindi, Bollywood dialogue, cringe pickup lines, baby-talk or heart overload.
+   - No Bollywood dialogue, cringe pickup lines, baby-talk or heart overload.
    - All copy lives in `site-content.json` (private) and `public.ts` (entry screen).
 5. **Bigg Boss**: at most one tiny, harmless wink. Never mock her for watching it.
 6. **No tool or vendor credits** in the code, comments, commits or site copy.
@@ -49,7 +51,7 @@ scrolling page (ADR-021). Warm, witty, slightly flirty, polished.
 | 06 | Cloud voice storage, owner admin, security hardening, Docker | ✅ Done |
 | 07 | Polish, performance, accessibility, QA | ✅ Done |
 | 08 | Final review + README | ✅ Done |
-| — | Creative overhaul: single-page 3D journey, Hinglish copy, journey saved in a database | ✅ Done |
+| — | Creative overhaul: single-page 3D journey, English copy, journey saved in a database | ✅ Done |
 
 ## Open items
 

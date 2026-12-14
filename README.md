@@ -3,7 +3,7 @@
 A small, private, interactive website made as a gift for one person. It's mostly
 "nothing", except it's actually something: a cinematic, scroll-driven 3D journey
 with a few things to play with, keepsakes to download, a certificate she earns, and an
-optional voice note at the end. The copy is in Hinglish.
+optional voice note at the end. The copy is in plain, easy English.
 
 There is one visitor (the person it's made for) and one owner (the person who made it).
 
@@ -39,13 +39,13 @@ Entry checkpoint  →  The journey (one scrolling page over a 3D world)
 2. **The journey** (`/journey`). One continuous page; as she scrolls, the camera flies
    through a dark 3D world between nine sections:
    - **Arrival:** her name, while dust gathers into a glowing orb
-   - **Vibe check:** her mood recolours the orb and the world's light
-   - **Taareef ka dabba:** a glass jar; each tap pulls a compliment (or a general-issue roast)
-   - **Apna aasmaan:** she taps stars onto the sky, names her constellation, and
+   - **Your mood:** her mood recolours the orb and the world's light
+   - **The jar:** a glass jar; each tap pulls a compliment (or a general-issue roast)
+   - **Your sky:** she taps stars onto the sky, names her constellation, and
      downloads it as a phone wallpaper
-   - **Surprise:** shake, untie and open a gift box. It's empty; then sparks rise out of
+   - **A small gift:** shake, untie and open a gift box. It's empty; then sparks rise out of
      it and spell her name
-   - **Chitthi:** a short note
+   - **A note:** a short note
    - **Certificate:** no quiz; she presses and holds a wax seal, the server issues her
      certificate number, and an A4 PDF lists "official findings" from what she did
    - **Afterparty:** an optional voice note
@@ -67,7 +67,7 @@ The owner reviews voice notes at **`/admin`**, with a separate login.
   also has a normal button, and there is a flat version for no WebGL or reduced motion.
 - **Keepsakes drawn in the browser:** a constellation wallpaper (PNG) and the
   certificate (A4 PDF at 300 dpi, using the site's fonts).
-- **Copy in Hinglish:** all of it in `site-content.json`, validated by a schema.
+- **Copy in plain English:** all of it in `site-content.json`, validated by a schema.
 - **Voice note:** record, listen back, re-record, then send after a second confirmation.
   The microphone is requested only when she presses Start and released when recording
   stops. Sending is optional, and so is the whole step.

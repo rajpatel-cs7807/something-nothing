@@ -26,12 +26,12 @@ Old addresses (`/hello`, `/hello/welcome`, `/space`, `/finale`) redirect to `/jo
 
 **The sections:**
 1. Arrival: "Hi, Aarti." while dust gathers into a glowing orb
-2. Vibe check: her mood recolours the orb and the world's light
-3. Taareef ka dabba: a glass jar of compliments (or general-issue roasts), one chit per tap
-4. Apna aasmaan: she places stars on the sky, names the constellation, and downloads it as
+2. Your mood: her mood recolours the orb and the world's light
+3. The jar: a glass jar of compliments (or general-issue roasts), one chit per tap
+4. Your sky: she places stars on the sky, names the constellation, and downloads it as
    a phone wallpaper
-5. Surprise: shake, untie and open a gift box; it is empty, then sparks spell her name
-6. Chitthi: a short typographic note, signed "Sisis"
+5. A small gift: shake, untie and open a gift box; it is empty, then sparks spell her name
+6. A note: a short typographic note, signed "Sisis"
 7. Certificate: she holds down a wax seal (no quiz); the server issues her certificate
    number, and an A4 PDF lists "official findings" from what she actually did
 8. Afterparty: optional voice note (opt-in, preview, re-record, explicit send)
