@@ -42,7 +42,7 @@ export function SkySection() {
                 title,
                 fillTemplate(copy.credit, { name: meta.recipientName }),
             );
-            downloadBlob(blob, 'apna-aasmaan.png');
+            downloadBlob(blob, 'my-sky.png');
             setSaving('saved');
         } catch (error) {
             console.error('Wallpaper failed', error);

@@ -83,7 +83,7 @@ describe('LoginPage', () => {
         await user.type(password, 'b');
         await user.click(submit);
 
-        expect(await screen.findByText(/lagbhag 3 min baad/)).toBeInTheDocument();
+        expect(await screen.findByText(/try again in about 3 min/)).toBeInTheDocument();
     });
 
     it('says so when the server cannot be reached', async () => {

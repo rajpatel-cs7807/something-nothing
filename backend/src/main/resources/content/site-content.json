@@ -4,19 +4,19 @@
         "signature": "Sisis"
     },
     "ui": {
-        "loadingWorld": "Duniya set ho rahi hai…",
+        "loadingWorld": "Setting things up for you…",
         "railLabel": "Sections",
-        "jumpMenu": "Kahan chalna hai?",
-        "closeMenu": "Band karo",
-        "saveFailed": "Progress abhi save nahi hui. Chinta mat karo, is device pe yaad hai."
+        "jumpMenu": "Jump to a section",
+        "closeMenu": "Close",
+        "saveFailed": "Couldn't save just now. Don't worry, this device remembers everything."
     },
     "sections": [
-        { "id": "arrival", "navLabel": "Shuruaat" },
-        { "id": "mood", "navLabel": "Vibe check" },
-        { "id": "jar", "navLabel": "Taareef ka dabba" },
-        { "id": "sky", "navLabel": "Apna aasmaan" },
-        { "id": "gift", "navLabel": "Surprise" },
-        { "id": "note", "navLabel": "Chitthi" },
+        { "id": "arrival", "navLabel": "Hello" },
+        { "id": "mood", "navLabel": "Your mood" },
+        { "id": "jar", "navLabel": "The jar" },
+        { "id": "sky", "navLabel": "Your sky" },
+        { "id": "gift", "navLabel": "A small gift" },
+        { "id": "note", "navLabel": "A note" },
         { "id": "ceremony", "navLabel": "Certificate" },
         { "id": "afterparty", "navLabel": "Afterparty" },
         { "id": "ending", "navLabel": "The end" }
@@ -25,217 +25,214 @@
         "kicker": "Something Nothing",
         "title": "Hi, {name}.",
         "lines": [
-            "Abhi yahan kuch nahi hai. Bilkul nothing.",
-            "Par scroll karogi, toh shayad kuch ban jaaye."
+            "Right now there's nothing here. Really, nothing.",
+            "But keep scrolling. Things have a way of showing up when you're around."
         ],
-        "scrollHint": "Scroll karo. Aaram se. Koi exam nahi hai."
+        "scrollHint": "Scroll slowly. There's no rush."
     },
     "mood": {
-        "eyebrow": "01 · Vibe check",
-        "title": "Aaj ka mood kya hai?",
-        "body": "Ek chuno. Poori duniya tumhare mood ke hisaab se rang badal legi. Haan, itni power hai tumhare paas.",
+        "eyebrow": "01 · Your mood",
+        "title": "How are you feeling today?",
+        "body": "Pick one, and this whole place will change its colours to match you. Yes, you get that much say here.",
         "options": [
             {
                 "id": "sunny",
-                "label": "Full energy",
-                "reply": "Wah. Aaj toh tum poore group project ko akele bacha sakti ho."
+                "label": "Full of energy",
+                "reply": "Love that. Today's going to be a good one, I can already tell."
             },
             {
                 "id": "sleepy",
-                "label": "Neend mein hoon",
-                "reply": "Same. Website dheere chalegi, tum bhi aaram se chalna."
+                "label": "Half asleep",
+                "reply": "Fair enough. Take it slow. This page isn't going anywhere, and neither am I."
             },
             {
                 "id": "chaos",
-                "label": "Thoda chaos mode",
-                "reply": "Perfect. Waise bhi shaanti se kaam karna tumhara style kab tha."
+                "label": "A little chaotic",
+                "reply": "That's okay. Even your messy days are better than most people's good ones."
             },
             {
                 "id": "filmy",
-                "label": "Main character feel",
-                "reply": "Obviously. Background music hum adjust kar lenge."
+                "label": "Main character mood",
+                "reply": "As you should. This whole website is about you anyway."
             }
         ]
     },
     "jar": {
-        "eyebrow": "02 · Taareef ka dabba",
-        "title": "Ek dabba. Andar sirf tumhari baatein.",
-        "body": "Jar pe tap karo, ek parchi niklegi. Compliments free hain, GST nahi lagega.",
-        "modeLabel": "Kya chahiye?",
-        "compliment": "Taareef",
-        "roast": "Halka sa roast",
-        "pull": "Ek parchi nikaalo",
-        "again": "Ek aur",
-        "counter": "{compliments} taareefein · {roasts} roast",
-        "roastNote": "Roast general-issue hai. Fit ho gaya toh hum kya karein.",
+        "eyebrow": "02 · The jar",
+        "title": "A jar full of things I don't say out loud enough.",
+        "body": "Tap the jar and take a note out. They're free, and there are plenty.",
+        "modeLabel": "What would you like?",
+        "compliment": "Something nice",
+        "roast": "A gentle roast",
+        "pull": "Take one out",
+        "again": "Take another",
+        "counter": "{compliments} nice ones · {roasts} roasts",
+        "roastNote": "The roasts are general ones. If one fits a little too well, that's not on me.",
         "compliments": [
-            "Smart bhi ho, funny bhi ho. Thoda unfair hai baaki logon ke saath.",
-            "Tumse baat karke bura din bhi 'theek tha' ban jaata hai. Ye talent hai.",
-            "Tumhari hasi itni contagious hai ki government ko advisory nikaalni chahiye.",
-            "Agar 'achha insaan' ek subject hota, toh tum topper nahi, examiner hoti.",
-            "Tumhara sense of humour premium wala hai. Ads bhi nahi aate.",
-            "Kuch log effort karke cute lagte hain. Tumhe effort bhi nahi karna padta. Annoying, honestly.",
-            "Tumhari 'hmm' mein bhi teen meanings hote hain, aur teeno interesting.",
-            "Tum room mein aati ho toh WiFi bhi thoda better chalne lagta hai. Science abhi confirm kar raha hai.",
-            "Tumhari taste itni achhi hai ki playlist pe bhi copyright hona chahiye.",
-            "Tum jitni samajhdar ho, utni hi chaotic bhi. Perfect balance.",
-            "Tumhare saath boring plan bhi plan lagta hai. Ye superpower hai, register karwa lo.",
-            "Kisi din tumhe pata chalega tum kitni achhi ho, aur us din attitude double ho jayega. Isliye hum thoda kam batate hain.",
-            "Tumhari vibe ka koi free trial nahi hota. Seedha lifetime subscription.",
-            "Tum 'main theek hoon' bolo ya na bolo, tumhare aas paas sab theek lagne lagta hai.",
-            "Ye wala bina joke ke: tum sach mein bahut achhi ho. Zyada mat socho, bas maan lo."
+            "You make ordinary days feel a little less ordinary.",
+            "Talking to you is honestly the easiest part of my day.",
+            "Your laugh is one of my favourite sounds. I'm not even exaggerating.",
+            "You're the person I want to tell first when something good happens.",
+            "You're smart and funny at the same time. That's a little unfair to everyone else.",
+            "Somehow even a boring plan sounds fun when you're in it.",
+            "You have a way of making people feel comfortable without even trying.",
+            "Your taste in things is so good, I quietly copy it sometimes.",
+            "A bad day gets a lot smaller after five minutes of talking to you.",
+            "You're kind in a way that doesn't need an audience. That's rare.",
+            "You light up a room. Annoyingly, you don't even notice.",
+            "You remember the small things people say. They notice. I notice.",
+            "You're a little chaotic and a lot thoughtful. It's a great mix.",
+            "If you ever doubt yourself, come back to this jar. It knows better.",
+            "No joke in this one: you're genuinely one of the best people I know."
         ],
         "roasts": [
-            "Tumhara 'bas 5 minute' Indian Railways ke time-table se inspired hai.",
-            "'Main kuch bhi kha lungi' bolti ho, phir har option reject karti ho. Classic.",
-            "Alarm lagaati ho sirf snooze karne ki practice ke liye.",
-            "'I'm not dramatic' bolti ho, background music ke saath.",
-            "Group chat mein 'hahaha' likhti ho, chehra bilkul serious.",
-            "'Neend nahi aa rahi' bolke 2 baje reels dekhna bhi koi hobby hai kya?",
-            "Tumhari to-do list itni lambi hai ki usme 'to-do list banana' bhi likha hoga.",
-            "Deadline ko warning nahi, challenge samajhti ho.",
-            "'Kuch nahi hua' bolke 20 minute ki story sunaati ho. Aur hum sunte bhi hain.",
-            "Seen karke teen din baad reply, aur expect karti ho baaki sab turant reply karein.",
-            "Tumhara 'main bilkul gussa nahi hoon' wala tone sunke sab ghabra jaate hain.",
-            "Selfie lene mein 40 try, post karne mein 2 ghante soch. Efficient."
+            "Your 'five minutes' and real five minutes have never met.",
+            "You say 'I'll eat anything' and then say no to every single option.",
+            "You set an alarm just to practise pressing snooze.",
+            "You say 'I'm not dramatic' with background music playing in your head.",
+            "You type 'hahaha' with a completely straight face.",
+            "Your to-do list is so long it probably has 'make a to-do list' on it.",
+            "You treat deadlines less like a warning and more like a challenge.",
+            "You say 'nothing happened' and then talk for twenty minutes. I listen to all of it, by the way.",
+            "Forty tries for one selfie, two hours to decide whether to post it. Very efficient."
         ]
     },
     "sky": {
-        "eyebrow": "03 · Apna aasmaan",
-        "title": "Ek taara-mandal banao. Naam bhi tum rakho.",
-        "body": "Scientists ko naya taara dhoondhne mein saal lag jaate hain. Tumhe bas tap karna hai.",
-        "tapHint": "Aasmaan pe tap karo",
-        "limits": "Kam se kam {min} taare, zyada se zyada {max}.",
-        "addRandom": "Random taara",
-        "undo": "Pichla hatao",
-        "clear": "Sab saaf",
-        "starCount": "{count} taare",
-        "nameLabel": "Iska naam?",
-        "namePlaceholder": "jaise 'Chai Major'",
-        "save": "Wallpaper download karo",
-        "saving": "Bana rahe hain…",
-        "saved": "Ho gaya. Lock screen pe lagao, aur jab bhi phone dekho, yaad aaye ki ek aasmaan tumne banaya tha.",
-        "needMore": "Thode aur taare. Abhi ye taara-mandal kam, typo zyada lag raha hai.",
-        "failed": "Wallpaper nahi bana. Ek baar aur try karo.",
+        "eyebrow": "03 · Your sky",
+        "title": "Make your own constellation. You get to name it.",
+        "body": "Astronomers wait years to discover something new up there. You just have to tap.",
+        "tapHint": "Tap the sky to add a star",
+        "limits": "At least {min} stars, at most {max}.",
+        "addRandom": "Add a random star",
+        "undo": "Undo",
+        "clear": "Clear all",
+        "starCount": "Stars: {count}",
+        "nameLabel": "What will you call it?",
+        "namePlaceholder": "e.g. 'Midnight Chai'",
+        "save": "Download as wallpaper",
+        "saving": "Making it…",
+        "saved": "Done. Put it on your lock screen. Every time you check your phone, there's a little sky that you made.",
+        "needMore": "A few more stars first. Right now it looks more like a typo than a constellation.",
+        "failed": "Couldn't make the wallpaper. Try once more?",
         "credit": "discovered by {name}",
-        "defaultName": "Bina naam ka taara-mandal"
+        "defaultName": "An unnamed constellation"
     },
     "gift": {
-        "eyebrow": "04 · Surprise",
-        "title": "Ek gift. Tumhare liye. Seriously.",
+        "eyebrow": "04 · A small gift",
+        "title": "I got you something. Kind of.",
         "steps": [
             {
-                "prompt": "Pehle hila ke dekho. Sab log yahi karte hain.",
-                "action": "Hilao"
+                "prompt": "Give it a little shake first. Everyone does.",
+                "action": "Shake it"
             },
             {
-                "prompt": "Awaaz toh aa rahi hai… shayad kuch hai. Ab ribbon kholo.",
-                "action": "Ribbon kholo"
+                "prompt": "Something's rattling… maybe. Now the ribbon.",
+                "action": "Untie the ribbon"
             },
             {
-                "prompt": "Ribbon gaya. Ab dhakkan. Dil thaam ke.",
-                "action": "Kholo"
+                "prompt": "Okay, the lid. Please don't expect too much.",
+                "action": "Open it"
             }
         ],
         "reveal": {
-            "title": "Haan, box khaali tha.",
+            "title": "Yes, it's empty.",
             "lines": [
-                "Kyunki is website ka asli 'something' box mein fit hi nahi hota.",
-                "Woh abhi screen ke saamne baithi hai. Haan, tum.",
-                "Baaki sab? Nothing."
+                "The best part of this website was never going to fit in a box.",
+                "It's you. The one reading this right now.",
+                "Everything else is just the nothing around it."
             ]
         },
-        "rewrap": "Phir se pack karo"
+        "rewrap": "Wrap it up again"
     },
     "note": {
-        "eyebrow": "05 · Ek chhoti si chitthi",
-        "greeting": "Hi.",
+        "eyebrow": "05 · A small note",
+        "greeting": "Hey.",
         "lines": [
-            "Seedhi baat: ek simple 'thank you' message bhejna bahut basic lag raha tha.",
-            "Toh socha, ek poori website bana dete hain. Normal log aisa nahi karte. Pata hai.",
-            "Tum thodi si drama ho, thodi si samajhdar, aur poori ki poori achhi. Ye combination rare hai, isliye likh ke de raha hoon.",
-            "Kabhi lage ki duniya kuch zyada serious ho rahi hai, toh yaad rakhna: kisi ne tumhare liye particles se naam likhna seekha tha.",
-            "Bas itna hi. Smile aa gayi ho toh mission successful. Nahi aayi, toh upar se dobara padh lo. Main wait kar lunga."
+            "I wanted to say thank you, and a simple message felt too small. So I built a website instead. I know. Normal people don't do this.",
+            "I'm not great at saying these things in person, so I'll keep this short too.",
+            "You make my days better without even trying. You probably don't notice it, but I do.",
+            "I don't need you to say anything back. I just wanted you to have a small corner of the internet that's only yours.",
+            "If this made you smile even a little, it was worth it. And if it didn't, read it again. I'll wait."
         ]
     },
     "ceremony": {
-        "eyebrow": "06 · Official kaam",
-        "title": "Ab certificate ki baari.",
-        "body": "Koi exam nahi. Bas seal lagani hai. Button daba ke rakho jab tak seal lag na jaaye. Thoda patience, thoda drama.",
-        "hold": "Daba ke rakho",
-        "holding": "Bas thoda aur…",
-        "done": "Seal lag gayi. Ab ye official hai.",
-        "issuing": "Certificate number nikal rahe hain…",
-        "issueFailed": "Certificate number abhi nahi mila. Internet check karke phir try karo.",
-        "retry": "Phir se try karo"
+        "eyebrow": "06 · Making it official",
+        "title": "Time for your certificate.",
+        "body": "No test, no questions. Just press and hold the seal until it's stamped. A little patience, a little drama.",
+        "hold": "Press and hold",
+        "holding": "Almost there…",
+        "done": "Sealed. It's official now.",
+        "issuing": "Getting your certificate number…",
+        "issueFailed": "Couldn't get your certificate number. Check your internet and try again.",
+        "retry": "Try again"
     },
     "certificate": {
         "smallTitle": "Certificate of",
         "largeTitle": "Best Friendship",
-        "tagline": "Premium edition. No expiry. No refund.",
-        "presented": "Ye certify kiya jaata hai ki",
-        "body": "ne Something Nothing poori dekhi, saari taareefein chupchaap accept ki, aur phir bhi attitude bilkul maintain rakha.",
+        "tagline": "Premium edition. No expiry date. No returns.",
+        "presented": "This is to certify that",
+        "body": "made it all the way through Something Nothing, accepted every compliment without arguing (mostly), and stayed just as wonderful as before.",
         "findingsTitle": "Official findings",
         "findings": {
-            "jar": "{compliments} taareefein li, {roasts} roast jhele.",
-            "jarRoasty": "{roasts} roast maange, sirf {compliments} taareefein. Bahadur ladki.",
-            "jarNone": "Taareef ka dabba khola hi nahi. Confidence pehle se full hai.",
-            "sky": "Apna khud ka taara-mandal banaya: “{sky}”.",
-            "skyNone": "Aasmaan khaali chhoda. Mysterious. Respect.",
-            "mood": "Aaj ka mood: {mood}.",
-            "gift": "Khaali box khola, aur naraz bhi nahi hui.",
-            "giftNone": "Gift abhi tak nahi khola. Suspense pasand hai, samajh gaye."
+            "jar": "Took {compliments} compliments and survived {roasts} roasts.",
+            "jarRoasty": "Asked for {roasts} roasts and only {compliments} compliments. Brave.",
+            "jarNone": "Never opened the jar. Clearly already knew all of it.",
+            "sky": "Discovered a constellation: “{sky}”.",
+            "skyNone": "Left the sky empty. Mysterious. Respect.",
+            "mood": "Mood on the day: {mood}.",
+            "gift": "Opened an empty box and wasn't even upset.",
+            "giftNone": "Hasn't opened the gift yet. Likes a bit of suspense."
         },
-        "privileges": "Is certificate ke saath milta hai: last samose pe pehla haq, playlist pe final say, aur lifetime “maine pehle hi bola tha” bolne ka license.",
-        "dateLabel": "Jaari hua",
-        "issuerLabel": "Jaari kiya",
+        "privileges": "Comes with: first claim on the last samosa, final say on the playlist, and a lifetime right to say “I told you so”.",
+        "dateLabel": "Issued on",
+        "issuerLabel": "Issued by",
         "idLabel": "Certificate no.",
         "seal": "SOMETHING NOTHING · OFFICIAL · BEST FRIEND · ",
-        "previewLabel": "Tumhara certificate",
-        "download": "PDF download karo",
-        "downloading": "Ban raha hai…",
-        "failed": "PDF nahi bana. Ek baar aur try karo.",
-        "printNote": "A4, landscape. Print karke frame karo, ya bas phone mein rakh lo."
+        "previewLabel": "Your certificate",
+        "download": "Download PDF",
+        "downloading": "Making it…",
+        "failed": "Couldn't make the PDF. Try once more?",
+        "printNote": "A4, landscape. Print it and frame it, or just keep it on your phone."
     },
     "afterparty": {
         "eyebrow": "07 · Afterparty",
-        "title": "Kuch bolna hai? Bol do.",
-        "invite": "Mann ho toh ek voice note chhod do. Review, complaint, 'hi', ya website ki galtiyan. Sab chalega. Zaroori bilkul nahi hai.",
-        "privacy": "Ise sirf website banane wala sun sakta hai. Ye private rakha jaata hai, kisi ke saath share nahi hota, aur {days} din baad apne aap delete ho jaata hai. Button dabaogi tabhi recording shuru hogi, aur 'Bhejo' bologi tabhi jayegi.",
-        "notConfigured": "Bhejna abhi set up nahi hai, toh kuch bhi tumhare device se bahar nahi jayega. Record karke sun sakti ho; page chhodte hi recording gayab.",
-        "configFailed": "Bhejna abhi kaam nahi kar raha. Record karke sun sakti ho; page chhodte hi recording gayab.",
-        "limit": "Zyada se zyada {minutes} minute.",
-        "start": "Recording shuru karo",
-        "requesting": "Mic ki permission ka wait…",
-        "recording": "Recording chal rahi hai",
+        "title": "Anything you want to say?",
+        "invite": "If you feel like it, leave a voice note. A review, a complaint, a simple 'hi', or a list of everything wrong with this website. Anything works. It's completely optional.",
+        "privacy": "Only the person who made this website can hear it. It stays private, is never shared with anyone, and deletes itself after {days} days. Recording starts only when you press the button, and nothing is sent until you press 'Send'.",
+        "notConfigured": "Sending isn't set up yet, so nothing leaves your device. You can still record and listen; it's gone when you leave the page.",
+        "configFailed": "Sending isn't working right now. You can still record and listen; it's gone when you leave the page.",
+        "limit": "Up to {minutes} minutes.",
+        "start": "Start recording",
+        "requesting": "Waiting for microphone permission…",
+        "recording": "Recording",
         "stop": "Stop",
-        "cancel": "Rehne do",
-        "autoStopped": "Time limit ho gayi, toh recording wahin ruk gayi.",
-        "previewLabel": "Tumhara voice note",
-        "rerecord": "Delete karke dobara",
-        "send": "Bhejo",
-        "confirmTitle": "Pakka bhejna hai?",
-        "confirm": "Haan, bhejo",
-        "notYet": "Abhi nahi",
-        "sending": "Bhej rahe hain… {percent}%",
-        "failed": "Nahi gaya. Recording abhi bhi yahin hai, thodi der mein phir try karo.",
-        "tooLarge": "Recording thodi badi ho gayi. Chhoti wali try karo?",
-        "retry": "Phir se try karo",
-        "denied": "Mic is site ke liye blocked hai, toh kuch record nahi hua. Browser settings mein allow kar sakti ho, ya bas skip karo.",
-        "unsupported": "Ye browser yahan audio record nahi kar sakta. Koi baat nahi, skip karo.",
-        "micError": "Mic start nahi hua. Connected hai na? Ya phir skip karo.",
-        "skip": "Abhi nahi",
-        "sent": "Mil gaya. Thank you. Ab ye kaafi baar suna jayega, pehle se bata rahe hain.",
-        "skipped": "Theek hai. Afterparty mein bhi chup rehna allowed hai."
+        "cancel": "Cancel",
+        "autoStopped": "That's the time limit, so the recording stopped there.",
+        "previewLabel": "Your voice note",
+        "rerecord": "Delete and record again",
+        "send": "Send",
+        "confirmTitle": "Send this voice note?",
+        "confirm": "Yes, send it",
+        "notYet": "Not yet",
+        "sending": "Sending… {percent}%",
+        "failed": "It didn't go through. Your recording is still here, so try again in a bit.",
+        "tooLarge": "That recording is a bit too big. Try a shorter one?",
+        "retry": "Try again",
+        "denied": "The microphone is blocked for this site, so nothing was recorded. You can allow it in your browser settings, or just skip this.",
+        "unsupported": "This browser can't record audio here. That's fine, you can skip this.",
+        "micError": "The microphone didn't start. Is it connected? Or just skip this.",
+        "skip": "Not now",
+        "sent": "Got it. Thank you. I'll probably listen to it more times than I'd admit.",
+        "skipped": "That's fine. Being quiet is allowed at the afterparty too."
     },
     "ending": {
         "eyebrow": "The end. Sort of.",
         "title": "Something Nothing.",
         "lines": [
-            "Shuru mein yahan kuch nahi tha.",
-            "Ab ek mood hai, ek dabba, ek aasmaan jiska naam tumne rakha, aur ek certificate jo frame karne layak hai.",
-            "Matlab… kuch toh ban gaya."
+            "At the start, there was nothing here.",
+            "Now there's a mood, a jar, a sky with a name you chose, and a certificate worth framing.",
+            "So I guess it turned into something after all. It usually does, with you."
         ],
-        "again": "Shuru se dekho"
+        "again": "Start from the top"
     }
 }

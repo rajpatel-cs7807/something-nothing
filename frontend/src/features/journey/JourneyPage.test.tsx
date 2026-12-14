@@ -59,9 +59,9 @@ describe('JourneyPage', () => {
         const add = screen.getByRole('button', { name: content.sky.addRandom });
         await user.click(add);
         await user.click(add);
-        expect(screen.getByText('2 taare')).toBeInTheDocument();
+        expect(screen.getByText('Stars: 2')).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: content.sky.undo }));
-        expect(screen.getByText('1 taare')).toBeInTheDocument();
+        expect(screen.getByText('Stars: 1')).toBeInTheDocument();
     });
 
     it('seals with the keyboard and shows the certificate from the server', async () => {
