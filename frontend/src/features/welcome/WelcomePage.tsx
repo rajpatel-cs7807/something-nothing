@@ -49,11 +49,13 @@ export function WelcomePage() {
                         transition={{ duration: 0.6, ease: EASE }}
                         className="relative w-full max-w-lg"
                     >
-                        <Kitty
-                            spot="disclaimer"
-                            mood="shy"
-                            className="absolute -top-[clamp(3.5rem,9svh,5.5rem)] right-6 size-[clamp(5.5rem,14svh,8rem)] rotate-6 motion-safe:animate-[float_4s_ease-in-out_infinite]"
-                        />
+                        <span className="absolute -top-[clamp(5rem,12svh,7rem)] right-4 z-10 rotate-6 motion-safe:animate-[float_4s_ease-in-out_infinite]">
+                            <Kitty
+                                spot="disclaimer"
+                                mood="shy"
+                                className="size-[clamp(6.5rem,16svh,9rem)]"
+                            />
+                        </span>
                         <div className="rotate-[-1deg] rounded-[1.75rem] paper px-[clamp(1.5rem,5vw,3rem)] py-[clamp(1.75rem,5svh,3rem)]">
                             <p className="font-sans text-xs font-bold tracking-[0.28em] text-ink/70 uppercase">
                                 {welcome.disclaimer.eyebrow}
@@ -112,12 +114,16 @@ export function WelcomePage() {
                         className="w-full max-w-5xl"
                     >
                         <p className="text-center eyebrow">{welcome.theme.eyebrow}</p>
-                        <h1
-                            id="theme-title"
-                            className="mx-auto mt-3 max-w-3xl text-center text-title"
-                        >
-                            {welcome.theme.title}
-                        </h1>
+                        <div className="relative mx-auto mt-3 max-w-3xl">
+                            <h1 id="theme-title" className="text-center text-title">
+                                {welcome.theme.title}
+                            </h1>
+                            <Kitty
+                                spot="theme"
+                                mood="idle"
+                                className="absolute -top-6 -right-2 size-[clamp(4.5rem,11svh,6.5rem)] max-sm:hidden lg:-right-20"
+                            />
+                        </div>
                         <p className="mx-auto mt-3 max-w-xl text-center text-mist">
                             {welcome.theme.body}
                         </p>

@@ -1,5 +1,7 @@
+import { m } from 'motion/react';
+
 import { cx } from '../lib/cx';
-import { characterArt } from './characterArt';
+import { characterArt, type CharacterSpot } from './characterArt';
 
 export type KittyMood = 'idle' | 'happy' | 'laugh' | 'shy' | 'sad' | 'wave';
 
@@ -12,9 +14,11 @@ const LINE = '#2b2131';
 const BLUSH = '#ff8fa8';
 
 /**
- * A small, round sticker cat drawn in SVG (an original character). It blinks,
- * flicks its tail, and changes its face with `mood`. Purely decorative: it is
- * hidden from screen readers, and any text it "says" belongs next to it.
+ * The little companion who reacts to what she does. Where a sticker for the spot
+ * and mood exists in `assets/characters` it shows that (popping in afresh whenever
+ * the expression changes, so she notices); otherwise a small SVG cat that blinks,
+ * flicks its tail and changes its face. Purely decorative: hidden from screen
+ * readers, and any text it "says" belongs next to it.
  */
 export function Kitty({
     mood = 'idle',
@@ -25,20 +29,23 @@ export function Kitty({
     mood?: KittyMood;
     fur?: keyof typeof FUR;
     /** Where it sits, so a picture in `assets/characters` can take its place. */
-    spot?: 'login' | 'disclaimer' | 'jar' | 'voice' | 'ending';
+    spot?: CharacterSpot;
     className?: string;
 }) {
     const art = characterArt(spot, mood);
     if (art) {
         return (
-            <img
+            <m.img
+                key={art}
                 src={art}
                 alt=""
                 aria-hidden
                 draggable={false}
+                initial={{ scale: 0.4, rotate: -12, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 14 }}
                 className={cx(
-                    'object-contain drop-shadow-[0_6px_10px_rgb(0_0_0/0.25)]',
-                    mood === 'laugh' && 'motion-safe:animate-[wiggle_0.5s_ease-in-out_3]',
+                    'pointer-events-none object-contain drop-shadow-[0_8px_14px_rgb(0_0_0/0.22)] select-none',
                     className,
                 )}
             />

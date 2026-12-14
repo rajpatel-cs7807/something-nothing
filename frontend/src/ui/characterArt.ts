@@ -4,9 +4,22 @@
  *   `<spot>-<mood>.png`  e.g. `jar-laugh.png`
  *   `<spot>.png`         e.g. `login.png`
  *   `<mood>.png`         e.g. `happy.png`
- * Spots: login, disclaimer, jar, voice, ending. Moods: idle, happy, laugh, shy,
- * sad, wave. PNG, WebP or GIF; transparent backgrounds look best.
+ * Moods: idle, happy, laugh, shy, sad, wave. PNG, WebP or GIF; transparent
+ * backgrounds look best (animated WebP stickers work well).
  */
+export type CharacterSpot =
+    | 'login'
+    | 'disclaimer'
+    | 'theme'
+    | 'arrival'
+    | 'jar'
+    | 'sky'
+    | 'gift'
+    | 'note'
+    | 'ceremony'
+    | 'voice'
+    | 'ending';
+
 const files = import.meta.glob<string>('../assets/characters/*.{png,webp,gif}', {
     eager: true,
     query: '?url',
@@ -20,6 +33,6 @@ const byName = new Map(
     ]),
 );
 
-export function characterArt(spot: string | undefined, mood: string): string | undefined {
+export function characterArt(spot: CharacterSpot | undefined, mood: string): string | undefined {
     return (spot && (byName.get(`${spot}-${mood}`) ?? byName.get(spot))) || byName.get(mood);
 }
