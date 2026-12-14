@@ -41,7 +41,9 @@ export function HoldToSeal({
     useEffect(() => {
         let last = performance.now();
         const tick = (now: number) => {
-            const step = (now - last) / HOLD_MS;
+            // A frame's timestamp can be a little older than performance.now(); a
+            // negative step would make letting go fill the seal, so clamp it.
+            const step = Math.min(Math.max((now - last) / HOLD_MS, 0), 0.25);
             last = now;
             const next = Math.min(
                 1,
