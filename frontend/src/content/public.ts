@@ -19,45 +19,57 @@ export const publicCopy = {
     },
 
     /**
-     * The entry screen. Deliberately contains no names: anyone with the link sees it.
+     * The entry screen: a small riddle. Deliberately contains no names (anyone
+     * with the link sees it) and never the password itself: the clues point at
+     * it, and the server does the real check.
      *
-     * The password puzzle: the letters of `secretWord` are highlighted, in order,
-     * inside `clueSentence`. If you change the password (VISITOR_PASSWORD_HASH),
-     * change `secretWord` to match. A test fails if the sentence can't spell the word.
+     * `letters` are the password's letters, scrambled, for the tap-to-spell
+     * tiles. If you change the password (VISITOR_PASSWORD_HASH), update the
+     * clues, the hints and these letters to match.
      */
     login: {
         eyebrow: 'Entry pass',
         title: 'Only one person gets in.',
-        lead: 'The guest list has exactly one name on it. You can probably guess whose.',
-        clueSentence:
-            'The password is somewhere on this page, right in front of you. Look closely. Good luck.',
-        secretWord: 'something',
-        form: {
-            usernameLabel: 'Your first name',
-            usernameHelp: "Capital letters don't matter.",
-            passwordLabel: 'The secret word',
-            showPassword: 'Show',
-            hidePassword: 'Hide',
-            submit: 'Let me in',
-            submitting: 'Checking…',
-            success: 'Come on in.',
+        lead: 'Solve a tiny riddle and the door opens. No pressure. (Okay, a little pressure.)',
+        riddle: {
+            title: 'The riddle',
+            clue: 'Clue {n}',
+            reveal: 'Tap to reveal',
+            locked: 'Reveal the one before first',
+            clues: [
+                "I'm one half of this website's name.",
+                "I'm the opposite of my other half.",
+                'I have nine letters, and right now I’m at the top of this page.',
+            ],
         },
-        hintButton: 'Need a hint?',
-        moreHintButton: 'Another hint?',
-        /** Shown one at a time; the last one gives the answer away (see `{word}`). */
+        letters: 'tognmseih',
+        door: {
+            title: 'The door',
+            usernameLabel: "First, who's knocking?",
+            usernameHelp: 'Your first name. Capital letters don’t matter.',
+            passwordLabel: 'Now, the secret word',
+            tilesHelp: 'Tap the letters to spell it, or just type.',
+            shuffle: 'Shuffle',
+            clear: 'Clear',
+            submit: 'Open the door',
+            submitting: 'Knocking…',
+            success: 'The door is open. Come in. ✨',
+        },
+        hintButton: 'I need a hint',
+        moreHintButton: 'One more hint?',
+        /** Shown one at a time. Helpful, but they leave the last step to her. */
         hints: [
-            "The password is on this page. It's right in front of you.",
-            'Some letters in the sentence above look a little different. Did you notice?',
-            'Read the highlighted letters in order. That is the word.',
-            'Okay, fine: “{word}”. It was never really a test.',
+            'Look right at the very top of this page.',
+            'The name has two words, and you want the first one.',
+            'It starts with S and ends with G. You’ve got this.',
         ],
         /** Rotated on each wrong attempt. Kind, never mocking. */
         wrongAttempt: [
-            'Not that one. The door is polite, but it is also strict.',
-            'Nice word. Just not the right one.',
-            'Still locked. The page is on your side, so take another look.',
-            "Close, maybe? Doors aren't great at giving feedback.",
-            "No. But honestly, this is the door's favourite day of the week.",
+            'Not quite. The door is polite, but it is also strict.',
+            'Nice try! Just not the right word.',
+            'Still locked. The clues are on your side, take another look.',
+            'Close, maybe? Doors are terrible at giving feedback.',
+            'Nope. But honestly, the door is enjoying the company.',
         ],
         hintNudge: 'The hint button is right there. Nobody is keeping score.',
         rateLimited:

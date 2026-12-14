@@ -10,6 +10,7 @@ import { RootLayout } from './RootLayout';
  * in a memory router.
  *
  * - `/`        entry checkpoint (public)
+ * - `/welcome` a short disclaimer, then she picks the look (requires a session)
  * - `/journey` the whole experience, one scrolling page (requires a session)
  * - `/admin`   owner only (separate login, never linked)
  *
@@ -28,6 +29,13 @@ export const routes: RouteObject[] = [
                 lazy: () =>
                     import('./ProtectedLayout').then((m) => ({ Component: m.ProtectedLayout })),
                 children: [
+                    {
+                        path: '/welcome',
+                        lazy: () =>
+                            import('../features/welcome/WelcomePage').then((m) => ({
+                                Component: m.WelcomePage,
+                            })),
+                    },
                     {
                         path: '/journey',
                         lazy: () =>

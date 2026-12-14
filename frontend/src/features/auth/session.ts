@@ -1,6 +1,7 @@
 import { redirect } from 'react-router';
 
 import { getJson, postJson } from '../../lib/api';
+import { storedTheme } from '../../theme/themes';
 
 // Hand-written checks instead of zod: this file is part of the entry bundle.
 function parseSession(data: unknown): { authenticated: boolean } {
@@ -50,9 +51,9 @@ export async function login(username: string, password: string): Promise<LoginRe
     return { ok: false, reason: 'server' };
 }
 
-/** Where a logged-in visitor lands. */
+/** Where a logged-in visitor lands: the welcome screens first, until she has picked a look. */
 export function homePath(): string {
-    return '/journey';
+    return storedTheme() ? '/journey' : '/welcome';
 }
 
 /** Route loader for private routes: no session, back to the entry screen. */
