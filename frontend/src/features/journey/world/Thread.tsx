@@ -133,6 +133,7 @@ export function Thread({ count }: { count: number }) {
             uPos: { value: 0 },
             uIntro: { value: 0 },
             uTime: { value: 0 },
+            uSpeed: { value: 0 },
             uColorA: { value: new Color() },
             uColorB: { value: new Color() },
             uColorC: { value: new Color() },
@@ -145,7 +146,11 @@ export function Thread({ count }: { count: number }) {
         const u = material.current?.uniforms;
         if (!u) return;
         const ease = 1 - Math.exp(-4 * delta);
-        u.uPos!.value += (scrollProgress.position - u.uPos!.value) * ease;
+        const step = (scrollProgress.position - u.uPos!.value) * ease;
+        u.uPos!.value += step;
+        // How fast she's moving between sections, smoothed: the ribbon swirls with it.
+        const speed = Math.min(1, Math.abs(step) / Math.max(delta, 1e-3) / 1.5);
+        u.uSpeed!.value += (speed - u.uSpeed!.value) * (1 - Math.exp(-3 * delta));
         u.uIntro!.value += (scrollProgress.intro - u.uIntro!.value) * ease;
         u.uTime!.value = state.clock.elapsedTime;
         u.uColorA!.value.lerp(target.set(palette.accent), ease);
@@ -175,6 +180,7 @@ const VERTEX = /* glsl */ `
     uniform float uPos;
     uniform float uIntro;
     uniform float uTime;
+    uniform float uSpeed;
     attribute float aSeed;
     ${SECTION_IDS.slice(1)
         .map((_, i) => `attribute vec3 aShape${i + 1};`)
@@ -206,6 +212,11 @@ const VERTEX = /* glsl */ `
         // Before she scrolls, the grains drift far out; the first scroll draws them in.
         vec3 dir = normalize(vec3(sin(aSeed * 91.0), cos(aSeed * 47.0), sin(aSeed * 13.0) - 0.4));
         p = mix(p + dir * (8.0 + aSeed * 10.0), p, smoothstep(0.0, 1.0, uIntro));
+
+        // Moving fast, the grains loosen into a swirl, then settle back when she stops.
+        float swirl = uSpeed * (0.3 + aSeed * 0.5);
+        p += vec3(sin(uTime * 3.0 + aSeed * 40.0), cos(uTime * 2.6 + aSeed * 25.0),
+                  sin(uTime * 2.2 + aSeed * 17.0)) * swirl;
 
         // Always a little alive.
         p += vec3(sin(uTime * 0.8 + aSeed * 30.0), cos(uTime * 0.7 + aSeed * 20.0),

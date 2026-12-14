@@ -7,6 +7,7 @@ import { CameraRig } from './CameraRig';
 import { Gift } from './Gift';
 import { Jar } from './Jar';
 import { STATIONS } from './layout';
+import { Charms } from './Charms';
 import { Microphone } from './Microphone';
 import { Orb } from './Orb';
 import { Seal } from './Seal';
@@ -113,6 +114,9 @@ export default function World({
                 <Thread count={small ? 1100 : 2400} />
                 <Station sections={['arrival']} anchor={STATIONS.orb} inEnding>
                     <Orb count={small ? 1200 : 2600} />
+                </Station>
+                <Station sections={['arrival']} anchor={STATIONS.orb}>
+                    <Charms />
                 </Station>
                 <Station sections={['jar']} anchor={STATIONS.jar}>
                     <Jar />

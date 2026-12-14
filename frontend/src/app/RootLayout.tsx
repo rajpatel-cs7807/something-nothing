@@ -2,6 +2,7 @@ import { LazyMotion, MotionConfig } from 'motion/react';
 import { ScrollRestoration, useMatches } from 'react-router';
 
 import { publicCopy } from '../content/public';
+import { SparkleTrail } from '../ui/SparkleTrail';
 import { RouteTransition } from './RouteTransition';
 
 const loadMotionFeatures = () => import('./motionFeatures').then((module) => module.default);
@@ -33,6 +34,7 @@ export function RootLayout() {
                 </a>
                 <RouteTransition transitionKey={area} />
                 <ScrollRestoration />
+                <SparkleTrail />
             </LazyMotion>
         </MotionConfig>
     );
