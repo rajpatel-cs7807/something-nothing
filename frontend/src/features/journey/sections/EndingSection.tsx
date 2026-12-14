@@ -99,7 +99,7 @@ function restedRecently() {
 
 /**
  * "Say hi" for whenever she comes back. Each hi is counted on the server (at
- * most once an hour there, and the button rests here after one gets through),
+ * most once every 10 minutes there, and the button rests here after one gets through),
  * and the page only says thanks once the server has really received it.
  */
 function SayHi() {

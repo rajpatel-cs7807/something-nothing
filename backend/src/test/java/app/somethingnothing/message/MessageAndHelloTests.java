@@ -64,7 +64,7 @@ class MessageAndHelloTests {
     }
 
     @Test
-    void countsAHelloOnlyOncePerHour() throws Exception {
+    void countsAHelloOnlyOnceInTenMinutes() throws Exception {
         mvc.perform(post("/api/hello").with(VISITOR).with(csrf())).andExpect(jsonPath("$.counted").value(true));
         mvc.perform(post("/api/hello").with(VISITOR).with(csrf())).andExpect(jsonPath("$.counted").value(false));
 

@@ -100,8 +100,8 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 
 ## The journey
 
-- `/journey` is one page of nine sections (`SECTION_IDS`). Nothing is locked; the chapter
-  rail (desktop) or the "03 / 09" menu (phones) jumps to any section.
+- `/journey` is one page of eight sections (`SECTION_IDS`). Nothing is locked; the chapter
+  rail (desktop) or the "03 / 08" menu (phones) jumps to any section.
 - **The 3D world** is a fixed canvas behind the page (ADR-021).
   - `scrollProgress` turns the native scroll position into "section index + fraction"; the
     camera holds each section's shot, then eases to the next. No scroll hijacking.
