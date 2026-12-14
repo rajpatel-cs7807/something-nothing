@@ -68,8 +68,8 @@ solving the riddle again, even if the browser kept its session cookie. Each visi
 what earlier visits saved, so the owner page and the certificate number keep the history. The old addresses (`/hello`, `/space`, …)
 redirect to `/journey`.
 
-The owner reviews voice notes, written messages and the say-hi count at **`/admin`**,
-with a separate login.
+The owner reviews voice notes, written messages, the say-hi count and her activity log at
+**`/admin`**, with a separate login.
 
 ## Features
 
@@ -85,7 +85,11 @@ with a separate login.
 - **Voice note:** record, listen back, re-record, then send after a second confirmation.
   The microphone is requested only when she presses Start and released when recording
   stops. Sending is optional, and so is the whole step.
-- **Owner page** (`/admin`): list, play and delete voice notes; see or reset her journey.
+- **Owner page** (`/admin`): list, play and delete voice notes; follow her activity
+  visit by visit (online now or last seen, device, sections, notes read, stars, gift,
+  letter, keepsakes, each recorder step, time away, when she left); see or reset her
+  journey. The activity log never includes what she types: wrong riddle answers are
+  counted, and messages show only their length.
 - **Accessibility:**
   - semantic headings, landmarks and a skip link
   - full keyboard support and visible focus

@@ -67,9 +67,9 @@ deletion and known limitations: [SECURITY.md](SECURITY.md).
 | `features/journey/world/` | The React Three Fiber scene (lazy): `World`, `CameraRig`, `layout.ts` (station positions and camera shots), `Station` (grows each object in and out), `Thread` (the sparkle ribbon that reshapes per section), `Orb`, `Jar`, `SkyBoard` (shooting stars, see `comets.ts`; `StarHeart` gathers them into a heart), `Charms` (floating toys on the home screen), `Gift`, `Seal`, `Microphone` (reacts to `voice/voiceLevel.ts`), `TextSprite`, `textPoints.ts` |
 | `features/journey/keepsakes/` | Canvas drawings: `creation.ts` (the art print), `achievements.ts`, `certificateArt.ts` + `certificateModel.ts`, `certificatePdf.ts` (pdf-lib, lazy), `coupon.ts` (the sky game's treat coupon), `canvasText.ts` (wrapping and fitting so nothing clips) |
 | `features/journey/voice/` | `Afterparty`, `useRecorder` (MediaRecorder), `voice.ts` |
-| `features/admin/` | `AdminPage` (owner login, voice notes), `JourneyPanel` (her progress, reset), `adminApi.ts` |
+| `features/admin/` | `AdminPage` (owner login, voice notes), `ActivityPanel` + `activityLog.ts` (her visits as timelines, online status), `MessagesPanel`, `JourneyPanel` (her progress, reset), `adminApi.ts` |
 | `ui/` | `Button`/`ButtonLink`, `Container`, `StatusMessage` |
-| `lib/` | `api.ts` (fetch + CSRF), `random.ts` (no-repeat `Deck`), `useFocusOn.ts`, `scroll.ts`, `device.ts`, `text.ts`, `download.ts`, `cx.ts` |
+| `lib/` | `api.ts` (fetch + CSRF), `activity.ts` (the activity log's browser side: visit id, `track`, batching), `random.ts` (no-repeat `Deck`), `useFocusOn.ts`, `scroll.ts`, `device.ts`, `text.ts`, `download.ts`, `cx.ts` |
 | `styles/index.css` | Tailwind import, design tokens, keyframes, base styles, film grain, reduced motion |
 | `test/` | Setup, `renderRoute`, `mockApi` (an in-memory fake backend) |
 
@@ -82,7 +82,8 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 | (root) | `BackendApplication` |
 | `config` | `SecurityConfig`: access rules per role, CSRF, CORS (closed by default), headers (CSP, HSTS, Permissions-Policy, noindex), the two login managers (`LoginManagers`) and rate limiters |
 | `auth` | `AuthController` (visitor), `SessionLogin` (shared login steps: rate limit, check, session rotation, fresh CSRF token), `LoginAttemptLimiter`, `VisitorProperties` / `OwnerProperties` (validated at startup), `Credentials` (normalisation, quote handling), `HashPassword` (CLI tool, `--owner` for the exact-case owner password) |
-| `admin` | `OwnerAuthController` (owner session + login), `AdminVoiceNoteController` (list, stream with Range support, delete), `AdminJourneyController` (view, reset) |
+| `admin` | `OwnerAuthController` (owner session + login), `AdminVoiceNoteController` (list, stream with Range support, delete), `AdminJourneyController` (view, reset), `AdminActivityController` (read, clear) |
+| `activity` | `ActivityController` (`POST /api/activity`: validated batches, timed by the server), `ActivityRepository` (JDBC, capped at 20,000 rows) |
 | `journey` | `JourneyController` (`GET`/`PUT /api/journey`, certificate number), `JourneyRepository` (JDBC, one row), `JourneyState` (validated shape); Flyway migration in `resources/db/migration` |
 | `content` | `ContentController`: serves `resources/content/site-content.json` (parsed at startup, `no-store`) |
 | `voice` | `VoiceNoteController` (config + upload), `VoiceNoteStore` with three implementations chosen by `VoiceNoteConfig`: `LocalVoiceNoteStore` (private folder, atomic writes), `ImageKitVoiceNoteStore` (private ImageKit files, details in tags) over `HttpImageKitApi` (upload, list, delete, signed downloads; no SDK), `DisabledVoiceNoteStore`. Also `AudioType` (content type + magic-byte check), `VoiceNoteRetention` (hourly purge), `UploadLimitAdvice` |
@@ -115,6 +116,10 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 - **Keepsakes:** the art print (2400×3000 PNG) and the certificate (A4 at 300 dpi, then a
   PDF) are drawn on a canvas in the browser after the fonts load; text wraps and shrinks
   to fit, so nothing clips. The certificate's findings come from her saved journey.
+- **The letter and the ending** are plain DOM, not 3D: the letter comes out of a CSS 3D
+  envelope (two-sided flap, `preserve-3d`), and on wide screens the ending pins a board of
+  polaroids (`ending.memories`) near the top, clear of the 3D heart, each linking back to
+  its section.
 
 ## Design system
 

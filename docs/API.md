@@ -58,12 +58,19 @@ and cross-origin requests are refused unless `CORS_ALLOWED_ORIGINS` says otherwi
 | `POST /api/journey/certificate` | | `200 { id, issuedAt }`: issued on the first call, the same afterwards |
 | `POST /api/messages` | `{ text }`, 1 to 2000 characters | `201 { id }`; `400` if empty or too long; `507` once 100 are stored |
 | `POST /api/hello` | | `200 { counted }`: `false` within 10 minutes of the last counted hi |
+| `POST /api/activity` | `{ visit, events: [{ kind, detail, ago }] }` | `204`; `400` if it breaks a limit |
 
 The journey `state` is `{ visited, theme, notes, sky, giftOpened, sealed }`:
 - `visited`: up to 16 section ids (`^[a-z]{2,16}$`); `theme`: `^[a-z]{0,16}$`
 - `notes`: jar notes opened, 0 to 9999
 - `sky`: `null` or `{ name, stars }`, a name of up to 40 characters without control
   characters or `<>`, and up to 12 stars `{ x, y }` with both between 0 and 1
+
+An activity batch: `visit` matches `^[a-z0-9-]{8,36}$`; 1 to 30 events, each with a `kind`
+(`^[a-z][a-z-]{1,31}$`), a `detail` of up to 300 characters (control characters are
+removed) and `ago`, milliseconds since it happened (clamped to 30 minutes). Wrong answers at
+the riddle are added by the server as `riddle-wrong` / `riddle-locked` with no visit and no
+detail.
 
 Voice-note upload errors:
 
@@ -86,6 +93,8 @@ Voice-note upload errors:
 | `DELETE /api/admin/journey` | `204`: clears her journey, certificate number and say-hi count |
 | `GET /api/admin/messages` | `200 { messages: [{ id, text, createdAt }], hellos: { count, lastAt } }`, newest first |
 | `DELETE /api/admin/messages/{id}` | `204`, or `404` |
+| `GET /api/admin/activity?limit=2000` | `200 { total, events: [{ id, visit, kind, detail, at }] }`, newest first (limit 1 to 5000) |
+| `DELETE /api/admin/activity` | `204`: clears the activity log |
 
 - `storage` is `none`, `local` or `imagekit`.
 - Each note has `{ id, createdAt, expiresAt, contentType, sizeBytes, durationSec }`.

@@ -533,3 +533,25 @@ fonts and an exact match with the preview.
 
 **Why:** the site is meant to be experienced, not resumed. Coming back should feel like
 opening the gift again.
+
+## ADR-023: An activity log for the owner
+
+- **Date:** 2026-12-14
+- **Status:** Accepted
+
+**Decision:**
+- When she solves the riddle, the browser starts a visit (an id in `sessionStorage`) and
+  logs what she does with `track(kind, detail)`: device, pages, sections she settles on,
+  jar notes, stars, the gift, the letter, keepsakes, recorder steps, hi, time away, leaving,
+  and a ping every two minutes while the page is visible.
+- Events are sent in batches of up to 30 to `POST /api/activity`, with `keepalive` so the
+  last ones survive the tab closing. Each says how long ago it happened; the server's clock
+  sets the time. Failures are dropped silently.
+- The server logs wrong riddle answers itself (there is no visit yet), as a count only.
+- Nothing she types is logged: no riddle guesses, no message text (only its length), no
+  audio. Messages and voice notes keep their own, separate storage.
+- The table is capped at 20,000 rows, oldest dropped first. The owner can clear it.
+
+**Why:** the owner wants to know how the gift was received: what she opened, how long she
+stayed, whether she came back. A log of actions answers that without reading anything she
+didn't choose to send.
