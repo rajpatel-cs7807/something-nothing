@@ -3,1013 +3,239 @@
         "recipientName": "Aarti",
         "signature": "Sisis"
     },
-    "intro": {
-        "disclaimer": {
-            "eyebrow": "Before you continue",
-            "title": "A small disclaimer.",
-            "paragraphs": [
-                "This is not a five-star holiday, a stadium concert or an award-winning film. It is a small corner of the internet, made for exactly one person, and that person happens to be you.",
-                "There may be more animation than strictly necessary. There will be no exams, no homework and nobody checking whether you read every word.",
-                "Please proceed with appropriately curious expectations."
-            ],
-            "slider": {
-                "label": "Set your expectation level",
-                "initial": 1,
-                "levels": [
-                    {
-                        "label": "Zero",
-                        "response": "Bold strategy. From here, everything is a pleasant surprise."
-                    },
-                    {
-                        "label": "Mildly curious",
-                        "response": "The ideal setting, honestly. Very sensible of you."
-                    },
-                    {
-                        "label": "Cautiously optimistic",
-                        "response": "Respectable. The site will try to earn it."
-                    },
-                    {
-                        "label": "Quite high",
-                        "response": "Oh. Okay. No pressure at all. None whatsoever."
-                    },
-                    {
-                        "label": "Unreasonably high",
-                        "response": "Wildly bold. Fine. Let us see what happens."
-                    }
-                ]
-            },
-            "continue": "Understood. Proceed.",
-            "footnote": "Terms and conditions: none. You can leave whenever you like, though the site would quietly prefer you stayed."
-        },
-        "welcome": {
-            "eyebrow": "Welcome in",
-            "greeting": "Hello, {name}.",
-            "lines": [
-                "Everything past this door is yours for a while.",
-                "Wander, click things, take your time. Nothing here is graded."
-            ],
-            "enter": "Enter",
-            "skip": "Skip intro"
-        }
-    },
     "ui": {
-        "continueTo": "Continue to {title}",
-        "finish": "That is the last chapter",
-        "revisit": "Done. Come back any time.",
-        "lockedLabel": "Locked",
-        "lockedBody": "Opens when you finish the chapter above. One button, no exam.",
-        "welcomeBack": "Welcome back. Pick up where you left off:",
-        "jumpTo": "Jump to {title}",
-        "progress": "{done} of {total} chapters done",
-        "allDone": "All six chapters, done. Not bad for a site called nothing.",
-        "toFinale": "On to the finale"
+        "loadingWorld": "Duniya set ho rahi hai…",
+        "railLabel": "Sections",
+        "jumpMenu": "Kahan chalna hai?",
+        "closeMenu": "Band karo",
+        "saveFailed": "Progress abhi save nahi hui. Chinta mat karo, is device pe yaad hai."
     },
-    "chapters": [
-        {
-            "id": "space",
-            "number": 1,
-            "navLabel": "Your Space",
-            "title": "A Little Space for You",
-            "summary": "Where it all starts. Settle in: nothing here is in a hurry."
-        },
-        {
-            "id": "happiness",
-            "number": 2,
-            "navLabel": "Happiness",
-            "title": "The Happiness Department",
-            "summary": "A department with exactly one job: handing out good things to read."
-        },
-        {
-            "id": "fun",
-            "number": 3,
-            "navLabel": "Fun Zone",
-            "title": "The Fun Zone",
-            "summary": "Questions with no wrong answers and games with nothing at stake."
-        },
-        {
-            "id": "cinema",
-            "number": 4,
-            "navLabel": "Cinema",
-            "title": "The Mini Cinema",
-            "summary": "Short original features. No tickets, no ads, nobody kicking your seat."
-        },
-        {
-            "id": "surprise",
-            "number": 5,
-            "navLabel": "Surprises",
-            "title": "The Surprise Room",
-            "summary": "A few small things to open, download and keep."
-        },
-        {
-            "id": "note",
-            "number": 6,
-            "navLabel": "The Note",
-            "title": "A Little Note",
-            "summary": "A short one. Promise."
-        }
+    "sections": [
+        { "id": "arrival", "navLabel": "Shuruaat" },
+        { "id": "mood", "navLabel": "Vibe check" },
+        { "id": "jar", "navLabel": "Taareef ka dabba" },
+        { "id": "sky", "navLabel": "Apna aasmaan" },
+        { "id": "gift", "navLabel": "Surprise" },
+        { "id": "note", "navLabel": "Chitthi" },
+        { "id": "ceremony", "navLabel": "Certificate" },
+        { "id": "afterparty", "navLabel": "Afterparty" },
+        { "id": "ending", "navLabel": "The end" }
     ],
-    "space": {
-        "body": [
-            "This is a small experience made for you to enjoy at whatever pace suits you. There are six little chapters: some have things to read, some have things to play, and one has a cinema.",
-            "Nothing is timed, nothing is graded, and you can wander back whenever you like."
+    "arrival": {
+        "kicker": "Something Nothing",
+        "title": "Hi, {name}.",
+        "lines": [
+            "Abhi yahan kuch nahi hai. Bilkul nothing.",
+            "Par scroll karogi, toh shayad kuch ban jaaye."
         ],
-        "moodPrompt": "How are you arriving today?",
-        "moods": [
+        "scrollHint": "Scroll karo. Aaram se. Koi exam nahi hai."
+    },
+    "mood": {
+        "eyebrow": "01 · Vibe check",
+        "title": "Aaj ka mood kya hai?",
+        "body": "Ek chuno. Poori duniya tumhare mood ke hisaab se rang badal legi. Haan, itni power hai tumhare paas.",
+        "options": [
             {
-                "id": "good",
-                "label": "Feeling good",
-                "response": "Excellent. Let us keep it that way. Proceed at your own pace."
+                "id": "sunny",
+                "label": "Full energy",
+                "reply": "Wah. Aaj toh tum poore group project ko akele bacha sakti ho."
             },
             {
-                "id": "break",
-                "label": "Need a little break",
-                "response": "Then consider this your break. Nothing here needs anything from you."
+                "id": "sleepy",
+                "label": "Neend mein hoon",
+                "reply": "Same. Website dheere chalegi, tum bhi aaram se chalna."
             },
             {
-                "id": "browsing",
-                "label": "Just browsing",
-                "response": "Browse away. No pop-ups, no newsletter, no cookies. Well, two. Strictly for the login."
+                "id": "chaos",
+                "label": "Thoda chaos mode",
+                "reply": "Perfect. Waise bhi shaanti se kaam karna tumhara style kab tha."
             },
             {
-                "id": "surprise",
-                "label": "Ready for a surprise",
-                "response": "Bold. There are a few tucked further down. Keep scrolling."
+                "id": "filmy",
+                "label": "Main character feel",
+                "reply": "Obviously. Background music hum adjust kar lenge."
             }
         ]
     },
-    "happiness": {
-        "intro": "Official memos, issued one at a time. Keep the ones you like.",
-        "notes": [
+    "jar": {
+        "eyebrow": "02 · Taareef ka dabba",
+        "title": "Ek dabba. Andar sirf tumhari baatein.",
+        "body": "Jar pe tap karo, ek parchi niklegi. Compliments free hain, GST nahi lagega.",
+        "modeLabel": "Kya chahiye?",
+        "compliment": "Taareef",
+        "roast": "Halka sa roast",
+        "pull": "Ek parchi nikaalo",
+        "again": "Ek aur",
+        "counter": "{compliments} taareefein · {roasts} roast",
+        "roastNote": "Roast general-issue hai. Fit ho gaya toh hum kya karein.",
+        "compliments": [
+            "Smart bhi ho, funny bhi ho. Thoda unfair hai baaki logon ke saath.",
+            "Tumse baat karke bura din bhi 'theek tha' ban jaata hai. Ye talent hai.",
+            "Tumhari hasi itni contagious hai ki government ko advisory nikaalni chahiye.",
+            "Agar 'achha insaan' ek subject hota, toh tum topper nahi, examiner hoti.",
+            "Tumhara sense of humour premium wala hai. Ads bhi nahi aate.",
+            "Kuch log effort karke cute lagte hain. Tumhe effort bhi nahi karna padta. Annoying, honestly.",
+            "Tumhari 'hmm' mein bhi teen meanings hote hain, aur teeno interesting.",
+            "Tum room mein aati ho toh WiFi bhi thoda better chalne lagta hai. Science abhi confirm kar raha hai.",
+            "Tumhari taste itni achhi hai ki playlist pe bhi copyright hona chahiye.",
+            "Tum jitni samajhdar ho, utni hi chaotic bhi. Perfect balance.",
+            "Tumhare saath boring plan bhi plan lagta hai. Ye superpower hai, register karwa lo.",
+            "Kisi din tumhe pata chalega tum kitni achhi ho, aur us din attitude double ho jayega. Isliye hum thoda kam batate hain.",
+            "Tumhari vibe ka koi free trial nahi hota. Seedha lifetime subscription.",
+            "Tum 'main theek hoon' bolo ya na bolo, tumhare aas paas sab theek lagne lagta hai.",
+            "Ye wala bina joke ke: tum sach mein bahut achhi ho. Zyada mat socho, bas maan lo."
+        ],
+        "roasts": [
+            "Tumhara 'bas 5 minute' Indian Railways ke time-table se inspired hai.",
+            "'Main kuch bhi kha lungi' bolti ho, phir har option reject karti ho. Classic.",
+            "Alarm lagaati ho sirf snooze karne ki practice ke liye.",
+            "'I'm not dramatic' bolti ho, background music ke saath.",
+            "Group chat mein 'hahaha' likhti ho, chehra bilkul serious.",
+            "'Neend nahi aa rahi' bolke 2 baje reels dekhna bhi koi hobby hai kya?",
+            "Tumhari to-do list itni lambi hai ki usme 'to-do list banana' bhi likha hoga.",
+            "Deadline ko warning nahi, challenge samajhti ho.",
+            "'Kuch nahi hua' bolke 20 minute ki story sunaati ho. Aur hum sunte bhi hain.",
+            "Seen karke teen din baad reply, aur expect karti ho baaki sab turant reply karein.",
+            "Tumhara 'main bilkul gussa nahi hoon' wala tone sunke sab ghabra jaate hain.",
+            "Selfie lene mein 40 try, post karne mein 2 ghante soch. Efficient."
+        ]
+    },
+    "sky": {
+        "eyebrow": "03 · Apna aasmaan",
+        "title": "Ek taara-mandal banao. Naam bhi tum rakho.",
+        "body": "Scientists ko naya taara dhoondhne mein saal lag jaate hain. Tumhe bas tap karna hai.",
+        "tapHint": "Aasmaan pe tap karo",
+        "limits": "Kam se kam {min} taare, zyada se zyada {max}.",
+        "addRandom": "Random taara",
+        "undo": "Pichla hatao",
+        "clear": "Sab saaf",
+        "starCount": "{count} taare",
+        "nameLabel": "Iska naam?",
+        "namePlaceholder": "jaise 'Chai Major'",
+        "save": "Wallpaper download karo",
+        "saving": "Bana rahe hain…",
+        "saved": "Ho gaya. Lock screen pe lagao, aur jab bhi phone dekho, yaad aaye ki ek aasmaan tumne banaya tha.",
+        "needMore": "Thode aur taare. Abhi ye taara-mandal kam, typo zyada lag raha hai.",
+        "failed": "Wallpaper nahi bana. Ek baar aur try karo.",
+        "credit": "discovered by {name}",
+        "defaultName": "Bina naam ka taara-mandal"
+    },
+    "gift": {
+        "eyebrow": "04 · Surprise",
+        "title": "Ek gift. Tumhare liye. Seriously.",
+        "steps": [
             {
-                "id": "rest",
-                "text": "Reminder from the department: rest counts as progress. It is in the handbook."
+                "prompt": "Pehle hila ke dekho. Sab log yahi karte hain.",
+                "action": "Hilao"
             },
             {
-                "id": "today",
-                "text": "Whatever today looked like, you got through it. That is not nothing."
+                "prompt": "Awaaz toh aa rahi hai… shayad kuch hai. Ab ribbon kholo.",
+                "action": "Ribbon kholo"
             },
             {
-                "id": "figured",
-                "text": "Nobody has it all figured out at nineteen. The people who say they do are lying, politely."
-            },
-            {
-                "id": "song",
-                "text": "Somewhere out there, a song you have not heard yet is about to become a favourite."
-            },
-            {
-                "id": "water",
-                "text": "Drink some water. This is not a metaphor."
-            },
-            {
-                "id": "weekdays",
-                "text": "Being kind to yourself is allowed on weekdays too."
-            },
-            {
-                "id": "commute",
-                "text": "The best parts are not behind you. Most of them have not even started their commute."
-            },
-            {
-                "id": "wins",
-                "text": "Small wins are still wins. Count one from this week. Yes, that one counts."
-            },
-            {
-                "id": "space",
-                "text": "Official notice: you are allowed to take up space. Plenty of it."
-            },
-            {
-                "id": "exist",
-                "text": "In case nobody has said it today: it is good that you exist."
-            },
-            {
-                "id": "plans",
-                "text": "Plans change. People adapt. You will too, probably faster than you expect."
-            },
-            {
-                "id": "future",
-                "text": "Future you is quietly grateful for something you are doing right now."
-            },
-            {
-                "id": "hold",
-                "text": "Taking an hour off from everything is allowed. The world will hold."
-            },
-            {
-                "id": "better",
-                "text": "Unofficial finding: this website looks noticeably better with you on it."
+                "prompt": "Ribbon gaya. Ab dhakkan. Dil thaam ke.",
+                "action": "Kholo"
             }
         ],
-        "labels": {
-            "counter": "Memo {n} of {total}",
-            "oneMore": "One more",
-            "shuffle": "Shuffle",
-            "save": "Keep this one",
-            "saved": "Kept",
-            "showSaved": "Your kept memos ({count})",
-            "hideSaved": "Hide kept memos",
-            "noneSaved": "Nothing kept yet. The memos are trying not to take it personally.",
-            "stamp": "Approved"
-        }
-    },
-    "fun": {
-        "intro": "Six small games with nothing at stake. Play one, play all, or skip ahead. No scores are kept, except by you.",
-        "activities": [
-            {
-                "id": "vibe",
-                "title": "Pick your vibe",
-                "description": "Choose a setting for the rest of today. Results are official-ish."
-            },
-            {
-                "id": "thisOrThat",
-                "title": "This or that",
-                "description": "Eight quick choices. No wrong answers, only revealing ones."
-            },
-            {
-                "id": "wouldYouRather",
-                "title": "Would you rather",
-                "description": "Seven slightly ridiculous dilemmas. Choose wisely, or at least quickly."
-            },
-            {
-                "id": "quiz",
-                "title": "Which archetype are you?",
-                "description": "Six questions, four fictional characters, zero science."
-            },
-            {
-                "id": "fortune",
-                "title": "Fortune department",
-                "description": "Predictions from a department with no qualifications whatsoever."
-            },
-            {
-                "id": "complimentRoast",
-                "title": "Compliment or gentle roast",
-                "description": "Pick your mode. Both come from a place of deep respect."
-            }
-        ],
-        "vibe": {
-            "prompt": "Pick the vibe for the rest of your day:",
-            "options": [
-                {
-                    "id": "soft",
-                    "label": "Soft and slow",
-                    "result": "Forecast: blankets, a warm drink and zero urgency. Highly recommended by the department."
-                },
-                {
-                    "id": "main",
-                    "label": "Main character",
-                    "result": "Forecast: dramatic window-gazing, a good soundtrack and at least one excellent outfit decision."
-                },
-                {
-                    "id": "unstoppable",
-                    "label": "Quietly unstoppable",
-                    "result": "Forecast: you get one annoying thing done and then refuse to elaborate."
-                },
-                {
-                    "id": "snacks",
-                    "label": "Snack-based",
-                    "result": "Forecast: decisions made primarily on the basis of what is in the kitchen. Respect."
-                },
-                {
-                    "id": "chaos",
-                    "label": "Chaotic good",
-                    "result": "Forecast: plans change three times and somehow it all works out anyway."
-                },
-                {
-                    "id": "dnd",
-                    "label": "Do not disturb",
-                    "result": "Forecast: phone face-down, world on mute. Messages will still be there later."
-                }
-            ],
-            "again": "Pick another"
-        },
-        "shelfLabel": "Games",
-        "thisOrThat": {
-            "progress": "{n} of {total}",
-            "or": "or",
-            "pairs": [
-                {
-                    "id": "night",
-                    "a": {
-                        "label": "Night in",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "Night out",
-                        "lean": "bold"
-                    }
-                },
-                {
-                    "id": "plans",
-                    "a": {
-                        "label": "Plan everything",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "Wing it",
-                        "lean": "bold"
-                    }
-                },
-                {
-                    "id": "weather",
-                    "a": {
-                        "label": "Rain on the window",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "Sun on your face",
-                        "lean": "bold"
-                    }
-                },
-                {
-                    "id": "message",
-                    "a": {
-                        "label": "A perfectly crafted text",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "A five-minute voice note",
-                        "lean": "bold"
-                    }
-                },
-                {
-                    "id": "flavour",
-                    "a": {
-                        "label": "Sweet",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "Spicy",
-                        "lean": "bold"
-                    }
-                },
-                {
-                    "id": "watch",
-                    "a": {
-                        "label": "Re-watch a favourite",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "Something completely new",
-                        "lean": "bold"
-                    }
-                },
-                {
-                    "id": "hours",
-                    "a": {
-                        "label": "Early bird",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "Night owl",
-                        "lean": "bold"
-                    }
-                },
-                {
-                    "id": "trip",
-                    "a": {
-                        "label": "A cabin with a fireplace",
-                        "lean": "cosy"
-                    },
-                    "b": {
-                        "label": "A city you have never seen",
-                        "lean": "bold"
-                    }
-                }
-            ],
-            "summaryTitle": "Your picks",
-            "verdicts": {
-                "cosy": "Verdict: certified cosy. You know exactly what you like, and it usually involves a blanket.",
-                "bold": "Verdict: quietly adventurous. Your comfort zone has a revolving door.",
-                "even": "Verdict: perfectly balanced. Impossible to predict, which is half the charm."
-            },
-            "replay": "Play again"
-        },
-        "wouldYouRather": {
-            "progress": "Dilemma {n} of {total}",
-            "or": "or",
-            "questions": [
-                {
-                    "id": "pause",
-                    "a": {
-                        "label": "Have a pause button for real life",
-                        "response": "Excellent. A nap is now scheduled for the middle of every Monday."
-                    },
-                    "b": {
-                        "label": "Have a skip button for the boring bits",
-                        "response": "Bold. Queues are over in seconds, and you miss nothing of value."
-                    }
-                },
-                {
-                    "id": "talk",
-                    "a": {
-                        "label": "Be able to talk to cats",
-                        "response": "Prepare for a lot of complaints about dinner timing."
-                    },
-                    "b": {
-                        "label": "Be able to talk to plants",
-                        "response": "Very peaceful. Mostly they just ask for water and compliments."
-                    }
-                },
-                {
-                    "id": "perfect",
-                    "a": {
-                        "label": "Always know the perfect comeback",
-                        "response": "Arguments: won. Friends: slightly scared, but impressed."
-                    },
-                    "b": {
-                        "label": "Always know the perfect song for the moment",
-                        "response": "Life with a soundtrack. Every walk home becomes a music video."
-                    }
-                },
-                {
-                    "id": "house",
-                    "a": {
-                        "label": "Live in a house that always smells like fresh bread",
-                        "response": "Dangerous. You would never leave the kitchen again."
-                    },
-                    "b": {
-                        "label": "Live where the weather is always exactly right",
-                        "response": "No umbrella, ever. Truly the dream."
-                    }
-                },
-                {
-                    "id": "pet",
-                    "a": {
-                        "label": "Own a tiny dragon the size of a teacup",
-                        "response": "Adorable. Please keep it away from the curtains."
-                    },
-                    "b": {
-                        "label": "Have a small cloud that follows you and gives shade",
-                        "response": "Portable shade and dramatic entrances. Strong pick."
-                    }
-                },
-                {
-                    "id": "days",
-                    "a": {
-                        "label": "Replay any day from your past",
-                        "response": "Sentimental. Keep the good ones on repeat."
-                    },
-                    "b": {
-                        "label": "Preview any day of next week",
-                        "response": "Practical. You would never pack the wrong jacket again."
-                    }
-                },
-                {
-                    "id": "volume",
-                    "a": {
-                        "label": "Never be able to whisper again",
-                        "response": "Every secret is now a public announcement. Brave lifestyle."
-                    },
-                    "b": {
-                        "label": "Hum without stopping, forever",
-                        "response": "Everyone near you now knows your favourite song. By heart. Whether they like it or not."
-                    }
-                }
-            ],
-            "next": "Next dilemma",
-            "finished": "That is every dilemma. Your decision-making has been noted, and admired.",
-            "restart": "Start over"
-        },
-        "quiz": {
-            "disclaimer": "Just for fun: this is not a real personality test, and every result is fictional.",
-            "progress": "Question {n} of {total}",
-            "back": "Back",
-            "resultEyebrow": "You are",
-            "retake": "Take it again",
-            "archetypes": [
-                {
-                    "id": "velvet",
-                    "title": "The Velvet Strategist",
-                    "description": "Calm on the outside, three steps ahead on the inside. You have a plan, a backup plan and a snack for later."
-                },
-                {
-                    "id": "sunbeam",
-                    "title": "The Sunbeam",
-                    "description": "You make rooms warmer just by walking into them. Mildly unfair to everyone else, honestly."
-                },
-                {
-                    "id": "midnight",
-                    "title": "The Midnight Philosopher",
-                    "description": "Your best ideas arrive at 1 a.m. and refuse to be written down. The universe has questions, and so do you."
-                },
-                {
-                    "id": "plot-twist",
-                    "title": "The Plot Twist",
-                    "description": "Nobody can predict you, including you. Life around you is many things, but never boring."
-                }
-            ],
-            "questions": [
-                {
-                    "id": "saturday",
-                    "prompt": "A completely free Saturday. First move?",
-                    "options": [
-                        {
-                            "label": "Make a list. Ignore half of it.",
-                            "archetype": "velvet"
-                        },
-                        {
-                            "label": "Message someone and make plans",
-                            "archetype": "sunbeam"
-                        },
-                        {
-                            "label": "Sleep in, then think about the meaning of brunch",
-                            "archetype": "midnight"
-                        },
-                        {
-                            "label": "Leave the house and see what happens",
-                            "archetype": "plot-twist"
-                        }
-                    ]
-                },
-                {
-                    "id": "power",
-                    "prompt": "Pick a superpower, valid for one day only:",
-                    "options": [
-                        {
-                            "label": "Perfect timing, always",
-                            "archetype": "velvet"
-                        },
-                        {
-                            "label": "Making anyone laugh",
-                            "archetype": "sunbeam"
-                        },
-                        {
-                            "label": "Talking to the stars",
-                            "archetype": "midnight"
-                        },
-                        {
-                            "label": "Teleporting, destination random",
-                            "archetype": "plot-twist"
-                        }
-                    ]
-                },
-                {
-                    "id": "chat",
-                    "prompt": "Your role in the group chat:",
-                    "options": [
-                        {
-                            "label": "The one who actually books things",
-                            "archetype": "velvet"
-                        },
-                        {
-                            "label": "The hype department",
-                            "archetype": "sunbeam"
-                        },
-                        {
-                            "label": "The 2 a.m. deep question",
-                            "archetype": "midnight"
-                        },
-                        {
-                            "label": "A mystery photo, no context",
-                            "archetype": "plot-twist"
-                        }
-                    ]
-                },
-                {
-                    "id": "door",
-                    "prompt": "Choose a door:",
-                    "options": [
-                        {
-                            "label": "A library with a hidden passage",
-                            "archetype": "velvet"
-                        },
-                        {
-                            "label": "A garden in full bloom",
-                            "archetype": "sunbeam"
-                        },
-                        {
-                            "label": "A rooftop under the stars",
-                            "archetype": "midnight"
-                        },
-                        {
-                            "label": "No door. A slide.",
-                            "archetype": "plot-twist"
-                        }
-                    ]
-                },
-                {
-                    "id": "soundtrack",
-                    "prompt": "The soundtrack to your week:",
-                    "options": [
-                        {
-                            "label": "Instrumental, for focus",
-                            "archetype": "velvet"
-                        },
-                        {
-                            "label": "Anything you can dance badly to",
-                            "archetype": "sunbeam"
-                        },
-                        {
-                            "label": "Rainy-day lo-fi",
-                            "archetype": "midnight"
-                        },
-                        {
-                            "label": "Shuffle on everything, no skips",
-                            "archetype": "plot-twist"
-                        }
-                    ]
-                },
-                {
-                    "id": "cancelled",
-                    "prompt": "Someone cancels plans at the last minute. You:",
-                    "options": [
-                        {
-                            "label": "Already had a plan B",
-                            "archetype": "velvet"
-                        },
-                        {
-                            "label": "Reschedule immediately, with enthusiasm",
-                            "archetype": "sunbeam"
-                        },
-                        {
-                            "label": "Feel secretly, deeply relieved",
-                            "archetype": "midnight"
-                        },
-                        {
-                            "label": "Make new, much stranger plans",
-                            "archetype": "plot-twist"
-                        }
-                    ]
-                }
+        "reveal": {
+            "title": "Haan, box khaali tha.",
+            "lines": [
+                "Kyunki is website ka asli 'something' box mein fit hi nahi hota.",
+                "Woh abhi screen ke saamne baithi hai. Haan, tum.",
+                "Baaki sab? Nothing."
             ]
         },
-        "fortune": {
-            "disclaimer": "Fortunes are made up on the spot. Accuracy not guaranteed. Optimism guaranteed.",
-            "reveal": "Crack open a fortune",
-            "another": "Another one",
-            "copy": "Copy",
-            "copied": "Copied",
-            "share": "Share",
-            "copyFailed": "That did not copy. You can select the text and copy it yourself.",
-            "shareSuffix": "(from the fortune department)",
-            "fortunes": [
-                "A small, excellent surprise is likely to find you this week. Probably snack-shaped.",
-                "Someone is going to laugh at your joke harder than it deserves. Accept it graciously.",
-                "The stars suggest a nap. The stars are usually right about naps.",
-                "You might find money in an old jacket. Even if it only covers one coffee, it counts.",
-                "A song you love may come on at exactly the right moment. Act surprised.",
-                "Your next good idea is hiding in the shower. Allow extra time.",
-                "Something you were nervous about could go better than expected. Remember this fortune when it does.",
-                "Somebody, somewhere, is thinking about how much better you make things. The department declines to name names.",
-                "You may soon win an argument you did not even mean to have.",
-                "The forecast recommends one fewer worry and one extra dessert.",
-                "A stranger’s dog may choose you as its favourite person. Be worthy.",
-                "Expect a message that makes you smile at your phone like a mysterious person in a film.",
-                "Your to-do list will shrink, possibly because you lose it. Either way: progress.",
-                "This week’s lucky colour is whatever you are already wearing.",
-                "An ordinary afternoon could turn into a story you tell for years. Keep your shoes nearby.",
-                "Good news is on its way. It is taking the scenic route, but it is on its way."
-            ]
-        },
-        "complimentRoast": {
-            "modeLabel": "Choose your mode",
-            "compliment": "Compliment",
-            "roast": "Gentle roast",
-            "reveal": "Reveal one",
-            "another": "Another one",
-            "roastNote": "General-issue roast. Not based on any real evidence. Mostly.",
-            "compliments": [
-                "You have the rare ability to make ordinary plans feel like an event.",
-                "Your taste is suspiciously good. Who approved this?",
-                "You are the kind of person people save their best stories for.",
-                "Talking to you is like finding the cool side of the pillow.",
-                "You turn \"five more minutes\" of conversation into an hour, and nobody minds.",
-                "You are proof that kind and funny can live in the same person.",
-                "Somewhere, a group chat is better just because you are in it.",
-                "If your company came with a loyalty card, people would fill it in a week.",
-                "You make being yourself look effortless, which is very annoying for the rest of us.",
-                "Honestly? Overqualified for the role of main character."
-            ],
-            "roasts": [
-                "You have forty tabs open and remember why for exactly three of them.",
-                "You set five alarms with the full confidence of someone who will snooze all five.",
-                "Your \"I will just watch one episode\" has a perfect record of not happening.",
-                "You reply to messages in your head and then wonder why nobody heard back.",
-                "Your camera roll is mostly screenshots you will \"look at later\".",
-                "You cannot decide what to eat, but you will veto every single suggestion.",
-                "Your playlists have names only you understand. Mysterious. Slightly concerning.",
-                "You treat \"five minutes away\" as a feeling, not a measurement.",
-                "You say you are not hungry and then thoughtfully eat half of someone else’s fries.",
-                "You start a new hobby with total commitment, for about one week."
-            ]
-        }
-    },
-    "cinema": {
-        "intro": "Three short features, made specially for this room. Press play when the lights are down.",
-        "scenes": [
-            {
-                "id": "briefing",
-                "title": "The Morning Briefing",
-                "runtime": "0:18",
-                "frames": [
-                    "6:58 AM.",
-                    "The alarm has been snoozed.",
-                    "Twice.",
-                    "A bold start to the day.",
-                    "Weather forecast: a mild chance of greatness.",
-                    "Proceed."
-                ]
-            },
-            {
-                "id": "nothing",
-                "title": "A Documentary About Nothing",
-                "runtime": "0:18",
-                "frames": [
-                    "In a world",
-                    "where most things are something,",
-                    "one website dared to be",
-                    "nothing.",
-                    "Well.",
-                    "Almost nothing."
-                ]
-            },
-            {
-                "id": "house",
-                "title": "Live From the House",
-                "runtime": "0:18",
-                "frames": [
-                    "Day 1 in the house.",
-                    "The housemates have received a task:",
-                    "be nice to the one person watching.",
-                    "Task status: completed.",
-                    "No nominations this week.",
-                    "Everyone is safe."
-                ]
-            }
-        ],
-        "labels": {
-            "play": "Play",
-            "pause": "Pause",
-            "replay": "Watch again",
-            "nowShowing": "Now showing",
-            "transcript": "Show transcript",
-            "hideTranscript": "Hide transcript",
-            "ended": "The end. Popcorn optional."
-        }
-    },
-    "surprise": {
-        "intro": "A few small things to open, download and keep. No wrapping paper to clean up.",
-        "exportFailed": "That image refused to be made. Try again, or try another browser.",
-        "mystery": {
-            "title": "A mystery gift",
-            "description": "Somewhere on this box is a way in. Turn it around and have a look.",
-            "faces": [
-                "Handle with care. Contents: something.",
-                "Warmer. Keep turning.",
-                "Tag: For you. Pull the ribbon.",
-                "Getting close. Tags like to hide at the back."
-            ],
-            "facing": "This side says: {side}",
-            "turnLeft": "Turn left",
-            "turnRight": "Turn right",
-            "pull": "Pull the ribbon",
-            "hint": "Need a hint?",
-            "moreHint": "Another hint",
-            "hints": [
-                "Boxes have more than one side.",
-                "Turn it with the arrows, or drag it sideways.",
-                "The tag is on the back. Once you can see it, pull the ribbon."
-            ],
-            "openAnyway": "Skip the puzzle and open it",
-            "opened": {
-                "eyebrow": "Voucher",
-                "title": "Good for one afternoon of nothing",
-                "body": "Redeemable any day, together with the person who made this site. Snacks included. No expiry date.",
-                "note": "Screenshot this. It counts."
-            },
-            "rewrap": "Wrap it up again"
-        },
-        "card": {
-            "title": "A card, for no reason",
-            "front": "A card for no particular reason.",
-            "back": "Not a birthday. Not a holiday. Not an anniversary of anything. Just a card to say: hope you are doing well. It also works on other days.",
-            "flip": "Open the card",
-            "flipBack": "Close the card",
-            "save": "Save as image"
-        },
-        "wallpaper": {
-            "title": "A wallpaper",
-            "description": "For your phone or your laptop. Something nice to look at between notifications.",
-            "text": "something, not nothing.",
-            "phone": "Phone wallpaper",
-            "desktop": "Desktop wallpaper"
-        },
-        "stickers": {
-            "title": "A sticker pack",
-            "description": "Six originals. Tap one to save it as an image with a transparent background.",
-            "items": [
-                {
-                    "id": "main",
-                    "lines": [
-                        "Main",
-                        "character"
-                    ]
-                },
-                {
-                    "id": "unbothered",
-                    "lines": [
-                        "Unbothered"
-                    ]
-                },
-                {
-                    "id": "delightful",
-                    "lines": [
-                        "Certified",
-                        "delightful"
-                    ]
-                },
-                {
-                    "id": "ooo",
-                    "lines": [
-                        "Out of office",
-                        "(emotionally)"
-                    ]
-                },
-                {
-                    "id": "snack",
-                    "lines": [
-                        "Snack",
-                        "break?"
-                    ]
-                },
-                {
-                    "id": "something",
-                    "lines": [
-                        "Something,",
-                        "not nothing"
-                    ]
-                }
-            ],
-            "download": "Save {name}"
-        },
-        "playlist": {
-            "title": "A playlist",
-            "description": "A soundtrack for wandering around this site.",
-            "url": "",
-            "placeholder": "Still being put together. Good playlists take time.",
-            "open": "Open the playlist"
-        }
+        "rewrap": "Phir se pack karo"
     },
     "note": {
+        "eyebrow": "05 · Ek chhoti si chitthi",
         "greeting": "Hi.",
-        "paragraphs": [
-            "I am not great at saying things like this, so I will keep it short.",
-            "I hope this made you smile at least once, even if it was at the unnecessary animations.",
-            "Thanks for being you. That is it. That is the note."
-        ],
-        "signoff": "Take care,"
+        "lines": [
+            "Seedhi baat: ek simple 'thank you' message bhejna bahut basic lag raha tha.",
+            "Toh socha, ek poori website bana dete hain. Normal log aisa nahi karte. Pata hai.",
+            "Tum thodi si drama ho, thodi si samajhdar, aur poori ki poori achhi. Ye combination rare hai, isliye likh ke de raha hoon.",
+            "Kabhi lage ki duniya kuch zyada serious ho rahi hai, toh yaad rakhna: kisi ne tumhare liye particles se naam likhna seekha tha.",
+            "Bas itna hi. Smile aa gayi ho toh mission successful. Nahi aayi, toh upar se dobara padh lo. Main wait kar lunga."
+        ]
     },
-    "finale": {
-        "locked": {
-            "title": "Not quite yet",
-            "body": "The finale opens once all six chapters are done. It is worth the wait. Probably.",
-            "back": "Back to the chapters"
+    "ceremony": {
+        "eyebrow": "06 · Official kaam",
+        "title": "Ab certificate ki baari.",
+        "body": "Koi exam nahi. Bas seal lagani hai. Button daba ke rakho jab tak seal lag na jaaye. Thoda patience, thoda drama.",
+        "hold": "Daba ke rakho",
+        "holding": "Bas thoda aur…",
+        "done": "Seal lag gayi. Ab ye official hai.",
+        "issuing": "Certificate number nikal rahe hain…",
+        "issueFailed": "Certificate number abhi nahi mila. Internet check karke phir try karo.",
+        "retry": "Phir se try karo"
+    },
+    "certificate": {
+        "smallTitle": "Certificate of",
+        "largeTitle": "Best Friendship",
+        "tagline": "Premium edition. No expiry. No refund.",
+        "presented": "Ye certify kiya jaata hai ki",
+        "body": "ne Something Nothing poori dekhi, saari taareefein chupchaap accept ki, aur phir bhi attitude bilkul maintain rakha.",
+        "findingsTitle": "Official findings",
+        "findings": {
+            "jar": "{compliments} taareefein li, {roasts} roast jhele.",
+            "jarRoasty": "{roasts} roast maange, sirf {compliments} taareefein. Bahadur ladki.",
+            "jarNone": "Taareef ka dabba khola hi nahi. Confidence pehle se full hai.",
+            "sky": "Apna khud ka taara-mandal banaya: “{sky}”.",
+            "skyNone": "Aasmaan khaali chhoda. Mysterious. Respect.",
+            "mood": "Aaj ka mood: {mood}.",
+            "gift": "Khaali box khola, aur naraz bhi nahi hui.",
+            "giftNone": "Gift abhi tak nahi khola. Suspense pasand hai, samajh gaye."
         },
-        "steps": {
-            "label": "Finale steps",
-            "challenge": "The challenge",
-            "certificate": "Your certificate",
-            "afterparty": "The afterparty"
-        },
-        "challenge": {
-            "title": "One last challenge",
-            "intro": "Five questions about things you have already seen on this site. Not an exam: there are hints, wrong answers are allowed, and you can skip the lot.",
-            "progress": "Question {n} of {total}",
-            "hint": "Hint, please",
-            "skipQuestion": "Skip this one",
-            "skipAll": "Skip to the certificate",
-            "next": "Next question",
-            "finish": "See how you did",
-            "correct": [
-                "Correct. Your attention to detail has been noted.",
-                "Exactly right. Suspiciously good memory.",
-                "Yes! The department is impressed.",
-                "Correct. Take a small bow."
-            ],
-            "wrong": [
-                "Not quite, but that answer had confidence. Try again?",
-                "Close. Well, not close. Have another go.",
-                "Nope, but it was a very stylish guess.",
-                "Not that one. The hint button is right there, no judgement."
-            ],
-            "questions": [
-                {
-                    "id": "wallpaper",
-                    "prompt": "What does the wallpaper in the Surprise Room say?",
-                    "options": [
-                        "nothing, not something.",
-                        "something, not nothing.",
-                        "everything, all at once.",
-                        "live, laugh, nap."
-                    ],
-                    "answer": 1,
-                    "hint": "It is also, more or less, the name of this site."
-                },
-                {
-                    "id": "stamp",
-                    "prompt": "What stamp did the memos in the Happiness Department carry?",
-                    "options": [
-                        "Urgent",
-                        "Classified",
-                        "Approved",
-                        "Return to sender"
-                    ],
-                    "answer": 2,
-                    "hint": "Very official. Very positive."
-                },
-                {
-                    "id": "mood",
-                    "prompt": "Which of these was not one of the moods in A Little Space for You?",
-                    "options": [
-                        "Feeling good",
-                        "Just browsing",
-                        "Plotting world domination",
-                        "Ready for a surprise"
-                    ],
-                    "answer": 2,
-                    "hint": "Three of these were on offer. One is more of a hobby."
-                },
-                {
-                    "id": "fortune",
-                    "prompt": "What does the fortune department guarantee?",
-                    "options": [
-                        "Accuracy",
-                        "Optimism",
-                        "Lottery numbers",
-                        "Free snacks"
-                    ],
-                    "answer": 1,
-                    "hint": "Definitely not accuracy."
-                },
-                {
-                    "id": "cinema",
-                    "prompt": "Which of these was showing at the Mini Cinema?",
-                    "options": [
-                        "Snacks: The Musical",
-                        "Return of the Nap",
-                        "The Morning Briefing",
-                        "Seven Tabs Open"
-                    ],
-                    "answer": 2,
-                    "hint": "It sounds like a meeting, but a fun one."
-                }
-            ],
-            "results": {
-                "perfect": "{score} out of {total} on the first try. Frankly, show-off behaviour.",
-                "other": "{score} out of {total} on the first try. Certificate approved regardless: the department is generous."
-            },
-            "continue": "Claim your certificate"
-        },
-        "certificate": {
-            "eyebrow": "Officially official",
-            "title": "Your certificate",
-            "lead": "Issued today, valid forever. Download it as a PDF to keep, print or frame.",
-            "smallTitle": "Certificate of",
-            "largeTitle": "Best Friendship",
-            "presented": "This certifies that",
-            "body": "is hereby recognised as a best friend of distinction, with every right and privilege that comes with it, including first claim on the last snack and the final say on the playlist.",
-            "terms": "Valid indefinitely. Non-transferable. No renewal, exam or paperwork required.",
-            "dateLabel": "Date of issue",
-            "issuerLabel": "Issued by",
-            "idLabel": "Certificate no.",
-            "seal": "SOMETHING NOTHING • DEPARTMENT OF FRIENDSHIP •",
-            "download": "Download PDF",
-            "downloading": "Preparing your PDF…",
-            "failed": "The PDF did not come out. Try again in a moment, or try another browser.",
-            "printNote": "A4, landscape, ready to print.",
-            "continue": "One last thing"
-        },
-        "afterparty": {
-            "eyebrow": "The afterparty",
-            "title": "Say something, if you like",
-            "invite": "If you'd like, leave a little voice note. It can be a review, a hello, a complaint about the games, or absolutely anything. No pressure.",
-            "privacy": "Only the person who made this site can listen to it. It is kept privately, never shared, and deleted automatically after {days} days. Nothing is recorded until you press the button, and nothing is sent until you say so.",
-            "notConfigured": "Sending is not set up on this site yet, so nothing will leave your device. You can still record and listen back; the recording disappears when you leave this page.",
-            "configFailed": "Sending is not available right now. You can still record and listen back; the recording disappears when you leave this page.",
-            "limit": "Up to {minutes} minutes.",
-            "start": "Start recording",
-            "requesting": "Waiting for microphone permission…",
-            "recording": "Recording",
-            "stop": "Stop",
-            "cancel": "Cancel",
-            "autoStopped": "That is the time limit, so the recording stopped there.",
-            "previewLabel": "Your voice note",
-            "rerecord": "Delete and record again",
-            "send": "Send it",
-            "confirmTitle": "Send this voice note?",
-            "confirm": "Yes, send it",
-            "notYet": "Not yet",
-            "sending": "Sending… {percent}%",
-            "failed": "That did not send. Your recording is still here; try again in a moment.",
-            "tooLarge": "That recording is too large to send. Try a shorter one?",
-            "retry": "Try again",
-            "denied": "The microphone is blocked for this site, so nothing was recorded. You can allow it in your browser settings and try again, or simply skip this.",
-            "unsupported": "This browser cannot record audio here. No problem at all: you can skip this.",
-            "micError": "The microphone could not be started. Check that one is connected, or skip this.",
-            "skip": "Not now"
-        },
-        "closing": {
-            "sent": "Voice note sent. Thank you.",
-            "text": "And that is the end of something that was supposedly nothing. Thank you for staying for the credits.",
-            "again": "See the certificate again",
-            "toSite": "Back to the chapters"
-        }
+        "privileges": "Is certificate ke saath milta hai: last samose pe pehla haq, playlist pe final say, aur lifetime “maine pehle hi bola tha” bolne ka license.",
+        "dateLabel": "Jaari hua",
+        "issuerLabel": "Jaari kiya",
+        "idLabel": "Certificate no.",
+        "seal": "SOMETHING NOTHING · OFFICIAL · BEST FRIEND · ",
+        "previewLabel": "Tumhara certificate",
+        "download": "PDF download karo",
+        "downloading": "Ban raha hai…",
+        "failed": "PDF nahi bana. Ek baar aur try karo.",
+        "printNote": "A4, landscape. Print karke frame karo, ya bas phone mein rakh lo."
+    },
+    "afterparty": {
+        "eyebrow": "07 · Afterparty",
+        "title": "Kuch bolna hai? Bol do.",
+        "invite": "Mann ho toh ek voice note chhod do. Review, complaint, 'hi', ya website ki galtiyan. Sab chalega. Zaroori bilkul nahi hai.",
+        "privacy": "Ise sirf website banane wala sun sakta hai. Ye private rakha jaata hai, kisi ke saath share nahi hota, aur {days} din baad apne aap delete ho jaata hai. Button dabaogi tabhi recording shuru hogi, aur 'Bhejo' bologi tabhi jayegi.",
+        "notConfigured": "Bhejna abhi set up nahi hai, toh kuch bhi tumhare device se bahar nahi jayega. Record karke sun sakti ho; page chhodte hi recording gayab.",
+        "configFailed": "Bhejna abhi kaam nahi kar raha. Record karke sun sakti ho; page chhodte hi recording gayab.",
+        "limit": "Zyada se zyada {minutes} minute.",
+        "start": "Recording shuru karo",
+        "requesting": "Mic ki permission ka wait…",
+        "recording": "Recording chal rahi hai",
+        "stop": "Stop",
+        "cancel": "Rehne do",
+        "autoStopped": "Time limit ho gayi, toh recording wahin ruk gayi.",
+        "previewLabel": "Tumhara voice note",
+        "rerecord": "Delete karke dobara",
+        "send": "Bhejo",
+        "confirmTitle": "Pakka bhejna hai?",
+        "confirm": "Haan, bhejo",
+        "notYet": "Abhi nahi",
+        "sending": "Bhej rahe hain… {percent}%",
+        "failed": "Nahi gaya. Recording abhi bhi yahin hai, thodi der mein phir try karo.",
+        "tooLarge": "Recording thodi badi ho gayi. Chhoti wali try karo?",
+        "retry": "Phir se try karo",
+        "denied": "Mic is site ke liye blocked hai, toh kuch record nahi hua. Browser settings mein allow kar sakti ho, ya bas skip karo.",
+        "unsupported": "Ye browser yahan audio record nahi kar sakta. Koi baat nahi, skip karo.",
+        "micError": "Mic start nahi hua. Connected hai na? Ya phir skip karo.",
+        "skip": "Abhi nahi",
+        "sent": "Mil gaya. Thank you. Ab ye kaafi baar suna jayega, pehle se bata rahe hain.",
+        "skipped": "Theek hai. Afterparty mein bhi chup rehna allowed hai."
+    },
+    "ending": {
+        "eyebrow": "The end. Sort of.",
+        "title": "Something Nothing.",
+        "lines": [
+            "Shuru mein yahan kuch nahi tha.",
+            "Ab ek mood hai, ek dabba, ek aasmaan jiska naam tumne rakha, aur ek certificate jo frame karne layak hai.",
+            "Matlab… kuch toh ban gaya."
+        ],
+        "again": "Shuru se dekho"
     }
 }
