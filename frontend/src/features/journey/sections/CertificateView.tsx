@@ -9,6 +9,7 @@ import {
     CERT_HEIGHT,
     CERT_WIDTH,
     drawCertificate,
+    loadCertificateArt,
     loadCertificateFonts,
 } from '../keepsakes/certificateArt';
 import { certificateModel } from '../keepsakes/certificateModel';
@@ -29,9 +30,9 @@ export function CertificateView({ certificate }: { certificate: Certificate }) {
 
     useEffect(() => {
         let cancelled = false;
-        void loadCertificateFonts().then(() => {
+        void Promise.all([loadCertificateArt(), loadCertificateFonts()]).then(([art]) => {
             const context = canvas.current?.getContext('2d');
-            if (!cancelled && context) drawCertificate(context, model, PREVIEW_SCALE);
+            if (!cancelled && context) drawCertificate(context, model, PREVIEW_SCALE, art);
         });
         return () => {
             cancelled = true;

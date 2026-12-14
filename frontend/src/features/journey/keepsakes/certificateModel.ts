@@ -15,6 +15,11 @@ export interface CertificateModel {
     titles: string[];
     achievementsTitle: string;
     achievements: string[];
+    statsTitle: string;
+    /** Playful "official stats", each with a meter from 0 to 1. */
+    stats: { label: string; value: string; level: number }[];
+    stamp: string;
+    finePrint: string;
     stars: Star[];
     dateLabel: string;
     date: string;
@@ -44,6 +49,10 @@ export function certificateModel(
         titles: copy.titles,
         achievementsTitle: copy.achievementsTitle,
         achievements: achievements(content, state),
+        statsTitle: copy.statsTitle,
+        stats: copy.stats,
+        stamp: copy.stamp,
+        finePrint: copy.finePrint,
         stars: hasSky ? state.sky!.stars : [],
         dateLabel: copy.dateLabel,
         date: certificate.issuedAt.toLocaleDateString('en-IN', {
