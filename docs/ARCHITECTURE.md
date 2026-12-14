@@ -62,9 +62,9 @@ deletion and known limitations: [SECURITY.md](SECURITY.md).
 | `content/` | `schema.ts` (shape of the private content), `ids.ts` (section, theme and note-kind ids, zod-free), `ContentProvider` (loads it), `public.ts` (pre-login copy), `admin.ts` (owner page copy) |
 | `features/auth/` | Session check, login call, route guards |
 | `features/login/` | Entry checkpoint |
-| `features/journey/` | `JourneyPage` (the page), `JourneyProvider` + `journeyState.ts` (saved state: server + localStorage), `stage.tsx` (moment-to-moment state shared by page and 3D: jar, gift, seal press), `scrollProgress.ts` (scroll → section position for the camera), `ChapterRail`, `Backdrop` (3D or still sky), `sky.ts` (constellation helpers) |
+| `features/journey/` | `JourneyPage` (the page), `JourneyProvider` + `journeyState.ts` (this visit's state in sessionStorage, sent to the server), `stage.tsx` (moment-to-moment state shared by page and 3D: jar, gift, seal press), `scrollProgress.ts` (scroll → section position for the camera), `ChapterRail`, `Backdrop` (3D or still sky), `sky.ts` (constellation helpers) |
 | `features/journey/sections/` | One component per section, plus `Section` (stage / flow layouts, titles), `HoldToSeal`, `CertificateView` |
-| `features/journey/world/` | The React Three Fiber scene (lazy): `World`, `CameraRig`, `layout.ts` (station positions and camera shots), `Station` (per-section visibility), `Orb`, `Jar`, `SkyBoard`, `Gift`, `Seal`, `textPoints.ts` |
+| `features/journey/world/` | The React Three Fiber scene (lazy): `World`, `CameraRig`, `layout.ts` (station positions and camera shots), `Station` (grows each object in and out), `Thread` (the sparkle ribbon that reshapes per section), `Orb`, `Jar`, `SkyBoard` (shooting stars, see `comets.ts`), `Gift`, `Seal`, `Microphone` (reacts to `voice/voiceLevel.ts`), `TextSprite`, `textPoints.ts` |
 | `features/journey/keepsakes/` | Canvas drawings: `creation.ts` (the art print), `achievements.ts`, `certificateArt.ts` + `certificateModel.ts`, `certificatePdf.ts` (pdf-lib, lazy), `canvasText.ts` (wrapping and fitting so nothing clips) |
 | `features/journey/voice/` | `Afterparty`, `useRecorder` (MediaRecorder), `voice.ts` |
 | `features/admin/` | `AdminPage` (owner login, voice notes), `JourneyPanel` (her progress, reset), `adminApi.ts` |

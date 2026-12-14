@@ -467,8 +467,8 @@ instance (then sessions and rate limits would need shared storage too).
 - Production uses PostgreSQL (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`; Neon or Render
   Postgres both work). Locally, with nothing set, it is an H2 file in `backend/data/`;
   tests use an in-memory H2. Docker Compose runs a `postgres` container.
-- The browser keeps a copy in `localStorage` and merges the two, keeping whichever shows
-  more progress, so an offline visit isn't lost.
+- Update (ADR-022): each visit now starts fresh in the browser, and `PUT` merges a visit
+  into the saved state instead of replacing it.
 
 **Why:** the certificate quotes what she actually did, so it should be the same on her
 phone and her laptop, and its number should be real and stable rather than made up in the
@@ -508,3 +508,23 @@ and the extra bundle size only lands on capable devices, after login.
 **Trade-off:** the PDF text is an image, not selectable text, in exchange for the real
 fonts and an exact match with the preview.
 
+## ADR-022: Every visit starts fresh; sticker characters
+
+- **Date:** 2026-12-14
+- **Status:** Accepted
+
+**Decision:**
+- The journey and the theme live in `sessionStorage`. Opening the site again starts from
+  the top: no opened gift, no old notes, Lavender Dream as the theme. The browser never
+  loads the saved state.
+- `PUT /api/journey` merges each visit into what is stored (sections and flags add up,
+  counts keep the highest, the newest constellation and theme win), so the owner page and
+  the certificate still see every visit.
+- The say-hi button rests for 10 minutes, so each visit can say hi once.
+- The drawn cat gave way to sticker characters (Bubu, Dudu, Shinchan) saved as WebP files
+  in `frontend/src/assets/characters`. The owner chose them for a private, one-person
+  site. `characterArt(spot, mood)` picks a file by name (`jar-happy`, then `jar`, then the
+  drawn cat).
+
+**Why:** the site is meant to be experienced, not resumed. Coming back should feel like
+opening the gift again.

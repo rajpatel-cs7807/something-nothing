@@ -37,24 +37,29 @@ Entry checkpoint  →  The journey (one scrolling page over a 3D world)
 1. **Entry checkpoint** (`/`). A small riddle: three clue cards, letter tiles and
    hints. The answer is checked only on the server.
 2. **Welcome** (`/welcome`). A short, funny disclaimer, then she picks a theme
-   (Midnight Marigold, Lavender Dream, Golden Hour or Strawberry Milk). The theme
-   recolours the whole site and the 3D world, is remembered, and can be changed later.
+   (Lavender Dream by default, Midnight Marigold, Golden Hour or Strawberry Milk). The
+   theme recolours the whole site and the 3D world and can be changed later.
 3. **The journey** (`/journey`). One continuous page; as she scrolls, the camera flies
-   through a 3D world between eight sections:
-   - **Arrival:** her name, while dust gathers into a glowing orb
+   through a 3D world between eight sections. A ribbon of sparkles follows her the whole
+   way and reshapes itself for each section (a ring, a spiral, a frame, a heart, sound
+   waves). Sticker characters in `frontend/src/assets/characters` react along the way.
+   - **Arrival:** her name letter by letter, while dust gathers into a glowing orb
    - **The jar:** one mixed jar; each tap pulls a note (sweet, funny, a roast) that
      unfolds like paper
-   - **A little something:** she taps stars onto the sky, names her constellation, makes
-     a wish, and saves it as an art print
+   - **A little something:** shooting stars fly past; each one she catches says
+     something about her. She names the constellation, makes a wish, and saves it as an
+     art print
    - **A small gift:** shake, untie and open a box; her name rises and flowers grow out
    - **A note:** a paper letter, signed "Sisis"
    - **Certificate:** no quiz; achievements unlock while she holds a wax seal, then the
      server issues her certificate number and an A4 PDF
-   - **Your turn:** an optional voice note and an optional written message
-   - **The end:** a wide shot of what she made, and a "say hi" button
+   - **Your turn:** an optional voice note and an optional written message, beside a 3D
+     microphone that reacts to her voice
+   - **The end:** a recap of the visit, a "say hi" button and a short P.S.
 
-Her journey is saved on the server (and in her browser), so it follows her between
-devices and the certificate can quote it. The old addresses (`/hello`, `/space`, …)
+Every visit starts fresh: progress lives in the browser tab only (sessionStorage) and is
+gone when she closes the site. Each visit is also sent to the server, which merges it into
+what earlier visits saved, so the owner page and the certificate number keep the history. The old addresses (`/hello`, `/space`, …)
 redirect to `/journey`.
 
 The owner reviews voice notes, written messages and the say-hi count at **`/admin`**,
@@ -118,7 +123,7 @@ flowchart LR
     V --> F[(local folder / Docker volume)]
     V --> I[(ImageKit<br/>private files)]
     S --> D[(PostgreSQL<br/>her journey)]
-    B -. offline copy .-> L[(browser localStorage)]
+    B -. this visit .-> L[(browser sessionStorage)]
 ```
 
 - The browser only ever talks to one origin. So there's no CORS, and cookies stay
