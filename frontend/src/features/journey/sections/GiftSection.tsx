@@ -3,10 +3,18 @@ import { AnimatePresence, m } from 'motion/react';
 import { useContent } from '../../../content/ContentProvider';
 import { Button } from '../../../ui/Button';
 import { Kitty } from '../../../ui/Kitty';
-import { GIFT_PHASES } from '../giftPhases';
+import { GIFT_PHASES, type GiftPhase } from '../giftPhases';
 import { useStage } from '../stage';
 import { useWorldMode } from '../worldMode';
 import { Eyebrow, Section, Title } from './Section';
+
+/** Which sticker reacts at each step before the box is open. */
+const POSES: Record<GiftPhase, string> = {
+    closed: 'idle',
+    shaken: 'untie',
+    untied: 'lid',
+    open: 'happy',
+};
 
 /** The mystery gift: three steps, then her name, a few words, and flowers growing out of the box. */
 export function GiftSection() {
@@ -30,7 +38,22 @@ export function GiftSection() {
                             exit={{ opacity: 0, y: -14 }}
                             transition={{ duration: 0.35 }}
                         >
-                            <p className="font-serif text-2xl text-cream italic">{step.prompt}</p>
+                            <div className="flex items-center gap-4">
+                                <p className="min-w-0 flex-1 font-serif text-2xl text-cream italic">
+                                    {step.prompt}
+                                </p>
+                                {/* He reacts at every step: "here, for you", waiting in a box, then "wow". */}
+                                <span aria-hidden className="shrink-0">
+                                    <span className="block motion-safe:animate-[float_3.5s_ease-in-out_infinite]">
+                                        <Kitty
+                                            spot="gift"
+                                            pose={POSES[giftPhase]}
+                                            mood="idle"
+                                            className="size-[clamp(4.5rem,11svh,6.5rem)]"
+                                        />
+                                    </span>
+                                </span>
+                            </div>
                             {/* Three dots: where she is in shake → untie → open. */}
                             <div className="mt-6 flex items-center gap-5">
                                 <Button size="lg" onClick={advanceGift}>
@@ -49,6 +72,22 @@ export function GiftSection() {
                                     ))}
                                 </span>
                             </div>
+                            {mode === '3d' && (
+                                <m.p
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ delay: 1.2 }}
+                                    className="mt-4 flex items-center gap-2 text-sm text-mist"
+                                >
+                                    <span
+                                        aria-hidden
+                                        className="inline-block motion-safe:animate-[wiggle_1.2s_ease-in-out_infinite]"
+                                    >
+                                        👆
+                                    </span>
+                                    {copy.tapHint}
+                                </m.p>
+                            )}
                         </m.div>
                     ) : (
                         <m.div

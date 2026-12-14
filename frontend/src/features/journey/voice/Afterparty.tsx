@@ -1,3 +1,4 @@
+import { m } from 'motion/react';
 import { useEffect, useState } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
@@ -5,6 +6,7 @@ import { getJson, postForm } from '../../../lib/api';
 import { fillTemplate } from '../../../lib/text';
 import { useFocusOn } from '../../../lib/useFocusOn';
 import { Button } from '../../../ui/Button';
+import { Confetti } from '../../../ui/Confetti';
 import { Kitty } from '../../../ui/Kitty';
 import { canPause, useRecorder } from './useRecorder';
 import {
@@ -121,24 +123,55 @@ export function Afterparty() {
             <div className="relative mt-[clamp(4.5rem,12svh,6.5rem)] max-w-xl rounded-[1.75rem] border border-cream/15 bg-dusk/80 p-[clamp(1.25rem,3vw,2rem)] backdrop-blur">
                 <Kitty
                     spot="voice"
+                    pose={outcome === 'skipped' ? 'skipped' : undefined}
                     mood={outcome === 'sent' ? 'happy' : live ? 'idle' : 'wave'}
                     className="absolute -top-[clamp(4.5rem,11svh,6rem)] right-4 size-[clamp(5.5rem,14svh,7.5rem)]"
                 />
 
-                {outcome ? (
+                {outcome === 'sent' ? (
+                    <div>
+                        <Confetti />
+                        {/* Big, bouncy thanks: she just sent her voice. */}
+                        <m.p
+                            role="status"
+                            initial={{ scale: 0.5, opacity: 0, rotate: -6 }}
+                            animate={{ scale: [0.5, 1.12, 1], opacity: 1, rotate: [-6, 3, 0] }}
+                            transition={{ duration: 0.7, ease: 'easeOut' }}
+                            className="font-hand text-4xl leading-tight text-cream"
+                        >
+                            {copy.sent}
+                        </m.p>
+                    </div>
+                ) : outcome === 'skipped' ? (
                     <div>
                         <p role="status" className="font-hand text-3xl leading-tight">
-                            {outcome === 'sent' ? copy.sent : copy.skipped}
+                            {copy.skipped}
                         </p>
-                        {outcome === 'skipped' && (
+                        {/* A soft ask, a moment later, with no pressure in it. */}
+                        {copy.nudge.lines.map((line, i) => (
+                            <m.p
+                                key={line}
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 1.2 + i * 1.1, duration: 0.6 }}
+                                className="mt-2 text-mist"
+                            >
+                                {line}
+                            </m.p>
+                        ))}
+                        <m.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 1.4 + copy.nudge.lines.length * 1.1 }}
+                        >
                             <Button
-                                variant="quiet"
+                                variant="secondary"
                                 className="mt-4"
                                 onClick={() => setOutcome(null)}
                             >
-                                {copy.start}
+                                {copy.nudge.button}
                             </Button>
-                        )}
+                        </m.div>
                     </div>
                 ) : (
                     <>

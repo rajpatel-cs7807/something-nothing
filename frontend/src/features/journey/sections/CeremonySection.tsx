@@ -85,12 +85,20 @@ export function CeremonySection() {
 
                 <div className="flex flex-wrap items-start gap-x-8 gap-y-6" aria-live="polite">
                     {!state.sealed ? (
-                        <HoldToSeal
-                            label={copy.hold}
-                            holdingLabel={copy.holding}
-                            onSealed={seal}
-                            onProgress={onProgress}
-                        />
+                        <div className="flex items-end gap-2">
+                            <HoldToSeal
+                                label={copy.hold}
+                                holdingLabel={copy.holding}
+                                onSealed={seal}
+                                onProgress={onProgress}
+                            />
+                            {/* A drumroll while she holds. */}
+                            <Kitty
+                                spot="ceremony"
+                                mood="idle"
+                                className="-ml-3 size-[clamp(4rem,10svh,5.5rem)] shrink-0"
+                            />
+                        </div>
                     ) : (
                         <div className="flex max-w-[11rem] flex-col items-start gap-1">
                             <Kitty
