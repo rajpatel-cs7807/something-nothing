@@ -73,7 +73,7 @@ export function NoteSection() {
                             initial={{ opacity: 0, rotateX: 50, y: -140, scale: 0.86 }}
                             whileInView={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
                             viewport={{ once: true, amount: 0.1 }}
-                            transition={{ duration: 1, ease: EASE, delay: 0.75 }}
+                            transition={{ duration: 1, ease: EASE, delay: 1.05 }}
                             className="relative origin-top rotate-[-1.2deg] rounded-[4px] paper px-[clamp(1.5rem,6vw,4.5rem)] py-[clamp(2rem,7svh,4.5rem)]"
                         >
                             {/* A strip of tape holding it up, and a faint margin line like notebook paper. */}
@@ -178,9 +178,22 @@ export function NoteSection() {
     );
 }
 
+/** Hearts that drift out of the open envelope: [left %, delay s, size rem]. */
+const ESCAPING: [number, number, number][] = [
+    [22, 0, 1.1],
+    [40, 1.3, 0.8],
+    [58, 0.6, 1.3],
+    [74, 2, 0.9],
+    [48, 2.7, 1],
+];
+
+const OPEN_EASE = [0.65, 0, 0.35, 1] as const;
+
 /**
- * The envelope the letter comes out of: its heart seal pops off, the flap
- * swings open, and the letter slides out from behind it.
+ * The envelope the letter comes out of, seen from the back like one you've just
+ * been handed: it gives a little wiggle, the heart seal pops off, the flap folds
+ * up to show its lining, and a few hearts float out. The letter then slides out
+ * from under its pocket.
  */
 function Envelope() {
     return (
@@ -188,26 +201,68 @@ function Envelope() {
             aria-hidden
             initial="closed"
             whileInView="open"
-            viewport={{ once: true, amount: 0.3 }}
-            className="relative z-10 mx-auto -mb-5 h-[clamp(6rem,16svh,8.5rem)] w-[min(78%,30rem)] [perspective:900px]"
+            viewport={{ once: true, amount: 0.5 }}
+            variants={{ closed: { rotate: 0 }, open: { rotate: [0, -4, 3, -2, 0] } }}
+            transition={{ duration: 0.5 }}
+            className="relative z-10 mx-auto -mb-8 h-[clamp(7rem,18svh,9.5rem)] w-[min(80%,30rem)] [perspective:900px]"
         >
-            {/* Back and body of the envelope. */}
-            <div className="absolute inset-0 rounded-b-xl bg-[color-mix(in_oklab,var(--color-rose)_55%,white)] shadow-[0_18px_30px_-18px_rgb(0_0_0/0.45)]" />
-            <div className="absolute inset-0 rounded-b-xl bg-[color-mix(in_oklab,var(--color-rose)_70%,white)] [clip-path:polygon(0_0,50%_58%,100%_0,100%_100%,0_100%)]" />
-            {/* The flap, folding up and over. */}
+            {/* Inside of the envelope: a darker lining with tiny hearts. */}
+            <div className="absolute inset-0 rounded-xl bg-rose bg-[radial-gradient(circle,rgb(255_255_255/0.35)_1.5px,transparent_2px)] bg-[length:14px_14px] shadow-[0_22px_34px_-18px_rgb(0_0_0/0.5)]" />
+
+            {/* Hearts escaping once it is open. */}
             <m.div
-                className="absolute inset-x-0 top-0 h-[70%] origin-top bg-[color-mix(in_oklab,var(--color-rose)_80%,white)] [backface-visibility:hidden] [clip-path:polygon(0_0,100%_0,50%_100%)]"
-                variants={{ closed: { rotateX: 0 }, open: { rotateX: 178 } }}
-                transition={{ delay: 0.45, duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
-            />
+                className="pointer-events-none absolute inset-x-0 top-0 h-full"
+                variants={{ closed: { opacity: 0 }, open: { opacity: 1 } }}
+                transition={{ delay: 1.1, duration: 0.4 }}
+            >
+                {ESCAPING.map(([left, delay, size]) => (
+                    <span
+                        key={left}
+                        className="absolute top-[30%] text-ember/80 motion-safe:animate-[float-away_4s_ease-out_infinite]"
+                        style={{
+                            left: `${left}%`,
+                            fontSize: `${size}rem`,
+                            animationDelay: `${delay}s`,
+                        }}
+                    >
+                        ♥
+                    </span>
+                ))}
+            </m.div>
+
+            {/* The pocket: two side folds and a bottom fold, each catching the light differently. */}
+            <div className="absolute inset-0 overflow-hidden rounded-xl">
+                <div className="absolute inset-0 bg-[color-mix(in_oklab,var(--color-rose)_52%,white)] [clip-path:polygon(0_0,54%_56%,0_100%)]" />
+                <div className="absolute inset-0 bg-[color-mix(in_oklab,var(--color-rose)_58%,white)] [clip-path:polygon(100%_0,46%_56%,100%_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-rose)_62%,white),color-mix(in_oklab,var(--color-rose)_45%,white))] [clip-path:polygon(0_100%,50%_40%,100%_100%)]" />
+                <p className="absolute inset-x-0 bottom-[12%] text-center font-hand text-[clamp(1.1rem,0.9rem+0.8vw,1.5rem)] text-ink/70">
+                    for you ♡
+                </p>
+            </div>
+
+            {/* The flap: its outside while closed, its lining once folded up and over. */}
+            <m.div
+                className="absolute inset-x-0 top-0 h-[62%] origin-top [transform-style:preserve-3d]"
+                variants={{ closed: { rotateX: 0 }, open: { rotateX: 180 } }}
+                transition={{ delay: 0.75, duration: 0.7, ease: OPEN_EASE }}
+            >
+                <div className="absolute inset-0 bg-[color-mix(in_oklab,var(--color-rose)_66%,white)] [backface-visibility:hidden] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+                <div className="absolute inset-0 [transform:rotateX(180deg)] bg-rose bg-[radial-gradient(circle,rgb(255_255_255/0.35)_1.5px,transparent_2px)] bg-[length:14px_14px] [backface-visibility:hidden] [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
+            </m.div>
+
             {/* A heart seal that pops off first. */}
             <m.span
-                className="absolute top-[52%] left-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ember text-xl text-white shadow-md"
+                className="absolute top-[62%] left-1/2 z-10 -mt-5 -ml-5 grid size-10 place-items-center rounded-full bg-ember text-lg text-white shadow-[0_4px_10px_rgb(0_0_0/0.25),inset_0_-3px_0_rgb(0_0_0/0.15)]"
                 variants={{
-                    closed: { scale: 1, opacity: 1, y: 0 },
-                    open: { scale: [1, 1.35, 0], opacity: [1, 1, 0], y: [0, -12, -40] },
+                    closed: { scale: 1, opacity: 1, y: 0, rotate: 0 },
+                    open: {
+                        scale: [1, 1.35, 0],
+                        opacity: [1, 1, 0],
+                        y: [0, -14, -46],
+                        rotate: [0, -15, 25],
+                    },
                 }}
-                transition={{ duration: 0.5 }}
+                transition={{ delay: 0.35, duration: 0.5 }}
             >
                 ♥
             </m.span>
