@@ -34,28 +34,31 @@ Entry checkpoint  →  The journey (one scrolling page over a 3D world)
       /                 /journey
 ```
 
-1. **Entry checkpoint** (`/`). A login with a puzzle: the password is hidden in plain
-   sight on the page, and the hints give it away in the end.
-2. **The journey** (`/journey`). One continuous page; as she scrolls, the camera flies
-   through a dark 3D world between nine sections:
+1. **Entry checkpoint** (`/`). A small riddle: three clue cards, letter tiles and
+   hints. The answer is checked only on the server.
+2. **Welcome** (`/welcome`). A short, funny disclaimer, then she picks a theme
+   (Midnight Marigold, Lavender Dream, Golden Hour or Strawberry Milk). The theme
+   recolours the whole site and the 3D world, is remembered, and can be changed later.
+3. **The journey** (`/journey`). One continuous page; as she scrolls, the camera flies
+   through a 3D world between eight sections:
    - **Arrival:** her name, while dust gathers into a glowing orb
-   - **Your mood:** her mood recolours the orb and the world's light
-   - **The jar:** a glass jar; each tap pulls a compliment (or a general-issue roast)
-   - **Your sky:** she taps stars onto the sky, names her constellation, and
-     downloads it as a phone wallpaper
-   - **A small gift:** shake, untie and open a gift box. It's empty; then sparks rise out of
-     it and spell her name
-   - **A note:** a short note
-   - **Certificate:** no quiz; she presses and holds a wax seal, the server issues her
-     certificate number, and an A4 PDF lists "official findings" from what she did
-   - **Afterparty:** an optional voice note
-   - **The end:** a wide shot of what she made
+   - **The jar:** one mixed jar; each tap pulls a note (sweet, funny, a roast) that
+     unfolds like paper
+   - **A little something:** she taps stars onto the sky, names her constellation, makes
+     a wish, and saves it as an art print
+   - **A small gift:** shake, untie and open a box; her name rises and flowers grow out
+   - **A note:** a paper letter, signed "Sisis"
+   - **Certificate:** no quiz; achievements unlock while she holds a wax seal, then the
+     server issues her certificate number and an A4 PDF
+   - **Your turn:** an optional voice note and an optional written message
+   - **The end:** a wide shot of what she made, and a "say hi" button
 
 Her journey is saved on the server (and in her browser), so it follows her between
 devices and the certificate can quote it. The old addresses (`/hello`, `/space`, …)
 redirect to `/journey`.
 
-The owner reviews voice notes at **`/admin`**, with a separate login.
+The owner reviews voice notes, written messages and the say-hi count at **`/admin`**,
+with a separate login.
 
 ## Features
 
@@ -65,7 +68,7 @@ The owner reviews voice notes at **`/admin`**, with a separate login.
   only after login. None of it is in the public JavaScript bundle.
 - **Real 3D:** React Three Fiber, lazy-loaded only on capable devices. Every 3D action
   also has a normal button, and there is a flat version for no WebGL or reduced motion.
-- **Keepsakes drawn in the browser:** a constellation wallpaper (PNG) and the
+- **Keepsakes drawn in the browser:** a constellation art print (PNG) and the
   certificate (A4 PDF at 300 dpi, using the site's fonts).
 - **Copy in plain English:** all of it in `site-content.json`, validated by a schema.
 - **Voice note:** record, listen back, re-record, then send after a second confirmation.
@@ -272,7 +275,7 @@ Every variable is also explained in [.env.example](.env.example).
 | `VOICE_NOTES_DIR` | empty | A private local folder for recordings |
 | `VOICE_NOTES_IMAGEKIT_PRIVATE_KEY` | empty | ImageKit private API key. When set, recordings go to ImageKit (it wins over the folder) |
 | `VOICE_NOTES_IMAGEKIT_FOLDER` | `/something-nothing/voice-notes` | ImageKit media-library folder for recordings |
-| `VOICE_NOTES_RETENTION` | `60d` | Recordings are deleted automatically after this long |
+| `VOICE_NOTES_RETENTION` | `365d` | Recordings are deleted automatically after this long |
 | `VOICE_NOTES_MAX_SIZE` | `5MB` | Largest recording accepted (hard request ceiling: 10 MB) |
 | `VOICE_NOTES_MAX_SECONDS` | `120` | Longest recording. The recorder stops itself there |
 | `VOICE_NOTES_MAX_COUNT` | `20` | Most recordings kept at once |
@@ -338,7 +341,7 @@ docker build -t something-nothing-frontend \
 
 ## Database
 
-One small table holds her journey: a JSON state (sections reached, mood, jar counts,
+One small table holds her journey: a JSON state (sections reached, theme, notes opened,
 constellation, gift, sealed) plus the certificate number and issue date. Flyway creates it
 on start-up; there is nothing to run by hand.
 
@@ -445,7 +448,7 @@ The full list, and the honest limitations, are in [docs/SECURITY.md](docs/SECURI
   server's environment, and ideally use an ImageKit account just for this site.
 
 **Deletion**
-- Each recording is deleted automatically after `VOICE_NOTES_RETENTION` (default 60 days).
+- Each recording is deleted automatically after `VOICE_NOTES_RETENTION` (default 365 days).
   A purge runs at startup and every hour.
 - The owner can delete one at any time from `/admin`.
 - To delete everything:

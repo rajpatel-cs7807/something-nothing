@@ -59,13 +59,13 @@ deletion and known limitations: [SECURITY.md](SECURITY.md).
 | Path | What goes there |
 |------|-----------------|
 | `app/` | Routes, layouts (`RootLayout`, `ProtectedLayout`), `RouteTransition`, not-found page, Motion setup |
-| `content/` | `schema.ts` (shape of the private content), `ids.ts` (section and mood ids, zod-free), `ContentProvider` (loads it), `public.ts` (pre-login copy), `admin.ts` (owner page copy) |
+| `content/` | `schema.ts` (shape of the private content), `ids.ts` (section, theme and note-kind ids, zod-free), `ContentProvider` (loads it), `public.ts` (pre-login copy), `admin.ts` (owner page copy) |
 | `features/auth/` | Session check, login call, route guards |
 | `features/login/` | Entry checkpoint |
 | `features/journey/` | `JourneyPage` (the page), `JourneyProvider` + `journeyState.ts` (saved state: server + localStorage), `stage.tsx` (moment-to-moment state shared by page and 3D: jar, gift, seal press), `scrollProgress.ts` (scroll → section position for the camera), `ChapterRail`, `Backdrop` (3D or still sky), `sky.ts` (constellation helpers) |
 | `features/journey/sections/` | One component per section, plus `Section` (stage / flow layouts, titles), `HoldToSeal`, `CertificateView` |
 | `features/journey/world/` | The React Three Fiber scene (lazy): `World`, `CameraRig`, `layout.ts` (station positions and camera shots), `Station` (per-section visibility), `Orb`, `Jar`, `SkyBoard`, `Gift`, `Seal`, `textPoints.ts` |
-| `features/journey/keepsakes/` | Canvas drawings: `wallpaper.ts`, `certificateArt.ts` + `certificateModel.ts`, `certificatePdf.ts` (pdf-lib, lazy), `canvasText.ts` (wrapping and fitting so nothing clips) |
+| `features/journey/keepsakes/` | Canvas drawings: `creation.ts` (the art print), `achievements.ts`, `certificateArt.ts` + `certificateModel.ts`, `certificatePdf.ts` (pdf-lib, lazy), `canvasText.ts` (wrapping and fitting so nothing clips) |
 | `features/journey/voice/` | `Afterparty`, `useRecorder` (MediaRecorder), `voice.ts` |
 | `features/admin/` | `AdminPage` (owner login, voice notes), `JourneyPanel` (her progress, reset), `adminApi.ts` |
 | `ui/` | `Button`/`ButtonLink`, `Container`, `StatusMessage` |
@@ -112,7 +112,7 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
   are React context, which R3F bridges into the canvas.
 - **Accessibility:** every 3D action has a button; the seal can be held with Space or
   Enter; the flat fallback (`worldMode`) replaces the sky board with an SVG pad.
-- **Keepsakes:** the wallpaper (1290×2796 PNG) and the certificate (A4 at 300 dpi, then a
+- **Keepsakes:** the art print (2400×3000 PNG) and the certificate (A4 at 300 dpi, then a
   PDF) are drawn on a canvas in the browser after the fonts load; text wraps and shrinks
   to fit, so nothing clips. The certificate's findings come from her saved journey.
 
@@ -129,7 +129,7 @@ Tests sit next to the code they cover (`*.test.ts(x)`).
 ## Performance principles
 
 - Everything behind the entry screen is a lazy route chunk, including zod and the content
-  schema. The 3D world, pdf-lib and the wallpaper code are separate lazy chunks.
+  schema. The 3D world, pdf-lib and the keepsake code are separate lazy chunks.
 - Motion runs through `LazyMotion`, and its animation features load after first paint.
 - No React re-renders on scroll: scroll position is read by the render loop.
 - **3D:**

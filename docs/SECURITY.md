@@ -38,11 +38,11 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
 - In production, recordings are **private** ImageKit files (ADR-019). Their URLs don't work
   without a signature; the backend signs one for a single minute, downloads the audio itself,
   and never sends a URL to anyone.
-- Recordings expire after `VOICE_NOTES_RETENTION` (default 60 days). They are purged at
+- Recordings expire after `VOICE_NOTES_RETENTION` (default 365 days). They are purged at
   startup and every hour.
 
 **Her journey**
-- `PUT /api/journey` accepts only the bounded shape in `JourneyState` (ids and mood by
+- `PUT /api/journey` accepts only the bounded shape in `JourneyState` (ids and theme by
   pattern, counts 0–9999, at most 12 stars in the unit square, a 40-character name with no
   control characters or `<>`); anything else is a `400`. It is visitor-only and needs CSRF.
 - The certificate number is made on the server with `SecureRandom`, once; the browser

@@ -19,8 +19,9 @@ scrolling page (ADR-021). Warm, witty, slightly flirty, polished.
    A test checks the content file for this.
 3. **No invented facts**: no made-up memories, traits, preferences, promises or feelings.
    There are no photos.
-4. **Tone and language**: English only, in easy everyday words (no Hindi or Hinglish,
-   and no fancy words she would have to look up). Warm, a little funny, quietly humble:
+4. **Tone and language**: easy everyday English (no fancy words she would have to look
+   up). Light Hinglish is welcome only in the jar notes, the letter, the disclaimer and
+   small asides; headings and buttons stay English. Warm, a little funny, quietly humble:
    no ego and no attitude towards her, a bit soft and shy, but never needy or desperate.
    Every line should leave her feeling special.
    - Light flirting is welcome, but not in every line, and never pressuring.

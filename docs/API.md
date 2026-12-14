@@ -56,10 +56,12 @@ and cross-origin requests are refused unless `CORS_ALLOWED_ORIGINS` says otherwi
 | `GET /api/journey` | | `200 { state, certificate }` (`certificate` is `null` until issued) |
 | `PUT /api/journey` | `state` (below) | `204`, or `400` if it breaks a limit |
 | `POST /api/journey/certificate` | | `200 { id, issuedAt }`: issued on the first call, the same afterwards |
+| `POST /api/messages` | `{ text }`, 1 to 2000 characters | `201 { id }`; `400` if empty or too long; `507` once 100 are stored |
+| `POST /api/hello` | | `200 { counted }`: `false` within an hour of the last counted hi |
 
-The journey `state` is `{ visited, mood, compliments, roasts, sky, giftOpened, sealed }`:
-- `visited`: up to 16 section ids (`^[a-z]{2,16}$`); `mood`: `^[a-z]{0,16}$`
-- `compliments`, `roasts`: 0 to 9999
+The journey `state` is `{ visited, theme, notes, sky, giftOpened, sealed }`:
+- `visited`: up to 16 section ids (`^[a-z]{2,16}$`); `theme`: `^[a-z]{0,16}$`
+- `notes`: jar notes opened, 0 to 9999
 - `sky`: `null` or `{ name, stars }`, a name of up to 40 characters without control
   characters or `<>`, and up to 12 stars `{ x, y }` with both between 0 and 1
 
@@ -81,7 +83,9 @@ Voice-note upload errors:
 | `GET /api/admin/voice-notes/{id}/audio` | `200` the recording, or `404` |
 | `DELETE /api/admin/voice-notes/{id}` | `204`, or `404` |
 | `GET /api/admin/journey` | `200 { state, certificate }` |
-| `DELETE /api/admin/journey` | `204`: clears her journey and certificate number |
+| `DELETE /api/admin/journey` | `204`: clears her journey, certificate number and say-hi count |
+| `GET /api/admin/messages` | `200 { messages: [{ id, text, createdAt }], hellos: { count, lastAt } }`, newest first |
+| `DELETE /api/admin/messages/{id}` | `204`, or `404` |
 
 - `storage` is `none`, `local` or `imagekit`.
 - Each note has `{ id, createdAt, expiresAt, contentType, sizeBytes, durationSec }`.

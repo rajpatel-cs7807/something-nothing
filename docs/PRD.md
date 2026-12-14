@@ -19,23 +19,23 @@ not fabricated personal history.
 | # | Screen | Route | Summary |
 |---|---|---|---|
 | 1 | Login | `/` | Single-visitor entry. Clues sit on the page itself, a hint button gives bigger hints step by step, and wrong guesses get kind, witty replies. Real server-side check. |
-| 2 | The journey | `/journey` | One continuous scrolling page over a 3D world. The camera flies between stations as she scrolls; nothing is locked and a chapter rail (or "03 / 09" menu on phones) jumps anywhere. |
+| 2 | The journey | `/journey` | One continuous scrolling page over a 3D world. The camera flies between stations as she scrolls; nothing is locked and a chapter rail (or "03 / 08" menu on phones) jumps anywhere. |
 | — | Admin | `/admin` | Owner only: voice notes (list, play, delete) and her journey (summary, reset). |
 
 Old addresses (`/hello`, `/hello/welcome`, `/space`, `/finale`) redirect to `/journey`.
 
 **The sections:**
 1. Arrival: "Hi, Aarti." while dust gathers into a glowing orb
-2. Your mood: her mood recolours the orb and the world's light
-3. The jar: a glass jar of compliments (or general-issue roasts), one chit per tap
-4. Your sky: she places stars on the sky, names the constellation, and downloads it as
-   a phone wallpaper
-5. A small gift: shake, untie and open a gift box; it is empty, then sparks spell her name
-6. A note: a short typographic note, signed "Sisis"
-7. Certificate: she holds down a wax seal (no quiz); the server issues her certificate
+2. The jar: one mixed jar of notes (sweet, funny, roasts, a little flirty), one per tap
+3. A little something: she places stars, names the constellation, makes a wish, and
+   saves it as an art print
+4. A small gift: shake, untie and open a box; her name rises and a bouquet grows out
+5. A note: a paper letter, signed "Sisis"
+6. Certificate: achievements unlock while she holds a wax seal (no quiz); the server issues her certificate
    number, and an A4 PDF lists "official findings" from what she actually did
-8. Afterparty: optional voice note (opt-in, preview, re-record, explicit send)
-9. The end: a wide shot of the orb, her sky and the seal
+7. Your turn: optional voice note (opt-in, waveform, pause, preview, re-record, explicit
+   send) and an optional written message
+8. The end: a wide shot of what she made, and a "say hi" button the owner can count
 
 Every 3D action also has a normal page control, and devices without WebGL (or with
 reduced motion) get a flat version.
@@ -68,7 +68,7 @@ reduced motion) get a flat version.
 
 ## 6. Data
 
-- **Her journey** (sections reached, mood, jar counts, constellation, gift opened, sealed)
+- **Her journey** (sections reached, theme, notes opened, constellation, gift opened, sealed)
   is saved to the server's database, with a copy in her browser so it works offline.
   The certificate number and issue date are created once, on the server.
 - **Voice notes:** In a local folder, that's the audio plus a small
