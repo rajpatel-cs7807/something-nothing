@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import type { SectionId } from '../../content/ids';
 import { useContent } from '../../content/ContentProvider';
+import { track } from '../../lib/activity';
 import { canRender3D } from '../../lib/device';
 import { Backdrop } from './Backdrop';
 import { ChapterRail } from './ChapterRail';
@@ -41,6 +42,15 @@ function Journey() {
         [update],
     );
     const active = useActiveSection(reach);
+
+    // For the owner's log: a section counts once she stays on it for a moment.
+    const { sections } = useContent();
+    useEffect(() => {
+        if (!active) return;
+        const label = sections.find((section) => section.id === active)?.navLabel ?? active;
+        const settled = window.setTimeout(() => track('section', label), 1500);
+        return () => window.clearTimeout(settled);
+    }, [active, sections]);
 
     useEffect(() => (root ? trackScroll(root) : undefined), [root]);
 

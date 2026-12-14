@@ -10,6 +10,7 @@ import {
 
 import { useContent } from '../../content/ContentProvider';
 import type { JarNote } from '../../content/schema';
+import { track } from '../../lib/activity';
 import { currentCard, drawCard, type Deck } from '../../lib/random';
 import { GIFT_PHASES, type GiftPhase } from './giftPhases';
 import { useJourney } from './JourneyProvider';
@@ -76,22 +77,36 @@ export function StageProvider({ children }: { children: ReactNode }) {
         deck.current = drawCard(deck.current, jar.notes.length);
         const note = jar.notes[currentCard(deck.current)]!;
         setJarPull((previous) => ({ note, count: (previous?.count ?? 0) + 1 }));
+        track('jar-note', `${jar.kinds[note.kind]}: ${note.text}`);
         update((s) => ({ ...s, notes: Math.min(9999, s.notes + 1) }));
     }, [jar, update]);
 
-    const makeWish = useCallback(() => setWishes((n) => n + 1), []);
-    const missStar = useCallback(() => setMisses((n) => n + 1), []);
-    const revealSky = useCallback(() => setReveals((n) => n + 1), []);
+    const makeWish = useCallback(() => {
+        setWishes((n) => n + 1);
+        track('star-caught');
+    }, []);
+    const missStar = useCallback(() => {
+        setMisses((n) => n + 1);
+        track('star-missed');
+    }, []);
+    const revealSky = useCallback(() => {
+        setReveals((n) => n + 1);
+        track('sky-reward');
+    }, []);
 
     const advanceGift = useCallback(() => {
         const next = GIFT_PHASES[GIFT_PHASES.indexOf(giftPhase) + 1];
         if (!next) return;
         if (next === 'shaken') setShakes((n) => n + 1);
         if (next === 'open') update((s) => (s.giftOpened ? s : { ...s, giftOpened: true }));
+        track('gift', next);
         setGiftPhase(next);
     }, [giftPhase, update]);
 
-    const rewrapGift = useCallback(() => setGiftPhase('closed'), []);
+    const rewrapGift = useCallback(() => {
+        setGiftPhase('closed');
+        track('gift', 'wrapped it up again');
+    }, []);
 
     const value = useMemo(
         () => ({

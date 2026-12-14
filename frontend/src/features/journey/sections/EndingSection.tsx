@@ -2,6 +2,7 @@ import { animate, AnimatePresence, m, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
+import { track } from '../../../lib/activity';
 import { postJson } from '../../../lib/api';
 import { scrollToId } from '../../../lib/scroll';
 import { fillTemplate } from '../../../lib/text';
@@ -70,7 +71,14 @@ export function EndingSection() {
                     <Recap />
                     <SayHi />
                     <PostScript signature={meta.signature} />
-                    <Button variant="quiet" className="mt-10" onClick={() => scrollToId('arrival')}>
+                    <Button
+                        variant="quiet"
+                        className="mt-10"
+                        onClick={() => {
+                            track('start-over');
+                            scrollToId('arrival');
+                        }}
+                    >
                         {ending.again}
                     </Button>
                 </div>
@@ -111,6 +119,7 @@ function SayHi() {
             }
             // Not counted means the server got it but had one very recently: still received.
             setState(counted === false ? 'already' : 'done');
+            track('said-hi');
         } catch (error) {
             console.error('Saying hi failed', error);
             setState('failed');
@@ -348,7 +357,10 @@ function Polaroid({
     return (
         <m.button
             type="button"
-            onClick={() => scrollToId(section)}
+            onClick={() => {
+                track('memory', `tapped the polaroid of ${caption}`);
+                scrollToId(section);
+            }}
             whileHover={{ scale: 1.08, rotate: 0, y: -6 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 300, damping: 18 }}

@@ -9,6 +9,7 @@ import {
     type ReactNode,
 } from 'react';
 
+import { track } from '../../lib/activity';
 import {
     EMPTY_STATE,
     loadLocal,
@@ -57,8 +58,10 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
 
     const update = useCallback(
         (recipe: (state: JourneyState) => JourneyState) => {
-            const next = recipe(latest.current);
-            if (next === latest.current) return;
+            const previous = latest.current;
+            const next = recipe(previous);
+            if (next === previous) return;
+            logChanges(previous, next);
             latest.current = next;
             setState(next);
             saveLocal(next);
@@ -86,6 +89,15 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
     );
 
     return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;
+}
+
+/** The milestones worth a line in the owner's activity log. */
+function logChanges(previous: JourneyState, next: JourneyState) {
+    if (next.theme && next.theme !== previous.theme) track('theme', next.theme);
+    if (next.sky && next.sky !== previous.sky) {
+        track('sky-named', `"${next.sky.name}" with ${next.sky.stars.length} stars`);
+    }
+    if (next.sealed && !previous.sealed) track('sealed');
 }
 
 // eslint-disable-next-line react-refresh/only-export-components -- hook belongs with its provider

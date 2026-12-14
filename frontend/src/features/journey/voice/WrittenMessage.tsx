@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
+import { track } from '../../../lib/activity';
 import { postJson } from '../../../lib/api';
 import { Button } from '../../../ui/Button';
 
@@ -22,6 +23,7 @@ export function WrittenMessage() {
         try {
             const response = await postJson('/api/messages', { text: text.trim() });
             if (response.status !== 201) throw new Error(`Message failed: ${response.status}`);
+            track('message', `sent a written message (${text.trim().length} characters)`);
             setText('');
             setStatus('sent');
         } catch (error) {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
+import { track } from '../../../lib/activity';
 import { downloadBlob } from '../../../lib/download';
 import { Button } from '../../../ui/Button';
 import { useJourney } from '../JourneyProvider';
@@ -45,6 +46,7 @@ export function CertificateView({ certificate }: { certificate: Certificate }) {
             const { buildCertificatePdf } = await import('../keepsakes/certificatePdf');
             const pdf = await buildCertificatePdf(model);
             downloadBlob(pdf, `certificate-${model.id}.pdf`);
+            track('keepsake', 'downloaded the certificate');
             setStatus('idle');
         } catch (error) {
             console.error('Certificate PDF failed', error);

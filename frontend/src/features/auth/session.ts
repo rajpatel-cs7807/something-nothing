@@ -1,5 +1,6 @@
 import { redirect } from 'react-router';
 
+import { describeDevice, startVisit, track } from '../../lib/activity';
 import { getJson, postJson } from '../../lib/api';
 import { storedTheme } from '../../theme/themes';
 
@@ -72,6 +73,8 @@ export async function login(username: string, password: string): Promise<LoginRe
 
     if (response.ok) {
         markUnlocked();
+        startVisit();
+        track('visit-start', describeDevice());
         return { ok: true };
     }
     if (response.status === 401 || response.status === 400) return { ok: false, reason: 'invalid' };

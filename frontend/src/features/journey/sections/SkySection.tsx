@@ -2,6 +2,7 @@ import { AnimatePresence, m } from 'motion/react';
 import { useEffect, useId, useState, type MouseEvent } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
+import { track } from '../../../lib/activity';
 import { downloadBlob } from '../../../lib/download';
 import { fillTemplate } from '../../../lib/text';
 import { THEMES } from '../../../theme/themes';
@@ -92,6 +93,7 @@ export function SkySection() {
                 THEMES[themeId].art,
             );
             downloadBlob(blob, FILE_NAME);
+            track('keepsake', 'saved her constellation picture');
             setPreview(URL.createObjectURL(blob));
             setSaving('saved');
         } catch (error) {

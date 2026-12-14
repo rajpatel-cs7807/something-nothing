@@ -2,6 +2,7 @@ import { m } from 'motion/react';
 import { useEffect, useState } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
+import { track } from '../../../lib/activity';
 import { getJson, postForm } from '../../../lib/api';
 import { fillTemplate } from '../../../lib/text';
 import { useFocusOn } from '../../../lib/useFocusOn';
@@ -43,6 +44,10 @@ export function Afterparty() {
     const [upload, setUpload] = useState<Upload>({ state: 'idle' });
     const [outcome, setOutcome] = useState<'sent' | 'skipped' | null>(null);
     const onDone = (sent: boolean) => setOutcome(sent ? 'sent' : 'skipped');
+    const tryAgain = () => {
+        track('voice', 'came back to record after skipping');
+        setOutcome(null);
+    };
 
     const settings = config.state === 'ready' ? config.config : null;
     const maxSeconds = settings?.maxSeconds ?? FALLBACK_SECONDS;
@@ -51,6 +56,13 @@ export function Afterparty() {
 
     const confirmRef = useFocusOn<HTMLHeadingElement>(upload.state === 'confirming');
     const previewRef = useFocusOn<HTMLAudioElement>(recorder.status === 'recorded');
+
+    // For the owner's log: each step of the recorder, never the audio itself.
+    useEffect(() => {
+        if (recorder.status !== 'idle' && recorder.status !== 'requesting') {
+            track('voice', recorder.status);
+        }
+    }, [recorder.status]);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -80,6 +92,7 @@ export function Afterparty() {
                 setUpload({ state: 'sending', percent: Math.round(fraction * 100) }),
             );
             if (result.status === 201) {
+                track('voice', `sent a ${recording.seconds.toFixed(0)}s voice note`);
                 onDone(true);
                 return;
             }
@@ -96,6 +109,7 @@ export function Afterparty() {
     };
 
     const skip = () => {
+        track('voice', 'skipped');
         recorder.cancel();
         onDone(false);
     };
@@ -164,11 +178,7 @@ export function Afterparty() {
                             animate={{ opacity: 1 }}
                             transition={{ delay: 1.4 + copy.nudge.lines.length * 1.1 }}
                         >
-                            <Button
-                                variant="secondary"
-                                className="mt-4"
-                                onClick={() => setOutcome(null)}
-                            >
+                            <Button variant="secondary" className="mt-4" onClick={tryAgain}>
                                 {copy.nudge.button}
                             </Button>
                         </m.div>

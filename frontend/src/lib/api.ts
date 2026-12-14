@@ -74,11 +74,25 @@ export function deleteRequest(path: string): Promise<Response> {
     return sendWithCsrf('DELETE', path);
 }
 
-async function sendWithCsrf(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown) {
+/**
+ * POST JSON that survives the page closing (`keepalive`), for small last-moment
+ * reports. Same contract as `postJson`.
+ */
+export function postJsonKeepalive(path: string, body: unknown): Promise<Response> {
+    return sendWithCsrf('POST', path, body, true);
+}
+
+async function sendWithCsrf(
+    method: 'POST' | 'PUT' | 'DELETE',
+    path: string,
+    body?: unknown,
+    keepalive = false,
+) {
     await ensureCsrfCookie();
 
     return fetch(path, {
         method,
+        keepalive,
         credentials: 'same-origin',
         headers: {
             'Content-Type': 'application/json',

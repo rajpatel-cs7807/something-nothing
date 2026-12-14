@@ -2,6 +2,7 @@ import { m, useMotionValue, useSpring } from 'motion/react';
 import type { PointerEvent } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
+import { track } from '../../../lib/activity';
 import { fillTemplate } from '../../../lib/text';
 import { Kitty } from '../../../ui/Kitty';
 import { Section } from './Section';
@@ -202,6 +203,7 @@ function Envelope() {
             initial="closed"
             whileInView="open"
             viewport={{ once: true, amount: 0.5 }}
+            onViewportEnter={() => track('letter', 'opened the envelope')}
             variants={{ closed: { rotate: 0 }, open: { rotate: [0, -4, 3, -2, 0] } }}
             transition={{ duration: 0.5 }}
             className="relative z-10 mx-auto -mb-8 h-[clamp(7rem,18svh,9.5rem)] w-[min(80%,30rem)] [perspective:900px]"

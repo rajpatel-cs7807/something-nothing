@@ -2,6 +2,7 @@ import { AnimatePresence, m } from 'motion/react';
 import { useState, type ReactNode } from 'react';
 
 import { useContent } from '../../../content/ContentProvider';
+import { track } from '../../../lib/activity';
 import { downloadBlob } from '../../../lib/download';
 import { fillTemplate } from '../../../lib/text';
 import { Button } from '../../../ui/Button';
@@ -46,6 +47,7 @@ export function SkyReward({ caught }: { caught: number }) {
             const { renderCoupon } = await import('../keepsakes/coupon');
             const blob = await renderCoupon({ ...copy.coupon, name: meta.recipientName });
             downloadBlob(blob, 'treat-coupon.png');
+            track('keepsake', 'saved the treat coupon');
         } catch (error) {
             console.error('Coupon failed', error);
         } finally {
