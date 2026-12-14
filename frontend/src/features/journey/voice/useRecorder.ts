@@ -57,6 +57,9 @@ const recordedSeconds = (s: Session, now: number) =>
 export const canPause = () =>
     typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.prototype.pause === 'function';
 
+/** Bits per second for the recording (see where the recorder is created). */
+const VOICE_BITRATE = 64_000;
+
 /**
  * A small voice recorder built on MediaRecorder.
  *
@@ -149,7 +152,12 @@ export function useRecorder(maxSeconds: number) {
         const type = pickType();
         let recorder: MediaRecorder;
         try {
-            recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+            // 64 kbps is clear for a voice and keeps even a 6-minute note near 3 MB, well
+            // under the upload limit (browsers default to about 128 kbps).
+            recorder = new MediaRecorder(stream, {
+                ...(type ? { mimeType: type } : {}),
+                audioBitsPerSecond: VOICE_BITRATE,
+            });
         } catch {
             stream.getTracks().forEach((track) => track.stop());
             setStatus('error');
