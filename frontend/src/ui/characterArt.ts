@@ -33,6 +33,15 @@ const byName = new Map(
     ]),
 );
 
-export function characterArt(spot: CharacterSpot | undefined, mood: string): string | undefined {
+/**
+ * The picture for a spot and mood. With `fallback` off only the exact
+ * `<spot>-<mood>` file counts, so a caller can try a specific pose first.
+ */
+export function characterArt(
+    spot: CharacterSpot | undefined,
+    mood: string,
+    fallback = true,
+): string | undefined {
+    if (!fallback) return spot ? byName.get(`${spot}-${mood}`) : undefined;
     return (spot && (byName.get(`${spot}-${mood}`) ?? byName.get(spot))) || byName.get(mood);
 }

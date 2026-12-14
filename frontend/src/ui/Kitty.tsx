@@ -24,31 +24,47 @@ export function Kitty({
     mood = 'idle',
     fur = 'cream',
     spot,
+    pose,
     className,
 }: {
     mood?: KittyMood;
     fur?: keyof typeof FUR;
     /** Where it sits, so a picture in `assets/characters` can take its place. */
     spot?: CharacterSpot;
+    /**
+     * A moment more specific than the mood (`untie`, `skipped`, `reward`, ...).
+     * The picture `<spot>-<pose>` is tried first; the drawn cat ignores it.
+     */
+    pose?: string;
     className?: string;
 }) {
-    const art = characterArt(spot, mood);
+    const art = (pose && characterArt(spot, pose, false)) || characterArt(spot, mood);
     if (art) {
+        // Two layers: the outer one does a little idle wiggle now and then, the
+        // picture pops in afresh whenever the expression changes.
         return (
-            <m.img
-                key={art}
-                src={art}
-                alt=""
+            <m.span
                 aria-hidden
-                draggable={false}
-                initial={{ scale: 0.4, rotate: -12, opacity: 0 }}
-                animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 14 }}
-                className={cx(
-                    'pointer-events-none object-contain drop-shadow-[0_8px_14px_rgb(0_0_0/0.22)] select-none',
-                    className,
-                )}
-            />
+                className={cx('pointer-events-none inline-block select-none', className)}
+                animate={{ rotate: [0, -5, 4, -2, 0], y: [0, -4, 0, -2, 0] }}
+                transition={{
+                    duration: 1.6,
+                    repeat: Infinity,
+                    repeatDelay: 2.4,
+                    ease: 'easeInOut',
+                }}
+            >
+                <m.img
+                    key={art}
+                    src={art}
+                    alt=""
+                    draggable={false}
+                    initial={{ scale: 0.4, rotate: -12, opacity: 0 }}
+                    animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 14 }}
+                    className="block size-full object-contain drop-shadow-[0_8px_14px_rgb(0_0_0/0.22)]"
+                />
+            </m.span>
         );
     }
 
