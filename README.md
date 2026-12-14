@@ -42,23 +42,29 @@ Entry checkpoint  →  The journey (one scrolling page over a 3D world)
 3. **The journey** (`/journey`). One continuous page; as she scrolls, the camera flies
    through a 3D world between eight sections. A ribbon of sparkles follows her the whole
    way and reshapes itself for each section (a ring, a spiral, a frame, a heart, sound
-   waves). Sticker characters in `frontend/src/assets/characters` react along the way.
-   - **Arrival:** her name letter by letter, while dust gathers into a glowing orb
+   waves); it swirls when she scrolls fast, and sparkles trail the mouse. Sticker
+   characters in `frontend/src/assets/characters` react along the way (Bubu, the white
+   bear, is her; Dudu, the brown bear, is the sender).
+   - **Arrival:** her name letter by letter, while dust gathers into a glowing orb and
+     puffy charms (hearts, stars, a moon, a planet, a cloud) float around it
    - **The jar:** one mixed jar; each tap pulls a note (sweet, funny, a roast) that
      unfolds like paper
    - **A little something:** shooting stars fly past; each one she catches says
-     something about her. She names the constellation, makes a wish, and saves it as an
-     art print
+     something about her. Then she asks what the stars say: they gather into a heart in
+     3D and a card opens with a reading, a rank, a secret line and a treat coupon she can
+     save. She can also name the constellation, make a wish and save it as an art print
    - **A small gift:** shake, untie and open a box; her name rises and flowers grow out
-   - **A note:** a paper letter, signed "Sisis"
+   - **A note:** a paper letter that comes out of an envelope, signed "Sisis"
    - **Certificate:** no quiz; achievements unlock while she holds a wax seal, then the
-     server issues her certificate number and an A4 PDF
+     server issues her certificate number and a cute A4 PDF (badges, funny stats, an
+     "approved" stamp, stickers)
    - **Your turn:** an optional voice note and an optional written message, beside a 3D
      microphone that reacts to her voice
    - **The end:** a recap of the visit, a "say hi" button and a short P.S.
 
 Every visit starts fresh: progress lives in the browser tab only (sessionStorage) and is
-gone when she closes the site. Each visit is also sent to the server, which merges it into
+gone when she closes the site. Closing the site also locks it: opening it again means
+solving the riddle again, even if the browser kept its session cookie. Each visit is also sent to the server, which merges it into
 what earlier visits saved, so the owner page and the certificate number keep the history. The old addresses (`/hello`, `/space`, …)
 redirect to `/journey`.
 

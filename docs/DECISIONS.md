@@ -521,10 +521,15 @@ fonts and an exact match with the preview.
   counts keep the highest, the newest constellation and theme win), so the owner page and
   the certificate still see every visit.
 - The say-hi button rests for 10 minutes, so each visit can say hi once.
+- Login lasts one visit too: a successful login marks the tab in `sessionStorage`. A
+  session cookie without that mark (left from an earlier visit) is logged out by the
+  frontend, and she lands on the riddle again.
 - The drawn cat gave way to sticker characters (Bubu, Dudu, Shinchan) saved as WebP files
   in `frontend/src/assets/characters`. The owner chose them for a private, one-person
   site. `characterArt(spot, mood)` picks a file by name (`jar-happy`, then `jar`, then the
-  drawn cat).
+  drawn cat); a `pose` picks one for a single moment (`gift-untie`, `voice-skipped`).
+  Bubu (white) stands for her and Dudu (brown) for the sender, and each sticker is chosen
+  for the feeling of its moment, not at random.
 
 **Why:** the site is meant to be experienced, not resumed. Coming back should feel like
 opening the gift again.
