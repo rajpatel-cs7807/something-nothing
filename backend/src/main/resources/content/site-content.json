@@ -368,6 +368,17 @@
                 "(Okay fine, maybe it's a tiny competition.)"
             ],
             "signoff": "Yours, {name} ❤️"
+        },
+        "memories": {
+            "title": "Little memories from today 📸",
+            "hint": "Tap one to visit it again.",
+            "items": [
+                { "section": "jar", "caption": "the jar of notes" },
+                { "section": "sky", "caption": "the sky you made" },
+                { "section": "gift", "caption": "the gift" },
+                { "section": "note", "caption": "the letter" },
+                { "section": "ceremony", "caption": "the trophy" }
+            ]
         }
     }
 }

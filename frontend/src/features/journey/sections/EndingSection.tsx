@@ -48,6 +48,7 @@ export function EndingSection() {
                     </span>
                 ))}
             </div>
+            <MemoryBoard />
             <div className="mx-auto w-full max-w-7xl px-6 pb-[12svh] sm:px-10">
                 <div className="max-w-2xl lg:max-w-[min(40rem,46vw)]">
                     <Eyebrow>{ending.eyebrow}</Eyebrow>
@@ -219,7 +220,156 @@ function Recap() {
     );
 }
 
-/** The P.S.: a small handwritten card, with a surprised friend next to it. */
+/** Where each polaroid hangs: [left %, top rem, tilt deg, swing delay s, tint]. */
+const HANGING: [number, number, number, number, string][] = [
+    [4, 2.3, -7, 0, 'bg-rose/25'],
+    [38, 3.1, 4, 1.1, 'bg-marigold/25'],
+    [72, 2.5, -3, 0.5, 'bg-plum/40'],
+    [21, 12.5, 5, 1.7, 'bg-marigold/25'],
+    [55, 12.3, -6, 0.8, 'bg-rose/25'],
+];
+
+/**
+ * The empty half of the wide shot, filled with her day: polaroids of each stop,
+ * pegged to two strings of fairy lights. They sway, lift when hovered, and take
+ * her back to that part of the site when tapped. Wide screens only: anywhere
+ * narrower, the text already fills the width.
+ */
+function MemoryBoard() {
+    const { memories } = useContent().ending;
+    const strings = [
+        { top: '0.6rem', d: 'M0 6 Q50 46 100 6' },
+        { top: '10.4rem', d: 'M8 6 Q45 40 82 8' },
+    ];
+    return (
+        <div className="absolute inset-y-0 right-[8%] hidden w-[34rem] xl:block">
+            {/* Pinned near the top while the ending scrolls, clear of the heart below. */}
+            <div className="sticky top-[7svh]">
+                <m.div
+                    initial={{ opacity: 0, y: -10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="text-center"
+                >
+                    <p className="font-hand text-[clamp(1.6rem,1.2rem+1vw,2.2rem)] leading-tight text-cream">
+                        {memories.title}
+                    </p>
+                    <p className="text-sm text-mist">{memories.hint}</p>
+                </m.div>
+                <div className="relative mt-2 h-[22rem]">
+                    {strings.map(({ top, d }) => (
+                        <svg
+                            key={top}
+                            aria-hidden
+                            viewBox="0 0 100 50"
+                            preserveAspectRatio="none"
+                            className="absolute inset-x-0 h-16 w-full overflow-visible text-mist/60"
+                            style={{ top }}
+                        >
+                            <m.path
+                                d={d}
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={1.5}
+                                vectorEffect="non-scaling-stroke"
+                                initial={{ pathLength: 0 }}
+                                whileInView={{ pathLength: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 1.2, ease: 'easeInOut' }}
+                            />
+                        </svg>
+                    ))}
+                    {/* Fairy lights along the strings. */}
+                    {Array.from({ length: 14 }, (_, i) => {
+                        const upper = i < 8;
+                        const t = upper ? (i + 0.5) / 8 : (i - 8 + 0.5) / 6;
+                        const left = upper ? t * 100 : 8 + t * 74;
+                        const sag = 4 * t * (1 - t) * (upper ? 1.6 : 1.36);
+                        return (
+                            <span
+                                key={i}
+                                aria-hidden
+                                className="absolute size-2 rounded-full bg-marigold shadow-[0_0_10px_3px_var(--color-marigold)] motion-safe:animate-[twinkle_2.4s_ease-in-out_infinite]"
+                                style={{
+                                    left: `${left}%`,
+                                    top: `calc(${upper ? 0.83 : 10.63}rem + ${sag}rem)`,
+                                    animationDelay: `${(i * 0.37) % 2.4}s`,
+                                }}
+                            />
+                        );
+                    })}
+                    {memories.items.map((item, i) => {
+                        const [left, top, tilt, delay, tint] = HANGING[i % HANGING.length];
+                        return (
+                            <m.div
+                                key={item.section}
+                                className="absolute w-[6.75rem]"
+                                style={{ left: `${left}%`, top: `${top}rem` }}
+                                initial={{ opacity: 0, y: -60, rotate: tilt * 3 }}
+                                whileInView={{ opacity: 1, y: 0, rotate: tilt }}
+                                viewport={{ once: true }}
+                                transition={{
+                                    delay: 0.5 + i * 0.15,
+                                    type: 'spring',
+                                    stiffness: 140,
+                                    damping: 11,
+                                }}
+                            >
+                                <div
+                                    className="origin-top motion-safe:animate-[swing_5s_ease-in-out_infinite]"
+                                    style={{ animationDelay: `${delay}s` }}
+                                >
+                                    <Polaroid
+                                        section={item.section}
+                                        caption={item.caption}
+                                        tint={tint}
+                                    />
+                                </div>
+                            </m.div>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function Polaroid({
+    section,
+    caption,
+    tint,
+}: {
+    section: 'jar' | 'sky' | 'gift' | 'note' | 'ceremony';
+    caption: string;
+    tint: string;
+}) {
+    const art = characterArt(section, 'happy');
+    return (
+        <m.button
+            type="button"
+            onClick={() => scrollToId(section)}
+            whileHover={{ scale: 1.08, rotate: 0, y: -6 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+            className="relative block w-full cursor-pointer rounded-[3px] bg-[#fffdf8] p-2 pb-1 text-left shadow-[0_14px_28px_-14px_rgb(0_0_0/0.55)]"
+        >
+            {/* A little wooden peg holding it to the string. */}
+            <span
+                aria-hidden
+                className="absolute -top-3 left-1/2 h-6 w-2.5 -translate-x-1/2 rounded-sm bg-[#c99a6b] shadow-sm"
+            />
+            <span className={`block aspect-square overflow-hidden rounded-[2px] ${tint}`}>
+                {art && <img src={art} alt="" className="size-full object-contain p-2" />}
+            </span>
+            <span className="block truncate py-1 text-center font-hand text-base text-ink">
+                {caption}
+            </span>
+        </m.button>
+    );
+}
+
+/** The P.S.: a small handwritten card, with a friend next to it, playing it very cool. */
 function PostScript({ signature }: { signature: string }) {
     const { ps } = useContent().ending;
     const art = characterArt('ending', 'ps');

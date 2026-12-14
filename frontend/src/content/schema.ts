@@ -304,6 +304,20 @@ export const siteContentSchema = z.object({
         }),
         /** A last few words before the way back to the top. `{name}` is the signature. */
         ps: z.object({ label: text, lines: texts(1, 4), signoff: text }),
+        /** Polaroids of the stops along the way; tapping one goes back to it. */
+        memories: z.object({
+            title: text,
+            hint: text,
+            items: z
+                .array(
+                    z.object({
+                        section: z.enum(['jar', 'sky', 'gift', 'note', 'ceremony']),
+                        caption: text.max(40),
+                    }),
+                )
+                .min(1)
+                .max(5),
+        }),
     }),
 });
 
