@@ -1,12 +1,11 @@
 /**
- * Fixed ids shared by the content file, the saved journey and the code that
- * gives each item its visuals. Kept free of zod so the entry bundle can use them.
+ * Ids shared by the content schema and the journey. Kept apart from `schema.ts`
+ * so code that only needs an id doesn't pull in zod.
  */
 
-/** Sections of the journey page, in scroll order. Also used as anchors. */
+/** The stops on the journey, in page order. */
 export const SECTION_IDS = [
     'arrival',
-    'mood',
     'jar',
     'sky',
     'gift',
@@ -15,8 +14,15 @@ export const SECTION_IDS = [
     'afterparty',
     'ending',
 ] as const;
+
 export type SectionId = (typeof SECTION_IDS)[number];
 
-/** Moods in the vibe check; each tints the 3D world (see `world/palette.ts`). */
-export const MOOD_IDS = ['sunny', 'sleepy', 'chaos', 'filmy'] as const;
-export type MoodId = (typeof MOOD_IDS)[number];
+/** The looks she can choose from. Their colours live in `styles/index.css` and `theme/themes.ts`. */
+export const THEME_IDS = ['midnight', 'lavender', 'sunset', 'strawberry'] as const;
+
+export type ThemeId = (typeof THEME_IDS)[number];
+
+/** What a jar note is, which decides how the little cat reacts to it. */
+export const NOTE_KINDS = ['sweet', 'roast', 'flirty', 'cheer'] as const;
+
+export type NoteKind = (typeof NOTE_KINDS)[number];

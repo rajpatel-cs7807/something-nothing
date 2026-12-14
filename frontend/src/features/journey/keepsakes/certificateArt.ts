@@ -20,10 +20,11 @@ const RIGHT_WIDTH = 870;
 const serif = (size: number) => `italic 400 ${size}px ${FONTS.serif}`;
 const display = (size: number) => `800 ${size}px ${FONTS.display}`;
 const sans = (size: number, weight = 500) => `${weight} ${size}px ${FONTS.sans}`;
+const hand = (size: number) => `600 ${size}px ${FONTS.hand}`;
 
 /** Makes sure the certificate's fonts are loaded before drawing. */
 export function loadCertificateFonts() {
-    return loadFonts([serif(100), display(300), sans(50), sans(44, 700)]);
+    return loadFonts([serif(100), display(300), sans(50), sans(44, 700), hand(150)]);
 }
 
 /**
@@ -94,26 +95,34 @@ export function drawCertificate(
     y += nameSize * 0.82;
 
     context.fillStyle = INK;
-    y = drawWrapped(context, model.body, {
+    y = drawWrapped(context, model.certifiedAs, {
         x: LEFT,
         y: y + 30,
-        maxWidth: LEFT_WIDTH - 80,
-        font: (s) => sans(s, 500),
-        size: 56,
-        lineHeight: 1.38,
-        maxLines: 3,
+        maxWidth: LEFT_WIDTH,
+        font: (s) => sans(s, 600),
+        size: 54,
+        lineHeight: 1.3,
+        maxLines: 1,
     });
 
-    context.fillStyle = SOFT;
-    drawWrapped(context, model.privileges, {
-        x: LEFT,
-        y: Math.max(y + 40, 1800),
-        maxWidth: LEFT_WIDTH - 80,
-        font: serif,
-        size: 48,
-        lineHeight: 1.32,
-        maxLines: 2,
-    });
+    // Her official titles, each with a small star.
+    let titleY = y + 30;
+    for (const title of model.titles) {
+        context.fillStyle = GOLD;
+        context.font = display(56);
+        context.fillText('✦', LEFT, titleY + 70);
+        context.fillStyle = INK;
+        titleY = drawWrapped(context, title, {
+            x: LEFT + 100,
+            y: titleY,
+            maxWidth: LEFT_WIDTH - 140,
+            font: display,
+            size: 80,
+            lineHeight: 1.1,
+            maxLines: 1,
+        });
+        titleY += 18;
+    }
 
     findings(context, model);
     footer(context, model);
@@ -151,12 +160,12 @@ function paper(context: CanvasRenderingContext2D) {
 function findings(context: CanvasRenderingContext2D, model: CertificateModel) {
     context.fillStyle = ACCENT;
     context.font = sans(40, 800);
-    drawTracked(context, model.findingsTitle.toUpperCase(), RIGHT, 540, 10);
+    drawTracked(context, model.achievementsTitle.toUpperCase(), RIGHT, 540, 10);
     context.fillStyle = INK;
     context.fillRect(RIGHT, 575, RIGHT_WIDTH, 4);
 
     let y = 620;
-    model.findings.forEach((line, i) => {
+    model.achievements.forEach((line, i) => {
         context.fillStyle = GOLD;
         context.font = display(46);
         context.fillText(String(i + 1).padStart(2, '0'), RIGHT, y + 50);
@@ -197,13 +206,15 @@ function footer(context: CanvasRenderingContext2D, model: CertificateModel) {
     context.fillStyle = SOFT;
     context.font = sans(36, 700);
     drawTracked(context, model.dateLabel.toUpperCase(), LEFT, labelY, 8);
-    drawTracked(context, model.issuerLabel.toUpperCase(), LEFT + 1050, labelY, 8);
 
     context.fillStyle = INK;
     context.font = sans(62, 600);
     context.fillText(model.date, LEFT, labelY + 100);
-    context.font = serif(130);
-    context.fillText(model.issuer, LEFT + 1040, labelY + 125);
+    // Signed by hand.
+    context.fillStyle = ACCENT;
+    const size = fitSize(context, model.signoff, 1000, hand, 150);
+    context.font = hand(size);
+    context.fillText(model.signoff, LEFT + 900, labelY + 105);
 }
 
 /** A wax seal with words around the rim. */

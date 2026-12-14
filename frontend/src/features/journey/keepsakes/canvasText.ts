@@ -4,6 +4,7 @@ export const FONTS = {
     display: '"Bricolage Grotesque Variable", "Arial Black", sans-serif',
     serif: '"Fraunces Variable", Georgia, serif',
     sans: '"Manrope Variable", "Segoe UI", sans-serif',
+    hand: '"Caveat Variable", "Segoe Print", cursive',
 } as const;
 
 /** Waits until the fonts a drawing uses are ready, so the canvas doesn't fall back. */

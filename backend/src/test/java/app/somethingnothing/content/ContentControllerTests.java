@@ -26,7 +26,7 @@ class ContentControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Cache-Control", org.hamcrest.Matchers.containsString("no-store")))
                 .andExpect(jsonPath("$.meta.recipientName").value("Aarti"))
-                .andExpect(jsonPath("$.sections.length()").value(9));
+                .andExpect(jsonPath("$.sections.length()").value(8));
     }
 
     @Test

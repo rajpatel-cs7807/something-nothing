@@ -24,14 +24,13 @@ export const VOICE_CONFIG = {
     enabled: true,
     maxSeconds: 120,
     maxBytes: 5_242_880,
-    retentionDays: 60,
+    retentionDays: 365,
 };
 
 export const EMPTY_JOURNEY = {
     visited: [],
-    mood: '',
-    compliments: 0,
-    roasts: 0,
+    theme: '',
+    notes: 0,
     sky: null,
     giftOpened: false,
     sealed: false,
@@ -79,6 +78,16 @@ export function mockApi(options: MockApiOptions = {}) {
         if (url === '/api/journey/certificate' && method === 'POST') {
             if (!loggedIn) return jsonResponse({}, 401);
             return jsonResponse(CERTIFICATE);
+        }
+
+        if (url === '/api/messages' && method === 'POST') {
+            if (!loggedIn) return jsonResponse({}, 401);
+            return jsonResponse({ id: 1 }, 201);
+        }
+
+        if (url === '/api/hello' && method === 'POST') {
+            if (!loggedIn) return jsonResponse({}, 401);
+            return jsonResponse({ counted: true });
         }
 
         return jsonResponse({ error: 'not_found' }, 404);

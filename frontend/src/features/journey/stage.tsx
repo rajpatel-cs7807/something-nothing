@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { useContent } from '../../content/ContentProvider';
+import type { JarNote } from '../../content/schema';
 import { currentCard, drawCard, type Deck } from '../../lib/random';
 import { GIFT_PHASES, type GiftPhase } from './giftPhases';
 import { useJourney } from './JourneyProvider';
@@ -21,20 +22,19 @@ import { useJourney } from './JourneyProvider';
  * (the seal press) live in a ref so they never cause re-renders.
  */
 
-export type JarKind = 'compliment' | 'roast';
-
 export interface JarPull {
-    kind: JarKind;
-    text: string;
+    note: JarNote;
     /** Increments on every pull, so the world can animate each one. */
     count: number;
 }
 
 interface StageValue {
-    jarKind: JarKind;
-    setJarKind: (kind: JarKind) => void;
     jarPull: JarPull | null;
     pullFromJar: () => void;
+
+    /** Increments on every wish, so the sky can replay its shooting star. */
+    wishes: number;
+    makeWish: () => void;
 
     giftPhase: GiftPhase;
     /** Moves the gift on by one step: shake, untie, open. */
@@ -53,9 +53,9 @@ export function StageProvider({ children }: { children: ReactNode }) {
     const { jar } = useContent();
     const { state, update } = useJourney();
 
-    const [jarKind, setJarKind] = useState<JarKind>('compliment');
     const [jarPull, setJarPull] = useState<JarPull | null>(null);
-    const decks = useRef<Record<JarKind, Deck | null>>({ compliment: null, roast: null });
+    const deck = useRef<Deck | null>(null);
+    const [wishes, setWishes] = useState(0);
 
     const [giftPhase, setGiftPhase] = useState<GiftPhase>(() =>
         state.giftOpened ? 'open' : 'closed',
@@ -64,20 +64,14 @@ export function StageProvider({ children }: { children: ReactNode }) {
     const sealPress = useRef(0);
 
     const pullFromJar = useCallback(() => {
-        const lines = jarKind === 'compliment' ? jar.compliments : jar.roasts;
-        const deck = drawCard(decks.current[jarKind], lines.length);
-        decks.current[jarKind] = deck;
-        setJarPull((previous) => ({
-            kind: jarKind,
-            text: lines[currentCard(deck)]!,
-            count: (previous?.count ?? 0) + 1,
-        }));
-        update((s) =>
-            jarKind === 'compliment'
-                ? { ...s, compliments: Math.min(9999, s.compliments + 1) }
-                : { ...s, roasts: Math.min(9999, s.roasts + 1) },
-        );
-    }, [jar, jarKind, update]);
+        // A shuffled deck: every note comes out once before any repeats.
+        deck.current = drawCard(deck.current, jar.notes.length);
+        const note = jar.notes[currentCard(deck.current)]!;
+        setJarPull((previous) => ({ note, count: (previous?.count ?? 0) + 1 }));
+        update((s) => ({ ...s, notes: Math.min(9999, s.notes + 1) }));
+    }, [jar, update]);
+
+    const makeWish = useCallback(() => setWishes((n) => n + 1), []);
 
     const advanceGift = useCallback(() => {
         const next = GIFT_PHASES[GIFT_PHASES.indexOf(giftPhase) + 1];
@@ -91,17 +85,17 @@ export function StageProvider({ children }: { children: ReactNode }) {
 
     const value = useMemo(
         () => ({
-            jarKind,
-            setJarKind,
             jarPull,
             pullFromJar,
+            wishes,
+            makeWish,
             giftPhase,
             advanceGift,
             rewrapGift,
             shakes,
             sealPress,
         }),
-        [jarKind, jarPull, pullFromJar, giftPhase, advanceGift, rewrapGift, shakes],
+        [jarPull, pullFromJar, wishes, makeWish, giftPhase, advanceGift, rewrapGift, shakes],
     );
 
     return <StageContext.Provider value={value}>{children}</StageContext.Provider>;

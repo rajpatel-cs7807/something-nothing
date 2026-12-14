@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef, type ComponentRef } from 'react';
 import {
     AdditiveBlending,
+    NormalBlending,
     BufferAttribute,
     BufferGeometry,
     Color,
@@ -12,20 +13,19 @@ import {
     type ShaderMaterial,
 } from 'three';
 
-import { useJourney } from '../JourneyProvider';
 import { scrollProgress } from '../scrollProgress';
+import { useWorldPalette } from '../useTheme';
 import { STATIONS } from './layout';
-import { MOOD_LIGHT } from './palette';
 
 const ORB_RADIUS = 1.1;
 
 /**
  * The opening moment: loose dust that pulls itself together into a glowing orb
- * as she scrolls through the first section. Her mood later sets its colour,
- * and the light it throws tints everything nearby.
+ * as she starts to scroll. Its colour, and the light it throws on everything
+ * nearby, follow her theme.
  */
 export function Orb({ count }: { count: number }) {
-    const { mood } = useJourney().state;
+    const palette = useWorldPalette();
     const group = useRef<Group>(null);
     const light = useRef<PointLight>(null);
     const core = useRef<ComponentRef<typeof MeshDistortMaterial>>(null);
@@ -33,20 +33,26 @@ export function Orb({ count }: { count: number }) {
     const dust = useRef<ShaderMaterial>(null);
     const geometry = useMemo(() => dustGeometry(count), [count]);
     const uniforms = useMemo(
-        () => ({ uGather: { value: 0 }, uTime: { value: 0 }, uColor: { value: new Color() } }),
+        () => ({
+            uGather: { value: 0 },
+            uTime: { value: 0 },
+            uColor: { value: new Color() },
+            uLight: { value: 0 },
+        }),
         [],
     );
 
     useFrame((state, delta) => {
-        const gather = MathUtils.smoothstep(scrollProgress.position, 0.05, 0.95);
+        const gather = MathUtils.smoothstep(scrollProgress.intro, 0.02, 0.95);
         const ease = 1 - Math.exp(-2.5 * delta);
-        const color = target.current.set(MOOD_LIGHT[mood]);
+        const color = target.current.set(palette.accent);
         const u = dust.current?.uniforms;
         if (!u) return;
 
         u.uGather!.value = MathUtils.lerp(u.uGather!.value, gather, ease);
         u.uTime!.value = state.clock.elapsedTime;
         u.uColor!.value.lerp(color, ease);
+        u.uLight!.value = palette.dark ? 0 : 1;
         const gathered: number = u.uGather!.value;
 
         if (core.current) {
@@ -56,7 +62,7 @@ export function Orb({ count }: { count: number }) {
         }
         if (light.current) {
             light.current.color.lerp(color, ease);
-            light.current.intensity = 6 + 34 * gathered;
+            light.current.intensity = (6 + 34 * gathered) * (palette.dark ? 1 : 0.5);
         }
         if (group.current) {
             const scale = 0.15 + 0.85 * gathered;
@@ -75,7 +81,7 @@ export function Orb({ count }: { count: number }) {
                     fragmentShader={DUST_FRAGMENT}
                     transparent
                     depthWrite={false}
-                    blending={AdditiveBlending}
+                    blending={palette.dark ? AdditiveBlending : NormalBlending}
                 />
             </points>
             <group ref={group}>
@@ -83,9 +89,9 @@ export function Orb({ count }: { count: number }) {
                     <icosahedronGeometry args={[ORB_RADIUS, 24]} />
                     <MeshDistortMaterial
                         ref={core}
-                        color={MOOD_LIGHT['']}
-                        emissive={MOOD_LIGHT['']}
-                        emissiveIntensity={0.85}
+                        color={palette.accent}
+                        emissive={palette.accent}
+                        emissiveIntensity={palette.dark ? 0.85 : 0.45}
                         roughness={0.25}
                         metalness={0.1}
                         distort={0.3}
@@ -153,11 +159,14 @@ const DUST_VERTEX = /* glsl */ `
 
 const DUST_FRAGMENT = /* glsl */ `
     uniform vec3 uColor;
+    uniform float uLight;
     varying float vAlpha;
 
     void main() {
         float d = length(gl_PointCoord - 0.5);
         float glow = smoothstep(0.5, 0.0, d);
-        gl_FragColor = vec4(mix(vec3(1.0, 0.95, 0.88), uColor, 0.55), glow * vAlpha);
+        // On dark themes the grains glow warm-white; on light ones they keep their colour.
+        vec3 tint = mix(mix(vec3(1.0, 0.95, 0.88), uColor, 0.55), uColor * 0.9, uLight);
+        gl_FragColor = vec4(tint, glow * vAlpha);
     }
 `;

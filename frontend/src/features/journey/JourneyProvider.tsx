@@ -20,6 +20,7 @@ import {
     type Certificate,
     type JourneyState,
 } from './journeyState';
+import { applyTheme } from '../../theme/themes';
 
 const SAVE_DELAY_MS = 800;
 
@@ -86,6 +87,11 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
             window.clearTimeout(saveTimer.current);
         };
     }, [scheduleSave]);
+
+    // The theme lives in her journey (so it follows her to other devices); the page shows it.
+    useEffect(() => {
+        if (state.theme) applyTheme(state.theme);
+    }, [state.theme]);
 
     const issueCertificate = useCallback(async () => {
         const issued = await requestCertificate();

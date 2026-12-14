@@ -11,7 +11,7 @@ async function open() {
     const api = mockApi({ loggedIn: true });
     const user = userEvent.setup();
     renderRoute('/journey');
-    await screen.findByRole('heading', { level: 1 });
+    await screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
     return { api, user };
 }
 
@@ -28,11 +28,8 @@ describe('JourneyPage', () => {
         }
     });
 
-    it('saves her mood and jar pulls to the server', async () => {
+    it('opens a note from the jar and saves the count', async () => {
         const { api, user } = await open();
-
-        await user.click(screen.getByRole('button', { name: content.mood.options[1]!.label }));
-        expect(screen.getByText(content.mood.options[1]!.reply)).toBeInTheDocument();
 
         await user.click(screen.getByRole('button', { name: content.jar.pull }));
         expect(await screen.findByRole('blockquote')).toBeInTheDocument();
@@ -40,7 +37,7 @@ describe('JourneyPage', () => {
         await waitFor(
             () => {
                 const saved = api.bodiesFor('/api/journey').at(-1) as Record<string, unknown>;
-                expect(saved).toMatchObject({ mood: 'sleepy', compliments: 1 });
+                expect(saved).toMatchObject({ notes: 1 });
             },
             { timeout: 3000 },
         );

@@ -5,7 +5,7 @@ import { useContent } from '../../content/ContentProvider';
 import { canRender3D } from '../../lib/device';
 import { Backdrop } from './Backdrop';
 import { ChapterRail } from './ChapterRail';
-import { JourneyProvider, useJourney } from './JourneyProvider';
+import { useJourney } from './JourneyProvider';
 import { trackScroll } from './scrollProgress';
 import { AfterpartySection } from './sections/AfterpartySection';
 import { Arrival } from './sections/Arrival';
@@ -13,21 +13,19 @@ import { CeremonySection } from './sections/CeremonySection';
 import { EndingSection } from './sections/EndingSection';
 import { GiftSection } from './sections/GiftSection';
 import { JarSection } from './sections/JarSection';
-import { Mood } from './sections/Mood';
 import { NoteSection } from './sections/NoteSection';
 import { SkySection } from './sections/SkySection';
 import { StageProvider } from './stage';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import { useActiveSection } from './useActiveSection';
 import { WorldModeContext, type WorldMode } from './worldMode';
 
 /** The whole experience: one page, one scroll, with the 3D world behind it. */
 export function JourneyPage() {
     return (
-        <JourneyProvider>
-            <StageProvider>
-                <Journey />
-            </StageProvider>
-        </JourneyProvider>
+        <StageProvider>
+            <Journey />
+        </StageProvider>
     );
 }
 
@@ -55,14 +53,14 @@ function Journey() {
                     onFail={() => setMode('flat')}
                     loadingLabel={ui.loadingWorld}
                 />
-                <p className="pointer-events-none fixed top-5 left-6 z-30 font-display text-sm font-bold tracking-tight sm:left-10">
+                <p className="pointer-events-none absolute top-5 left-6 z-30 font-display text-sm font-bold tracking-tight sm:left-10">
                     Something Nothing
                 </p>
+                <ThemeSwitcher />
                 <ChapterRail active={active} visited={state.visited} />
 
                 <main id="main" className="relative z-10">
                     <Arrival />
-                    <Mood />
                     <JarSection />
                     <SkySection />
                     <GiftSection />

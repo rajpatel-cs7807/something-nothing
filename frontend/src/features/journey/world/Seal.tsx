@@ -11,10 +11,8 @@ import {
 import { useContent } from '../../../content/ContentProvider';
 import { useJourney } from '../JourneyProvider';
 import { useStage } from '../stage';
+import { useWorldPalette } from '../useTheme';
 import { STATIONS } from './layout';
-import { COLORS } from './palette';
-
-const WAX = '#b3263e';
 
 /**
  * The ceremony: a blob of wax and a brass stamp. While she holds the button,
@@ -26,6 +24,7 @@ export function Seal() {
     const { sealPress } = useStage();
     const { sealed } = useJourney().state;
     const rim = useContent().certificate.seal;
+    const palette = useWorldPalette();
 
     const stamp = useRef<Group>(null);
     const wax = useRef<Group>(null);
@@ -62,7 +61,7 @@ export function Seal() {
             <group ref={wax}>
                 <mesh position-y={0.09}>
                     <cylinderGeometry args={[1.15, 1.22, 0.18, 64]} />
-                    <meshStandardMaterial color={WAX} roughness={0.32} metalness={0.05} />
+                    <meshStandardMaterial color={palette.wax} roughness={0.32} metalness={0.05} />
                 </mesh>
                 <mesh position-y={0.185} rotation-x={-Math.PI / 2}>
                     <circleGeometry args={[1.08, 64]} />
@@ -72,7 +71,7 @@ export function Seal() {
                         bumpMap={emblem}
                         bumpScale={2}
                         color="#ffd9d0"
-                        emissive={COLORS.marigold}
+                        emissive={palette.accent}
                         emissiveMap={emblem}
                         transparent
                         opacity={0}
@@ -100,7 +99,7 @@ export function Seal() {
                 penumbra={0.8}
                 intensity={70}
                 distance={14}
-                color={COLORS.cream}
+                color="#fff6ea"
             />
         </group>
     );

@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type RecorderStatus =
-    'idle' | 'requesting' | 'recording' | 'recorded' | 'denied' | 'unsupported' | 'error';
+    | 'idle'
+    | 'requesting'
+    | 'recording'
+    | 'paused'
+    | 'recorded'
+    | 'denied'
+    | 'unsupported'
+    | 'error';
 
 export interface Recording {
     blob: Blob;
@@ -33,10 +40,22 @@ interface Session {
     recorder: MediaRecorder;
     stream: MediaStream;
     startedAt: number;
+    /** Time spent paused so far, and when the current pause began (0 if not paused). */
+    pausedMs: number;
+    pausedAt: number;
     timer: number;
+    audio: AudioContext | null;
     /** Set by cancel: throw the audio away instead of offering a preview. */
     discard: boolean;
 }
+
+/** Seconds actually recorded, not counting pauses. */
+const recordedSeconds = (s: Session, now: number) =>
+    (now - s.startedAt - s.pausedMs - (s.pausedAt ? now - s.pausedAt : 0)) / 1000;
+
+/** Pausing is in every current browser, but check rather than assume. */
+export const canPause = () =>
+    typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.prototype.pause === 'function';
 
 /**
  * A small voice recorder built on MediaRecorder.
@@ -46,14 +65,18 @@ interface Session {
  *   presses Start, never on page load.
  * - The microphone is released (all tracks stopped) as soon as recording stops.
  * - Recording stops if the tab is hidden: never record in the background.
- * - It stops by itself at `maxSeconds`.
+ * - It stops by itself at `maxSeconds` (time spent paused doesn't count).
  * - Nothing leaves the device here; uploading is a separate, explicit step.
+ *
+ * While recording it also offers an `analyser`, so the page can draw the
+ * live waveform (her voice, visibly arriving: proof the mic is working).
  */
 export function useRecorder(maxSeconds: number) {
     const [status, setStatus] = useState<RecorderStatus>('idle');
     const [elapsed, setElapsed] = useState(0);
     const [recording, setRecording] = useState<Recording | null>(null);
     const [autoStopped, setAutoStopped] = useState(false);
+    const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
     const session = useRef<Session | null>(null);
     const previewUrl = useRef<string | null>(null);
     const mounted = useRef(true);
@@ -61,6 +84,23 @@ export function useRecorder(maxSeconds: number) {
     const stop = useCallback(() => {
         const current = session.current;
         if (current && current.recorder.state !== 'inactive') current.recorder.stop();
+    }, []);
+
+    const pause = useCallback(() => {
+        const current = session.current;
+        if (!current || current.recorder.state !== 'recording' || !canPause()) return;
+        current.recorder.pause();
+        current.pausedAt = Date.now();
+        setStatus('paused');
+    }, []);
+
+    const resume = useCallback(() => {
+        const current = session.current;
+        if (!current || current.recorder.state !== 'paused') return;
+        current.recorder.resume();
+        current.pausedMs += Date.now() - current.pausedAt;
+        current.pausedAt = 0;
+        setStatus('recording');
     }, []);
 
     const cancel = useCallback(() => {
@@ -126,6 +166,8 @@ export function useRecorder(maxSeconds: number) {
             stream.getTracks().forEach((track) => track.stop());
             if (!ended) return;
             window.clearInterval(ended.timer);
+            void ended.audio?.close();
+            if (mounted.current) setAnalyser(null);
             if (ended.discard || !mounted.current) {
                 if (mounted.current) reset();
                 return;
@@ -134,21 +176,43 @@ export function useRecorder(maxSeconds: number) {
             const blob = new Blob(chunks, { type: blobType });
             const url = URL.createObjectURL(blob);
             previewUrl.current = url;
-            const seconds = Math.min(maxSeconds, (Date.now() - ended.startedAt) / 1000);
+            const seconds = Math.min(maxSeconds, recordedSeconds(ended, Date.now()));
             setRecording({ blob, url, type: blobType, seconds });
             setStatus('recorded');
         };
 
-        const startedAt = Date.now();
+        // The live waveform. Optional: recording works the same without it.
+        let audio: AudioContext | null = null;
+        try {
+            audio = new AudioContext();
+            const node = audio.createAnalyser();
+            node.fftSize = 512;
+            audio.createMediaStreamSource(stream).connect(node);
+            setAnalyser(node);
+        } catch {
+            audio = null;
+        }
+
         const timer = window.setInterval(() => {
-            const seconds = (Date.now() - startedAt) / 1000;
+            const current = session.current;
+            if (!current) return;
+            const seconds = recordedSeconds(current, Date.now());
             setElapsed(Math.min(seconds, maxSeconds));
             if (seconds >= maxSeconds) {
                 setAutoStopped(true);
                 stop();
             }
         }, 250);
-        session.current = { recorder, stream, startedAt, timer, discard: false };
+        session.current = {
+            recorder,
+            stream,
+            startedAt: Date.now(),
+            pausedMs: 0,
+            pausedAt: 0,
+            timer,
+            audio,
+            discard: false,
+        };
         recorder.start();
         setStatus('recording');
     }, [maxSeconds, reset, stop]);
@@ -171,6 +235,7 @@ export function useRecorder(maxSeconds: number) {
             if (current) {
                 current.discard = true;
                 window.clearInterval(current.timer);
+                void current.audio?.close();
                 current.stream.getTracks().forEach((track) => track.stop());
                 if (current.recorder.state !== 'inactive') current.recorder.stop();
             }
@@ -178,5 +243,17 @@ export function useRecorder(maxSeconds: number) {
         };
     }, []);
 
-    return { status, elapsed, recording, autoStopped, start, stop, cancel, reset };
+    return {
+        status,
+        elapsed,
+        recording,
+        autoStopped,
+        analyser,
+        start,
+        stop,
+        pause,
+        resume,
+        cancel,
+        reset,
+    };
 }

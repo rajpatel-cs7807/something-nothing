@@ -7,7 +7,7 @@ import { useStage } from '../stage';
 import { useWorldMode } from '../worldMode';
 import { Eyebrow, Section, Title } from './Section';
 
-/** The mystery gift: three steps, then the reveal that the box was never the point. */
+/** The mystery gift: three steps, then her name, a few words, and flowers growing out of the box. */
 export function GiftSection() {
     const { gift: copy, meta } = useContent();
     const { giftPhase, advanceGift, rewrapGift } = useStage();
@@ -19,7 +19,7 @@ export function GiftSection() {
             <Eyebrow>{copy.eyebrow}</Eyebrow>
             <Title id="gift-title">{copy.title}</Title>
 
-            <div aria-live="polite" className="mt-8 min-h-56">
+            <div aria-live="polite" className="mt-6 min-h-52">
                 <AnimatePresence mode="wait">
                     {step ? (
                         <m.div
@@ -59,9 +59,12 @@ export function GiftSection() {
                         >
                             <p className="font-display text-title font-bold">{copy.reveal.title}</p>
                             {mode === 'flat' && (
-                                <p className="mt-4 font-display text-[clamp(3rem,12vw,7rem)] leading-none font-extrabold text-marigold">
-                                    {meta.recipientName}
-                                </p>
+                                <>
+                                    <p className="mt-4 font-display text-[clamp(3rem,12vw,7rem)] leading-none font-extrabold text-marigold">
+                                        {meta.recipientName}
+                                    </p>
+                                    <FlatBouquet />
+                                </>
                             )}
                             <div className="mt-5 grid gap-2 text-lg text-mist">
                                 {copy.reveal.lines.map((line, i) => (
@@ -70,7 +73,9 @@ export function GiftSection() {
                                         initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ duration: 0.5, delay: 1.4 + i * 0.6 }}
-                                        className={i === 1 ? 'text-cream' : undefined}
+                                        className={
+                                            i === 1 ? 'font-hand text-3xl text-cream' : undefined
+                                        }
                                     >
                                         {line}
                                     </m.p>
@@ -84,5 +89,51 @@ export function GiftSection() {
                 </AnimatePresence>
             </div>
         </Section>
+    );
+}
+
+/** A small drawn bouquet for when there's no 3D: stems draw themselves, then the flowers pop open. */
+function FlatBouquet() {
+    const stems = [
+        { d: 'M60 118 C58 90 40 70 30 46', x: 30, y: 46, color: 'var(--color-rose)' },
+        { d: 'M60 118 C60 86 62 60 60 30', x: 60, y: 30, color: 'var(--color-marigold)' },
+        { d: 'M60 118 C64 92 82 72 92 50', x: 92, y: 50, color: 'var(--color-ember)' },
+    ];
+    return (
+        <svg aria-hidden viewBox="0 0 120 125" className="mt-4 h-40 w-auto">
+            {stems.map((stem, i) => (
+                <g key={i}>
+                    <m.path
+                        d={stem.d}
+                        fill="none"
+                        stroke="#6f9a5e"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 1.2, delay: 1 + i * 0.25 }}
+                    />
+                    <m.g
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: 'spring', delay: 2 + i * 0.25 }}
+                        style={{ originX: `${stem.x}px`, originY: `${stem.y}px` }}
+                    >
+                        {Array.from({ length: 6 }, (_, k) => (
+                            <ellipse
+                                key={k}
+                                cx={stem.x}
+                                cy={stem.y - 8}
+                                rx="5"
+                                ry="9"
+                                fill={stem.color}
+                                transform={`rotate(${k * 60} ${stem.x} ${stem.y})`}
+                            />
+                        ))}
+                        <circle cx={stem.x} cy={stem.y} r="5" fill="#ffd27a" />
+                    </m.g>
+                </g>
+            ))}
+        </svg>
     );
 }

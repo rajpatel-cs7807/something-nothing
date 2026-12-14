@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { MOOD_IDS, SECTION_IDS } from './ids';
+import { NOTE_KINDS, SECTION_IDS, THEME_IDS } from './ids';
 
 /**
  * Shape of the private site content served by `GET /api/content`.
@@ -14,8 +14,8 @@ import { MOOD_IDS, SECTION_IDS } from './ids';
  * Placeholders such as `{name}` or `{count}` are filled in by `fillTemplate`.
  */
 
-export { MOOD_IDS, SECTION_IDS } from './ids';
-export type { MoodId, SectionId } from './ids';
+export { NOTE_KINDS, SECTION_IDS, THEME_IDS } from './ids';
+export type { NoteKind, SectionId, ThemeId } from './ids';
 
 const text = z.string().trim().min(1);
 const texts = (min: number, max: number) => z.array(text).min(min).max(max);
@@ -36,13 +36,15 @@ const sectionSchema = z.object({
     navLabel: text.max(18),
 });
 
-const moodSchema = z.object({ id: z.enum(MOOD_IDS), label: text.max(24), reply: text });
+const themeOption = z.object({ id: z.enum(THEME_IDS), name: text.max(24), description: text });
 
 const giftStep = z.object({ prompt: text, action: text.max(20) });
 
+const jarNote = z.object({ kind: z.enum(NOTE_KINDS), text: text.max(160) });
+
 export const siteContentSchema = z.object({
     meta: z.object({
-        /** Shown sparingly: arrival, the gift reveal, the certificate, the wallpaper. */
+        /** Shown sparingly: arrival, the gift, the certificate, her creation. */
         recipientName: text,
         /** Signs the note and the certificate. */
         signature: text,
@@ -53,29 +55,36 @@ export const siteContentSchema = z.object({
         jumpMenu: text,
         closeMenu: text,
         saveFailed: text,
+        themeButton: text,
+    }),
+    /** The two small screens between the entry and the journey. */
+    welcome: z.object({
+        disclaimer: z.object({
+            eyebrow: text,
+            title: text,
+            lines: texts(1, 4),
+            accept: text.max(36),
+        }),
+        theme: z.object({
+            eyebrow: text,
+            title: text,
+            body: text,
+            go: text.max(24),
+            options: inOrder(themeOption, THEME_IDS),
+        }),
     }),
     sections: inOrder(sectionSchema, SECTION_IDS),
     arrival: z.object({ kicker: text, title: text, lines: texts(1, 3), scrollHint: text }),
-    mood: z.object({
-        eyebrow: text,
-        title: text,
-        body: text,
-        options: inOrder(moodSchema, MOOD_IDS),
-    }),
     jar: z.object({
         eyebrow: text,
         title: text,
         body: text,
-        modeLabel: text,
-        compliment: text,
-        roast: text,
         pull: text,
         again: text,
-        /** `{compliments}` and `{roasts}` are filled in. */
+        /** `{count}` is filled in. */
         counter: text,
-        roastNote: text,
-        compliments: texts(8, 60),
-        roasts: texts(6, 60),
+        /** Sweet, funny, a little flirty, encouraging: drawn in a random order without repeats. */
+        notes: z.array(jarNote).min(20).max(120),
     }),
     sky: z.object({
         eyebrow: text,
@@ -89,14 +98,20 @@ export const siteContentSchema = z.object({
         clear: text,
         /** `{count}` is filled in. */
         starCount: text,
+        /** One of these appears each time she lights a star. */
+        reactions: texts(4, 30),
         nameLabel: text,
         namePlaceholder: text,
+        wish: text,
+        wished: text,
         save: text,
         saving: text,
         saved: text,
         needMore: text,
         failed: text,
-        /** Printed on the wallpaper; `{name}` is filled in. */
+        /** The heading on the saved image. */
+        artTitle: text.max(40),
+        /** Printed on the image; `{name}` is filled in. */
         credit: text,
         defaultName: text.max(40),
     }),
@@ -108,7 +123,13 @@ export const siteContentSchema = z.object({
         reveal: z.object({ title: text, lines: texts(1, 4) }),
         rewrap: text,
     }),
-    note: z.object({ eyebrow: text, greeting: text, lines: texts(2, 8) }),
+    note: z.object({
+        eyebrow: text,
+        greeting: text,
+        lines: texts(2, 10),
+        /** `{name}` is filled in with the signature. */
+        signoff: text,
+    }),
     ceremony: z.object({
         eyebrow: text,
         title: text,
@@ -116,31 +137,35 @@ export const siteContentSchema = z.object({
         hold: text,
         holding: text,
         done: text,
+        unlocked: text,
         issuing: text,
         issueFailed: text,
         retry: text,
     }),
+    /** Small "achievements" from what she actually did, shown at the ceremony and on the certificate. */
+    achievements: z.object({
+        /** `{count}` is filled in. */
+        jar: text,
+        jarNone: text,
+        /** `{sky}` is filled in. */
+        sky: text,
+        skyNone: text,
+        gift: text,
+        giftNone: text,
+        final: text,
+    }),
     certificate: z.object({
         smallTitle: text,
         largeTitle: text.max(24),
-        tagline: text,
+        tagline: text.max(80),
         presented: text,
-        body: text.max(160),
-        findingsTitle: text,
-        findings: z.object({
-            jar: text,
-            jarRoasty: text,
-            jarNone: text,
-            sky: text,
-            skyNone: text,
-            mood: text,
-            gift: text,
-            giftNone: text,
-        }),
-        privileges: text.max(200),
+        certifiedAs: text,
+        titles: texts(2, 4),
+        achievementsTitle: text,
         dateLabel: text,
-        issuerLabel: text,
         idLabel: text,
+        /** `{name}` is filled in with the signature. */
+        signoff: text,
         /** Repeated around the wax seal's rim. */
         seal: text,
         previewLabel: text,
@@ -153,8 +178,8 @@ export const siteContentSchema = z.object({
         eyebrow: text,
         title: text,
         invite: text,
-        /** `{days}` is filled in from the server's retention setting. */
-        privacy: text,
+        reminder: text,
+        privateNote: text,
         notConfigured: text,
         configFailed: text,
         /** `{minutes}` is filled in. */
@@ -162,6 +187,9 @@ export const siteContentSchema = z.object({
         start: text,
         requesting: text,
         recording: text,
+        paused: text,
+        pause: text,
+        resume: text,
         stop: text,
         cancel: text,
         autoStopped: text,
@@ -182,8 +210,32 @@ export const siteContentSchema = z.object({
         skip: text,
         sent: text,
         skipped: text,
+        writing: z.object({
+            title: text,
+            label: text,
+            placeholder: text,
+            send: text,
+            sending: text,
+            sent: text,
+            failed: text,
+            another: text,
+        }),
     }),
-    ending: z.object({ eyebrow: text, title: text, lines: texts(1, 4), again: text }),
+    ending: z.object({
+        eyebrow: text,
+        title: text,
+        lines: texts(1, 4),
+        again: text,
+        hello: z.object({
+            prompt: text,
+            button: text.max(24),
+            sending: text,
+            done: text,
+            already: text,
+            failed: text,
+        }),
+    }),
 });
 
 export type SiteContent = z.infer<typeof siteContentSchema>;
+export type JarNote = z.infer<typeof jarNote>;

@@ -8,12 +8,6 @@ import { SHOTS } from './layout';
 
 const shots = SECTION_IDS.map((id) => SHOTS[id]);
 
-/** Holds a shot for the first part of each section, then eases to the next one. */
-function blend(fraction: number) {
-    const t = MathUtils.clamp((fraction - 0.35) / 0.65, 0, 1);
-    return t * t * (3 - 2 * t);
-}
-
 /**
  * Flies the camera between the section shots as she scrolls, with a little
  * sway towards the pointer. Damped, so fast scrolling still glides.
@@ -35,7 +29,8 @@ export function CameraRig() {
         const index = Math.floor(position);
         const from = shots[index]!;
         const to = shots[Math.min(index + 1, shots.length - 1)]!;
-        const t = blend(position - index);
+        // Already eased, and only moving while a section border crosses mid-screen.
+        const t = position - index;
 
         rig.position.fromArray(from.position).lerp(rig.next.fromArray(to.position), t);
         rig.target.fromArray(from.target).lerp(rig.next.fromArray(to.target), t);

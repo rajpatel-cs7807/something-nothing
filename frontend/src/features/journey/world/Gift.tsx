@@ -5,16 +5,22 @@ import {
     AdditiveBlending,
     BufferAttribute,
     BufferGeometry,
+    Color,
     MathUtils,
+    NormalBlending,
     type Group,
+    type Points,
     type ShaderMaterial,
 } from 'three';
 
+import { SECTION_IDS } from '../../../content/ids';
 import { useContent } from '../../../content/ContentProvider';
+import { scrollProgress } from '../scrollProgress';
 import { useStage } from '../stage';
+import { useWorldPalette } from '../useTheme';
+import { Bouquet } from './Bouquet';
 import { meantForPage } from './interaction';
 import { STATIONS } from './layout';
-import { COLORS } from './palette';
 import { sampleTextPoints } from './textPoints';
 
 const BOX = 1.7;
@@ -23,10 +29,11 @@ const NAME_FONT = '"Bricolage Grotesque Variable", "Arial Black", sans-serif';
 /**
  * The mystery gift: a wrapped box that she shakes, unties and opens, one step
  * at a time. It is empty. Then sparks rise out of it and spell her name above
- * it, which is the whole point.
+ * it, and a bouquet of flowers grows out of the box.
  */
 export function Gift({ particles }: { particles: number }) {
     const { giftPhase, advanceGift, shakes } = useStage();
+    const palette = useWorldPalette();
     const name = useContent().meta.recipientName.toUpperCase();
     const [hovered, setHovered] = useState(false);
     useCursor(hovered && giftPhase !== 'open');
@@ -35,7 +42,7 @@ export function Gift({ particles }: { particles: number }) {
     const lid = useRef<Group>(null);
     const ribbon = useRef<Group>(null);
     const bow = useRef<Group>(null);
-    const motion = useRef({ shakes, shakeAt: -10, untie: 0, open: 0, name: 0 });
+    const motion = useRef({ shakes, shakeAt: -10, untie: 0, open: 0, name: 0, bloom: 0 });
 
     const untied = giftPhase === 'untied' || giftPhase === 'open';
     const opened = giftPhase === 'open';
@@ -52,6 +59,11 @@ export function Gift({ particles }: { particles: number }) {
         m.open = MathUtils.lerp(m.open, opened ? 1 : 0, ease);
         // The name only forms once the lid is mostly off.
         m.name = MathUtils.lerp(m.name, opened && m.open > 0.7 ? 1 : 0, ease * 0.7);
+        // The flowers take their time: a steady grow once the lid is off, quick to fold away.
+        m.bloom =
+            opened && m.open > 0.8
+                ? Math.min(1, m.bloom + delta / 4.5)
+                : Math.max(0, m.bloom - delta);
 
         if (root.current) {
             const t = now - m.shakeAt;
@@ -100,12 +112,15 @@ export function Gift({ particles }: { particles: number }) {
                 onPointerOut={() => setHovered(false)}
             >
                 <RoundedBox args={[BOX, BOX, BOX]} radius={0.06} smoothness={3} position-y={0}>
-                    <meshStandardMaterial color={COLORS.ember} roughness={0.55} metalness={0.05} />
+                    <meshStandardMaterial color={palette.box} roughness={0.55} metalness={0.05} />
                 </RoundedBox>
                 {/* The box's dark inside, seen once the lid is off. */}
                 <mesh position-y={BOX / 2 + 0.002} rotation-x={-Math.PI / 2}>
                     <planeGeometry args={[BOX - 0.16, BOX - 0.16]} />
-                    <meshStandardMaterial color="#1a0f14" roughness={1} />
+                    <meshStandardMaterial
+                        color={palette.dark ? '#1a0f14' : palette.ground}
+                        roughness={1}
+                    />
                 </mesh>
                 <group ref={lid} position-y={BOX / 2}>
                     <RoundedBox
@@ -114,14 +129,14 @@ export function Gift({ particles }: { particles: number }) {
                         smoothness={3}
                         position-y={0.12}
                     >
-                        <meshStandardMaterial color={COLORS.ember} roughness={0.5} />
+                        <meshStandardMaterial color={palette.box} roughness={0.5} />
                     </RoundedBox>
                 </group>
                 <group ref={ribbon}>
                     <mesh>
                         <boxGeometry args={[0.26, BOX + 0.46, BOX + 0.14]} />
                         <meshStandardMaterial
-                            color={COLORS.marigold}
+                            color={palette.ribbon}
                             roughness={0.3}
                             metalness={0.4}
                         />
@@ -129,7 +144,7 @@ export function Gift({ particles }: { particles: number }) {
                     <mesh>
                         <boxGeometry args={[BOX + 0.14, BOX + 0.46, 0.26]} />
                         <meshStandardMaterial
-                            color={COLORS.marigold}
+                            color={palette.ribbon}
                             roughness={0.3}
                             metalness={0.4}
                         />
@@ -140,7 +155,7 @@ export function Gift({ particles }: { particles: number }) {
                         <mesh key={side} position-x={side * 0.32} rotation={[0, 0, side * 0.5]}>
                             <torusGeometry args={[0.26, 0.08, 12, 32]} />
                             <meshStandardMaterial
-                                color={COLORS.marigold}
+                                color={palette.ribbon}
                                 roughness={0.3}
                                 metalness={0.4}
                             />
@@ -148,24 +163,45 @@ export function Gift({ particles }: { particles: number }) {
                     ))}
                 </group>
             </group>
-            <NameSparks word={name} count={particles} progress={motion} />
-            <pointLight position={[0, 3.5, 2.5]} intensity={16} distance={10} color={COLORS.rose} />
+            <Bouquet top={BOX / 2} bloom={motion} />
+            <NameSparks
+                word={name}
+                count={particles}
+                progress={motion}
+                color={palette.accent}
+                additive={palette.dark}
+            />
+            <pointLight
+                position={[0, 3.5, 2.5]}
+                intensity={palette.dark ? 16 : 8}
+                distance={10}
+                color={palette.accent3}
+            />
         </group>
     );
 }
+
+const GIFT_INDEX = SECTION_IDS.indexOf('gift');
 
 /** Sparks that wait inside the box and, once it opens, rise to spell the word. */
 function NameSparks({
     word,
     count,
     progress,
+    color,
+    additive,
 }: {
     word: string;
     count: number;
     progress: { current: { name: number } };
+    color: string;
+    additive: boolean;
 }) {
     const [geometry, setGeometry] = useState<BufferGeometry | null>(null);
-    const uniforms = useMemo(() => ({ uForm: { value: 0 }, uTime: { value: 0 } }), []);
+    const uniforms = useMemo(
+        () => ({ uForm: { value: 0 }, uTime: { value: 0 }, uColor: { value: new Color() } }),
+        [],
+    );
 
     useEffect(() => {
         let cancelled = false;
@@ -182,17 +218,21 @@ function NameSparks({
     }, [word, count]);
 
     const material = useRef<ShaderMaterial>(null);
+    const points = useRef<Points>(null);
 
     useFrame((state) => {
+        // The name belongs to the gift's moment; in the final wide shot it would crowd the text.
+        if (points.current) points.current.visible = scrollProgress.position < GIFT_INDEX + 1;
         const u = material.current?.uniforms;
         if (!u) return;
         u.uForm!.value = progress.current.name;
         u.uTime!.value = state.clock.elapsedTime;
+        u.uColor!.value.set(color);
     });
 
     if (!geometry) return null;
     return (
-        <points geometry={geometry} frustumCulled={false}>
+        <points ref={points} geometry={geometry} frustumCulled={false}>
             <shaderMaterial
                 ref={material}
                 uniforms={uniforms}
@@ -200,7 +240,7 @@ function NameSparks({
                 fragmentShader={SPARK_FRAGMENT}
                 transparent
                 depthWrite={false}
-                blending={AdditiveBlending}
+                blending={additive ? AdditiveBlending : NormalBlending}
             />
         </points>
     );
@@ -216,7 +256,7 @@ function sparkGeometry(targets: Float32Array) {
         start[i * 3 + 1] = (Math.random() - 0.5) * BOX * 0.6;
         start[i * 3 + 2] = (Math.random() - 0.5) * BOX * 0.8;
         end[i * 3] = targets[i * 2]!;
-        end[i * 3 + 1] = targets[i * 2 + 1]! + 2.9;
+        end[i * 3 + 1] = targets[i * 2 + 1]! + 3.3;
         end[i * 3 + 2] = (Math.random() - 0.5) * 0.25;
         seed[i] = Math.random();
     }
@@ -252,11 +292,12 @@ const SPARK_VERTEX = /* glsl */ `
 `;
 
 const SPARK_FRAGMENT = /* glsl */ `
+    uniform vec3 uColor;
     varying float vAlpha;
 
     void main() {
         float d = length(gl_PointCoord - 0.5);
         float glow = smoothstep(0.5, 0.0, d);
-        gl_FragColor = vec4(1.0, 0.78, 0.42, glow * vAlpha);
+        gl_FragColor = vec4(uColor, glow * vAlpha);
     }
 `;

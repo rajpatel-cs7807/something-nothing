@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 
 import { cx } from '../../../lib/cx';
 import { useStage } from '../stage';
+import { useWorldPalette } from '../useTheme';
 
 const HOLD_MS = 1600;
 const RING = 2 * Math.PI * 46;
@@ -15,12 +16,17 @@ export function HoldToSeal({
     label,
     holdingLabel,
     onSealed,
+    onProgress,
 }: {
     label: string;
     holdingLabel: string;
     onSealed: () => void;
+    /** Called as the press fills up (0 to 1), e.g. to unlock things along the way. */
+    onProgress?: (progress: number) => void;
 }) {
     const { sealPress } = useStage();
+    const wax = useWorldPalette().wax;
+    const onProgressRef = useRef(onProgress);
     const [holding, setHolding] = useState(false);
     const [progress, setProgress] = useState(0);
     const frame = useRef(0);
@@ -29,7 +35,8 @@ export function HoldToSeal({
 
     useEffect(() => {
         onSealedRef.current = onSealed;
-    }, [onSealed]);
+        onProgressRef.current = onProgress;
+    }, [onSealed, onProgress]);
 
     useEffect(() => {
         let last = performance.now();
@@ -42,6 +49,7 @@ export function HoldToSeal({
             );
             sealPress.current = next;
             setProgress(next);
+            onProgressRef.current?.(next);
             if (next >= 1 && !done.current) {
                 done.current = true;
                 onSealedRef.current();
@@ -101,9 +109,10 @@ export function HoldToSeal({
                 </svg>
                 <span
                     className={cx(
-                        'grid size-28 place-items-center rounded-full bg-[#b3263e] px-3 text-center text-sm leading-tight font-bold text-cream transition-transform duration-200',
+                        'grid size-28 place-items-center rounded-full px-3 text-center text-sm leading-tight font-bold text-white shadow-[inset_0_-6px_12px_rgb(0_0_0/0.25),0_10px_30px_-10px_rgb(0_0_0/0.6)] transition-transform duration-200',
                         holding && 'scale-95',
                     )}
+                    style={{ backgroundColor: wax }}
                 >
                     {holding ? holdingLabel : label}
                 </span>

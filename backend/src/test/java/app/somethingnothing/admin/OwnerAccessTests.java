@@ -177,7 +177,7 @@ class OwnerAccessTests {
                 .andExpect(status().isOk())
                 .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
                 .andExpect(jsonPath("$.storage").value("local"))
-                .andExpect(jsonPath("$.retentionDays").value(60))
+                .andExpect(jsonPath("$.retentionDays").value(365))
                 .andExpect(jsonPath("$.notes[0].id").value(id))
                 .andExpect(jsonPath("$.notes[0].durationSec").value(3.0));
 

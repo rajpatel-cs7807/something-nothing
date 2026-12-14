@@ -1,18 +1,26 @@
 import { Line, useCursor } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useMemo, useRef, useState } from 'react';
-import { AdditiveBlending, type Group } from 'three';
+import {
+    AdditiveBlending,
+    NormalBlending,
+    type Group,
+    type Mesh,
+    type MeshBasicMaterial,
+} from 'three';
 
 import { useJourney } from '../JourneyProvider';
 import type { Star } from '../journeyState';
 import { withStar } from '../sky';
+import { useStage } from '../stage';
+import { useWorldPalette } from '../useTheme';
 import { meantForPage } from './interaction';
 import { SKY_SIZE, STATIONS } from './layout';
-import { COLORS } from './palette';
 
 const { width: W, height: H } = SKY_SIZE;
+const WISH_SECONDS = 2.6;
 
-/** Unit-square star (y down, like the wallpaper) to a point on the board. */
+/** Unit-square star (y down, like the saved image) to a point on the board. */
 const toBoard = (star: Star): [number, number, number] => [
     (star.x - 0.5) * W,
     (0.5 - star.y) * H,
@@ -20,17 +28,34 @@ const toBoard = (star: Star): [number, number, number] => [
 ];
 
 /**
- * A patch of sky she can draw on: each tap places a star, and the stars join
- * up in the order she placed them. It stays up there for the rest of the
- * journey, so the ending shot shows the constellation she made.
+ * A patch of sky she can draw on: each tap lights a star with a ripple, and
+ * the stars join up in the order she placed them. Making a wish sends a
+ * shooting star across and lights the whole constellation up, star by star.
+ * It stays up there for the rest of the journey, so the ending shows it too.
  */
 export function SkyBoard() {
     const { state, update } = useJourney();
+    const { wishes } = useStage();
+    const palette = useWorldPalette();
     const stars = useMemo(() => state.sky?.stars ?? [], [state.sky]);
     const [hovered, setHovered] = useState(false);
     useCursor(hovered, 'crosshair');
 
     const points = useMemo(() => stars.map(toBoard), [stars]);
+    const wish = useRef({ count: wishes, startedAt: -10 });
+    const shooting = useRef<Group>(null);
+
+    useFrame((frameState) => {
+        const now = frameState.clock.elapsedTime;
+        if (wishes !== wish.current.count) wish.current = { count: wishes, startedAt: now };
+        const t = (now - wish.current.startedAt) / WISH_SECONDS;
+
+        if (shooting.current) {
+            const run = Math.min(1, t / 0.45);
+            shooting.current.visible = t >= 0 && t < 0.45;
+            shooting.current.position.set(-W * 0.75 + run * W * 1.5, H * 0.65 - run * H * 0.9, 0.4);
+        }
+    });
 
     const place = (event: ThreeEvent<MouseEvent>) => {
         if (!event.uv || meantForPage(event)) return;
@@ -50,25 +75,53 @@ export function SkyBoard() {
                 <planeGeometry args={[W, H]} />
                 <meshBasicMaterial transparent opacity={0} depthWrite={false} />
             </mesh>
-            <ChartCorners />
+            <ChartCorners color={palette.dark ? '#f6efe4' : palette.accent} />
             {points.length > 1 && (
                 <Line
                     points={points}
-                    color={COLORS.marigold}
-                    lineWidth={1.6}
+                    color={palette.dark ? palette.accent : palette.star}
+                    lineWidth={1.8}
                     transparent
-                    opacity={0.75}
+                    opacity={0.8}
                 />
             )}
             {points.map((point, i) => (
-                <PlacedStar key={`${i}-${point.join()}`} position={point} index={i} />
+                <PlacedStar
+                    key={`${i}-${point.join()}`}
+                    position={point}
+                    index={i}
+                    color={palette.star}
+                    halo={palette.accent}
+                    additive={palette.dark}
+                    wish={wish}
+                />
             ))}
+            <group ref={shooting} visible={false}>
+                <mesh>
+                    <sphereGeometry args={[0.09, 12, 12]} />
+                    <meshBasicMaterial
+                        color={palette.dark ? '#ffffff' : palette.star}
+                        toneMapped={false}
+                    />
+                </mesh>
+                {/* The tail: a long, thin streak pointing back along the path. */}
+                <mesh position={[-0.9, 0.55, 0]} rotation-z={-0.55}>
+                    <planeGeometry args={[2, 0.05]} />
+                    <meshBasicMaterial
+                        color={palette.accent}
+                        transparent
+                        opacity={0.7}
+                        blending={palette.dark ? AdditiveBlending : NormalBlending}
+                        depthWrite={false}
+                    />
+                </mesh>
+            </group>
         </group>
     );
 }
 
 /** Thin corner marks, like the frame of an old star chart. */
-function ChartCorners() {
+function ChartCorners({ color }: { color: string }) {
     const corners = useMemo(() => {
         const arm = 0.9;
         const x = W / 2;
@@ -98,20 +151,31 @@ function ChartCorners() {
     }, []);
 
     return corners.map((points, i) => (
-        <Line
-            key={i}
-            points={points}
-            color={COLORS.cream}
-            lineWidth={1}
-            transparent
-            opacity={0.35}
-        />
+        <Line key={i} points={points} color={color} lineWidth={1} transparent opacity={0.4} />
     ));
 }
 
-/** A star that pops in with a short flare, then twinkles. */
-function PlacedStar({ position, index }: { position: [number, number, number]; index: number }) {
+/**
+ * A star that pops in with a ripple, then twinkles. During a wish it flares
+ * in turn, so the light runs along the constellation.
+ */
+function PlacedStar({
+    position,
+    index,
+    color,
+    halo,
+    additive,
+    wish,
+}: {
+    position: [number, number, number];
+    index: number;
+    color: string;
+    halo: string;
+    additive: boolean;
+    wish: { current: { startedAt: number } };
+}) {
     const group = useRef<Group>(null);
+    const ripple = useRef<Mesh>(null);
     const born = useRef(-1);
 
     useFrame((state) => {
@@ -120,22 +184,46 @@ function PlacedStar({ position, index }: { position: [number, number, number]; i
         const age = now - born.current;
         const pop = age < 0.5 ? 1 + Math.sin((age / 0.5) * Math.PI) * 1.4 : 1;
         const twinkle = 1 + Math.sin(now * 2.2 + index * 1.7) * 0.12;
-        group.current?.scale.setScalar(pop * twinkle);
+        const sinceWish = now - wish.current.startedAt - 0.5 - index * 0.14;
+        const flare =
+            sinceWish > 0 && sinceWish < 0.6 ? Math.sin((sinceWish / 0.6) * Math.PI) * 1.2 : 0;
+        group.current?.scale.setScalar(pop * twinkle + flare);
+
+        if (ripple.current) {
+            const r = Math.min(1, age / 0.9);
+            ripple.current.visible = r < 1;
+            ripple.current.scale.setScalar(0.4 + r * 3.2);
+            (ripple.current.material as MeshBasicMaterial).opacity = (1 - r) * 0.6;
+        }
     });
 
+    const blending = additive ? AdditiveBlending : NormalBlending;
     return (
-        <group ref={group} position={position}>
-            <mesh>
-                <sphereGeometry args={[0.11, 16, 16]} />
-                <meshBasicMaterial color={COLORS.cream} toneMapped={false} />
-            </mesh>
-            <mesh>
-                <sphereGeometry args={[0.3, 16, 16]} />
+        <group position={position}>
+            <group ref={group}>
+                <mesh>
+                    <sphereGeometry args={[0.11, 16, 16]} />
+                    <meshBasicMaterial color={color} toneMapped={false} />
+                </mesh>
+                <mesh>
+                    <sphereGeometry args={[0.3, 16, 16]} />
+                    <meshBasicMaterial
+                        color={halo}
+                        transparent
+                        opacity={additive ? 0.35 : 0.25}
+                        blending={blending}
+                        depthWrite={false}
+                        toneMapped={false}
+                    />
+                </mesh>
+            </group>
+            <mesh ref={ripple}>
+                <ringGeometry args={[0.18, 0.22, 40]} />
                 <meshBasicMaterial
-                    color={COLORS.marigold}
+                    color={halo}
                     transparent
-                    opacity={0.35}
-                    blending={AdditiveBlending}
+                    opacity={0.6}
+                    blending={blending}
                     depthWrite={false}
                     toneMapped={false}
                 />

@@ -35,7 +35,7 @@ export function Backdrop({
                 </SceneBoundary>
             )}
             {showWorld && !ready && (
-                <p role="status" className="fixed top-5 right-5 z-30 text-xs text-mist">
+                <p role="status" className="fixed top-6 right-20 z-30 text-xs text-mist">
                     {loadingLabel}
                 </p>
             )}
@@ -57,9 +57,13 @@ function StillSky() {
 
     return (
         <div aria-hidden className="pointer-events-none fixed inset-0 bg-night">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" className="size-full">
+            <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="xMidYMid slice"
+                className="size-full text-cream"
+            >
                 {stars.map((s, i) => (
-                    <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#f6efe4" opacity={s.o} />
+                    <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="currentColor" opacity={s.o} />
                 ))}
             </svg>
             <div className="absolute top-1/3 left-1/2 size-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-marigold/10 blur-3xl" />

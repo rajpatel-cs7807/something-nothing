@@ -8,17 +8,57 @@
         "railLabel": "Sections",
         "jumpMenu": "Jump to a section",
         "closeMenu": "Close",
-        "saveFailed": "Couldn't save just now. Don't worry, this device remembers everything."
+        "saveFailed": "Couldn't save just now. Don't worry, this device remembers everything.",
+        "themeButton": "Change the look"
+    },
+    "welcome": {
+        "disclaimer": {
+            "eyebrow": "Before you go in",
+            "title": "A small disclaimer.",
+            "lines": [
+                "Please keep your expectations slightly under control.",
+                "No expensive gifts, no vacation tickets, and definitely no guarantee of good jokes.",
+                "Bas thodi si mehnat and a small corner of the internet, made only for you. Enjoy! 😂"
+            ],
+            "accept": "Okay, expectations lowered"
+        },
+        "theme": {
+            "eyebrow": "One quick question",
+            "title": "What kind of little world would you like to explore?",
+            "body": "Pick one. Everything inside will follow your choice, and you can change it later.",
+            "go": "Take me in",
+            "options": [
+                {
+                    "id": "midnight",
+                    "name": "Midnight Marigold",
+                    "description": "Warm golden lights in a deep night sky."
+                },
+                {
+                    "id": "lavender",
+                    "name": "Lavender Dream",
+                    "description": "Soft pastel clouds and dreamy purples."
+                },
+                {
+                    "id": "sunset",
+                    "name": "Golden Hour",
+                    "description": "That warm, glowy, sun-going-down feeling."
+                },
+                {
+                    "id": "strawberry",
+                    "name": "Strawberry Milk",
+                    "description": "Soft pink and cream. Sweet, but not too sweet."
+                }
+            ]
+        }
     },
     "sections": [
         { "id": "arrival", "navLabel": "Hello" },
-        { "id": "mood", "navLabel": "Your mood" },
         { "id": "jar", "navLabel": "The jar" },
-        { "id": "sky", "navLabel": "Your sky" },
+        { "id": "sky", "navLabel": "A little something" },
         { "id": "gift", "navLabel": "A small gift" },
         { "id": "note", "navLabel": "A note" },
         { "id": "ceremony", "navLabel": "Certificate" },
-        { "id": "afterparty", "navLabel": "Afterparty" },
+        { "id": "afterparty", "navLabel": "Your turn" },
         { "id": "ending", "navLabel": "The end" }
     ],
     "arrival": {
@@ -26,99 +66,90 @@
         "title": "Hi, {name}.",
         "lines": [
             "Right now there's nothing here. Really, nothing.",
-            "But keep scrolling. Things have a way of showing up when you're around."
+            "But scroll slowly, and let's see what it turns into."
         ],
-        "scrollHint": "Scroll slowly. There's no rush."
-    },
-    "mood": {
-        "eyebrow": "01 · Your mood",
-        "title": "How are you feeling today?",
-        "body": "Pick one, and this whole place will change its colours to match you. Yes, you get that much say here.",
-        "options": [
-            {
-                "id": "sunny",
-                "label": "Full of energy",
-                "reply": "Love that. Today's going to be a good one, I can already tell."
-            },
-            {
-                "id": "sleepy",
-                "label": "Half asleep",
-                "reply": "Fair enough. Take it slow. This page isn't going anywhere, and neither am I."
-            },
-            {
-                "id": "chaos",
-                "label": "A little chaotic",
-                "reply": "That's okay. Even your messy days are better than most people's good ones."
-            },
-            {
-                "id": "filmy",
-                "label": "Main character mood",
-                "reply": "As you should. This whole website is about you anyway."
-            }
-        ]
+        "scrollHint": "Scroll down. Aaram se."
     },
     "jar": {
-        "eyebrow": "02 · The jar",
-        "title": "A jar full of things I don't say out loud enough.",
-        "body": "Tap the jar and take a note out. They're free, and there are plenty.",
-        "modeLabel": "What would you like?",
-        "compliment": "Something nice",
-        "roast": "A gentle roast",
-        "pull": "Take one out",
-        "again": "Take another",
-        "counter": "{compliments} nice ones · {roasts} roasts",
-        "roastNote": "The roasts are general ones. If one fits a little too well, that's not on me.",
-        "compliments": [
-            "You make ordinary days feel a little less ordinary.",
-            "Talking to you is honestly the easiest part of my day.",
-            "Your laugh is one of my favourite sounds. I'm not even exaggerating.",
-            "You're the person I want to tell first when something good happens.",
-            "You're smart and funny at the same time. That's a little unfair to everyone else.",
-            "Somehow even a boring plan sounds fun when you're in it.",
-            "You have a way of making people feel comfortable without even trying.",
-            "Your taste in things is so good, I quietly copy it sometimes.",
-            "A bad day gets a lot smaller after five minutes of talking to you.",
-            "You're kind in a way that doesn't need an audience. That's rare.",
-            "You light up a room. Annoyingly, you don't even notice.",
-            "You remember the small things people say. They notice. I notice.",
-            "You're a little chaotic and a lot thoughtful. It's a great mix.",
-            "If you ever doubt yourself, come back to this jar. It knows better.",
-            "No joke in this one: you're genuinely one of the best people I know."
-        ],
-        "roasts": [
-            "Your 'five minutes' and real five minutes have never met.",
-            "You say 'I'll eat anything' and then say no to every single option.",
-            "You set an alarm just to practise pressing snooze.",
-            "You say 'I'm not dramatic' with background music playing in your head.",
-            "You type 'hahaha' with a completely straight face.",
-            "Your to-do list is so long it probably has 'make a to-do list' on it.",
-            "You treat deadlines less like a warning and more like a challenge.",
-            "You say 'nothing happened' and then talk for twenty minutes. I listen to all of it, by the way.",
-            "Forty tries for one selfie, two hours to decide whether to post it. Very efficient."
+        "eyebrow": "01 · The jar",
+        "title": "A jar full of little notes.",
+        "body": "Sweet ones, funny ones, a few roasts. You never know which one comes out. Tap the jar.",
+        "pull": "Pick a note",
+        "again": "Another one",
+        "counter": "Notes opened: {count}",
+        "notes": [
+            { "kind": "sweet", "text": "If you ever doubt yourself, come here. This jar knows better. 💗" },
+            { "kind": "sweet", "text": "You're the person I want to tell first when something good happens to me." },
+            { "kind": "sweet", "text": "Tumse baat karke bura din bhi thoda theek lagne lagta hai. That's not a small thing." },
+            { "kind": "sweet", "text": "Your laugh is genuinely one of my favourite sounds. Haan, I said it." },
+            { "kind": "sweet", "text": "You make ordinary days feel a little less ordinary. ✨" },
+            { "kind": "sweet", "text": "Kuch log bas achhe hote hain. You're one of them, without even trying." },
+            { "kind": "sweet", "text": "Thank you for being exactly you. Koi edit nahi chahiye." },
+            { "kind": "sweet", "text": "Best friend rule #1: you're never too much. Rule #2: see rule #1." },
+            { "kind": "sweet", "text": "You remember the small things people say. They notice. I notice." },
+            { "kind": "sweet", "text": "Plans with you > plans without you. Simple maths." },
+            { "kind": "sweet", "text": "Lucky to have you around. Bas itna hi. Short and true." },
+            { "kind": "roast", "text": "Itna attitude maintain karne mein bhi energy lagti hogi. 😂" },
+            { "kind": "roast", "text": "Your 'bas 5 minute' and actual 5 minutes have never met." },
+            { "kind": "roast", "text": "'Main kuch bhi kha lungi'… and then says no to every single option. Classic. 🙄" },
+            { "kind": "roast", "text": "You type 'hahaha' with a completely straight face. Don't lie." },
+            { "kind": "roast", "text": "Smart ho, cute ho, aur kabhi kabhi unnecessarily dramatic bhi. Perfect combination. 😭" },
+            { "kind": "roast", "text": "'Kuch nahi hua' bolke 20 minute ki story. And I listen to all of it. 😌" },
+            { "kind": "roast", "text": "Alarm lagati ho sirf snooze dabane ki practice ke liye." },
+            { "kind": "roast", "text": "Forty selfies, one post, two hours of thinking. Very efficient. 📸" },
+            { "kind": "roast", "text": "Overthinking agar Olympic sport hota, gold pakka tha. 🥇" },
+            { "kind": "roast", "text": "You say 'I'm fine' in five different tones, and each one means something else. 🫠" },
+            { "kind": "roast", "text": "Group chat mein sabse late reply, phir bhi sabse zyada opinions. 😂" },
+            { "kind": "flirty", "text": "Fair warning: smiling at your phone right now looks a little suspicious. 😏" },
+            { "kind": "flirty", "text": "Not saying you're cute. The jar is saying it. I'm just the delivery guy." },
+            { "kind": "flirty", "text": "If this jar could blush, it would. You have that effect. 🙈" },
+            { "kind": "flirty", "text": "Some notes are just excuses to make you smile. This is one of them." },
+            { "kind": "flirty", "text": "Mood swings, music taste, chaos, sab kuch. Still a 10/10 package. 📦" },
+            { "kind": "cheer", "text": "Reminder: You're doing better than you think. Don't forget that." },
+            { "kind": "cheer", "text": "You deserve all the good things. Aur haan, thoda less overthinking bhi." },
+            { "kind": "cheer", "text": "Bad days don't get to decide who you are. You do. 💪" },
+            { "kind": "cheer", "text": "Drink some water, take a deep breath. Tum sab handle kar logi." },
+            { "kind": "cheer", "text": "Proud of you. For the big things, and the tiny ones nobody notices." },
+            { "kind": "cheer", "text": "Whatever's stressing you right now, it's smaller than it looks. Promise." },
+            { "kind": "cheer", "text": "Go easy on yourself today. You're allowed to be a work in progress. 🌱" }
         ]
     },
     "sky": {
-        "eyebrow": "03 · Your sky",
-        "title": "Make your own constellation. You get to name it.",
-        "body": "Astronomers wait years to discover something new up there. You just have to tap.",
-        "tapHint": "Tap the sky to add a star",
+        "eyebrow": "02 · A little something",
+        "title": "Draw your own constellation.",
+        "body": "Tap the sky to light up stars. Each new star joins the last one. Give it a name, make a wish, and keep it.",
+        "tapHint": "Tap the sky to light a star",
         "limits": "At least {min} stars, at most {max}.",
         "addRandom": "Add a random star",
         "undo": "Undo",
         "clear": "Clear all",
         "starCount": "Stars: {count}",
-        "nameLabel": "What will you call it?",
+        "reactions": [
+            "Ooh, nice one ✨",
+            "That one's bright.",
+            "Good placement, honestly.",
+            "The sky approves.",
+            "Okay, artist. 🎨",
+            "Bas, ab yeh famous hoga.",
+            "Pretty. Like someone I know.",
+            "Keep going…",
+            "NASA is taking notes."
+        ],
+        "nameLabel": "Give it a name",
         "namePlaceholder": "e.g. 'Midnight Chai'",
-        "save": "Download as wallpaper",
+        "wish": "Make a wish",
+        "wished": "Wish made. I won't ask what it was. 🤫",
+        "save": "Save your little creation",
         "saving": "Making it…",
-        "saved": "Done. Put it on your lock screen. Every time you check your phone, there's a little sky that you made.",
+        "saved": "Saved. A little piece of sky, made by you. 💫",
         "needMore": "A few more stars first. Right now it looks more like a typo than a constellation.",
-        "failed": "Couldn't make the wallpaper. Try once more?",
+        "failed": "Couldn't make the image. Try once more?",
+        "artTitle": "A Little Something",
         "credit": "discovered by {name}",
         "defaultName": "An unnamed constellation"
     },
     "gift": {
-        "eyebrow": "04 · A small gift",
+        "eyebrow": "03 · A small gift",
         "title": "I got you something. Kind of.",
         "steps": [
             {
@@ -130,63 +161,69 @@
                 "action": "Untie the ribbon"
             },
             {
-                "prompt": "Okay, the lid. Please don't expect too much.",
+                "prompt": "Okay, the lid. Dil thaam ke.",
                 "action": "Open it"
             }
         ],
         "reveal": {
-            "title": "Yes, it's empty.",
+            "title": "Nothing in this box was big enough.",
             "lines": [
-                "The best part of this website was never going to fit in a box.",
-                "It's you. The one reading this right now.",
-                "Everything else is just the nothing around it."
+                "Nothing fits how special you are, so I didn't even try.",
+                "Got you flowers instead. 🌷",
+                "They don't need water and they never wilt. They just keep looking good. Sound familiar?"
             ]
         },
         "rewrap": "Wrap it up again"
     },
     "note": {
-        "eyebrow": "05 · A small note",
-        "greeting": "Hey.",
+        "eyebrow": "04 · A small note",
+        "greeting": "Hey you,",
         "lines": [
-            "I wanted to say thank you, and a simple message felt too small. So I built a website instead. I know. Normal people don't do this.",
-            "I'm not great at saying these things in person, so I'll keep this short too.",
-            "You make my days better without even trying. You probably don't notice it, but I do.",
-            "I don't need you to say anything back. I just wanted you to have a small corner of the internet that's only yours.",
-            "If this made you smile even a little, it was worth it. And if it didn't, read it again. I'll wait."
-        ]
+            "Okay, I'm honestly not very good at saying things like this, so I'll keep it short. (I'll try.)",
+            "This whole website was just my way of saying thank you. A normal message felt too small, so… yeh sab ban gaya.",
+            "Thank you for the random conversations, for putting up with my bakwaas, and for being someone I can talk to about literally anything.",
+            "You make things lighter without even trying. Shayad tumhe pata bhi nahi chalta, but I notice it every time.",
+            "And just so you know, you're a lot more special than you give yourself credit for. No jokes in this line.",
+            "Bas. Itna hi. If you're smiling right now, mission successful. 😌"
+        ],
+        "signoff": "Yours, {name} ❤️"
     },
     "ceremony": {
-        "eyebrow": "06 · Making it official",
-        "title": "Time for your certificate.",
-        "body": "No test, no questions. Just press and hold the seal until it's stamped. A little patience, a little drama.",
-        "hold": "Press and hold",
-        "holding": "Almost there…",
-        "done": "Sealed. It's official now.",
+        "eyebrow": "05 · Making it official",
+        "title": "One last thing: your certificate.",
+        "body": "No quiz, no questions. Just press and hold the seal, and watch your achievements unlock.",
+        "hold": "Press & hold",
+        "holding": "Keep holding…",
+        "done": "Sealed. It's official now. 🏆",
+        "unlocked": "Achievement unlocked",
         "issuing": "Getting your certificate number…",
         "issueFailed": "Couldn't get your certificate number. Check your internet and try again.",
         "retry": "Try again"
     },
+    "achievements": {
+        "jar": "Notes opened from the jar: {count} 💌",
+        "jarNone": "Left the jar untouched. Mysterious.",
+        "sky": "Discovered a constellation: “{sky}” ✨",
+        "skyNone": "Kept the sky clean. Minimalist.",
+        "gift": "Grew a bouquet out of an empty box 🌷",
+        "giftNone": "Didn't open the gift. Suspense queen.",
+        "final": "Best Friend, officially 🏆"
+    },
     "certificate": {
         "smallTitle": "Certificate of",
         "largeTitle": "Best Friendship",
-        "tagline": "Premium edition. No expiry date. No returns.",
+        "tagline": "Valid forever. Non-transferable. No returns accepted.",
         "presented": "This is to certify that",
-        "body": "made it all the way through Something Nothing, accepted every compliment without arguing (mostly), and stayed just as wonderful as before.",
-        "findingsTitle": "Official findings",
-        "findings": {
-            "jar": "Took {compliments} compliments and survived {roasts} roasts.",
-            "jarRoasty": "Asked for {roasts} roasts and only {compliments} compliments. Brave.",
-            "jarNone": "Never opened the jar. Clearly already knew all of it.",
-            "sky": "Discovered a constellation: “{sky}”.",
-            "skyNone": "Left the sky empty. Mysterious. Respect.",
-            "mood": "Mood on the day: {mood}.",
-            "gift": "Opened an empty box and wasn't even upset.",
-            "giftNone": "Hasn't opened the gift yet. Likes a bit of suspense."
-        },
-        "privileges": "Comes with: first claim on the last samosa, final say on the playlist, and a lifetime right to say “I told you so”.",
+        "certifiedAs": "is officially certified as:",
+        "titles": [
+            "Chief Mood Lifter",
+            "Certified Drama Consultant (unpaid)",
+            "A Person Worth Keeping Around"
+        ],
+        "achievementsTitle": "Unlocked along the way",
         "dateLabel": "Issued on",
-        "issuerLabel": "Issued by",
         "idLabel": "Certificate no.",
+        "signoff": "Yours, {name} ❤️",
         "seal": "SOMETHING NOTHING · OFFICIAL · BEST FRIEND · ",
         "previewLabel": "Your certificate",
         "download": "Download PDF",
@@ -195,22 +232,26 @@
         "printNote": "A4, landscape. Print it and frame it, or just keep it on your phone."
     },
     "afterparty": {
-        "eyebrow": "07 · Afterparty",
-        "title": "Anything you want to say?",
-        "invite": "If you feel like it, leave a voice note. A review, a complaint, a simple 'hi', or a list of everything wrong with this website. Anything works. It's completely optional.",
-        "privacy": "Only the person who made this website can hear it. It stays private, is never shared with anyone, and deletes itself after {days} days. Recording starts only when you press the button, and nothing is sent until you press 'Send'.",
-        "notConfigured": "Sending isn't set up yet, so nothing leaves your device. You can still record and listen; it's gone when you leave the page.",
-        "configFailed": "Sending isn't working right now. You can still record and listen; it's gone when you leave the page.",
+        "eyebrow": "06 · Your turn",
+        "title": "Now you say something.",
+        "invite": "Leave me a voice note if you feel like it. A review, a complaint, a 'hi', or a list of everything wrong with this website. Sab chalega. 😄",
+        "reminder": "One tiny reminder: microphone unmute hai na? 😂 Otherwise we'll get a beautiful recording of absolute silence.",
+        "privateNote": "Just a little private corner for whatever you want to say. 💗",
+        "notConfigured": "Voice notes can't be sent right now, but you can still record and listen back.",
+        "configFailed": "Voice notes can't be sent right now, but you can still record and listen back.",
         "limit": "Up to {minutes} minutes.",
         "start": "Start recording",
-        "requesting": "Waiting for microphone permission…",
+        "requesting": "Waiting for the microphone…",
         "recording": "Recording",
-        "stop": "Stop",
+        "paused": "Paused",
+        "pause": "Pause",
+        "resume": "Resume",
+        "stop": "Done",
         "cancel": "Cancel",
         "autoStopped": "That's the time limit, so the recording stopped there.",
         "previewLabel": "Your voice note",
-        "rerecord": "Delete and record again",
-        "send": "Send",
+        "rerecord": "Delete & record again",
+        "send": "Send it",
         "confirmTitle": "Send this voice note?",
         "confirm": "Yes, send it",
         "notYet": "Not yet",
@@ -219,20 +260,38 @@
         "tooLarge": "That recording is a bit too big. Try a shorter one?",
         "retry": "Try again",
         "denied": "The microphone is blocked for this site, so nothing was recorded. You can allow it in your browser settings, or just skip this.",
-        "unsupported": "This browser can't record audio here. That's fine, you can skip this.",
-        "micError": "The microphone didn't start. Is it connected? Or just skip this.",
-        "skip": "Not now",
-        "sent": "Got it. Thank you. I'll probably listen to it more times than I'd admit.",
-        "skipped": "That's fine. Being quiet is allowed at the afterparty too."
+        "unsupported": "This browser can't record audio here. That's fine, you can write something instead.",
+        "micError": "The microphone didn't start. Is it connected? Or just write something instead.",
+        "skip": "Skip for now",
+        "sent": "Got it. Thank you. 💗 I'll probably listen to it more times than I'd admit.",
+        "skipped": "That's fine. Being quiet is allowed here too.",
+        "writing": {
+            "title": "Or write something",
+            "label": "Your message",
+            "placeholder": "Anything at all. Even just 'hi'.",
+            "send": "Send message",
+            "sending": "Sending…",
+            "sent": "Message received. 💌 Thank you.",
+            "failed": "That didn't go through. Your words are still here, try again?",
+            "another": "Write another"
+        }
     },
     "ending": {
         "eyebrow": "The end. Sort of.",
         "title": "Something Nothing.",
         "lines": [
             "At the start, there was nothing here.",
-            "Now there's a mood, a jar, a sky with a name you chose, and a certificate worth framing.",
+            "Now there's a jar of notes, a sky you named, a bouquet, and a certificate worth framing.",
             "So I guess it turned into something after all. It usually does, with you."
         ],
-        "again": "Start from the top"
+        "again": "Start from the top",
+        "hello": {
+            "prompt": "Liked this little corner? Tap here whenever you visit again. 💗",
+            "button": "Say hi 👋",
+            "sending": "Saying hi…",
+            "done": "Hi received! 💗 Come back anytime.",
+            "already": "You already said hi recently. I got it, promise. 💗",
+            "failed": "Hmm, that didn't reach me. Try again?"
+        }
     }
 }

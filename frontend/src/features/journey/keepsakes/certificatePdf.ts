@@ -16,7 +16,7 @@ export async function buildCertificatePdf(model: CertificateModel): Promise<Blob
     const image = await renderCertificateImage(model);
     const pdf = await PDFDocument.create();
     pdf.setTitle(`${model.smallTitle} ${model.largeTitle}: ${model.name}`);
-    pdf.setAuthor(model.issuer);
+    pdf.setAuthor(model.signoff);
     pdf.setCreator('Something Nothing');
     pdf.setProducer('Something Nothing');
 

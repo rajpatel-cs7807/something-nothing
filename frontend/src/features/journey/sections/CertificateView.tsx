@@ -58,7 +58,7 @@ export function CertificateView({ certificate }: { certificate: Certificate }) {
                 width={Math.round(CERT_WIDTH * PREVIEW_SCALE)}
                 height={Math.round(CERT_HEIGHT * PREVIEW_SCALE)}
                 role="img"
-                aria-label={`${copy.previewLabel}: ${model.smallTitle} ${model.largeTitle}, ${model.name}. ${model.findings.join(' ')}`}
+                aria-label={`${copy.previewLabel}: ${model.smallTitle} ${model.largeTitle}, ${model.name}. ${model.titles.join(', ')}. ${model.achievements.join(' ')}`}
                 className="block h-auto w-full shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]"
             />
             <figcaption className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

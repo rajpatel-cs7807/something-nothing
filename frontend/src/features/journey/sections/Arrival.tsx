@@ -3,17 +3,17 @@ import { m } from 'motion/react';
 import { useContent } from '../../../content/ContentProvider';
 import { fillTemplate } from '../../../lib/text';
 
-/** The opening screen: her name, very large, while the dust gathers behind it. */
+/**
+ * The opening screen: her name, very large. Scrolling the first little bit
+ * gathers the dust behind it into the glowing orb; the extra height below the
+ * text is that moment, before the camera moves on.
+ */
 export function Arrival() {
     const { arrival, meta } = useContent();
 
     return (
-        <section
-            id="arrival"
-            aria-labelledby="arrival-title"
-            className="relative flex min-h-[140svh] flex-col"
-        >
-            <div className="sticky top-0 flex min-h-svh flex-col justify-end px-6 pt-28 pb-[12svh] sm:px-10">
+        <section id="arrival" aria-labelledby="arrival-title" className="relative min-h-[135svh]">
+            <div className="flex min-h-svh flex-col justify-end px-6 pt-24 pb-[10svh] sm:px-10">
                 <div className="mx-auto w-full max-w-7xl">
                     <m.p
                         className="eyebrow"
@@ -33,7 +33,7 @@ export function Arrival() {
                             {fillTemplate(arrival.title, { name: meta.recipientName })}
                         </m.span>
                     </h1>
-                    <div className="mt-8 grid gap-1 font-serif text-xl text-mist italic sm:text-2xl">
+                    <div className="mt-6 grid gap-1 font-serif text-[clamp(1.15rem,0.9rem+1vw,1.6rem)] text-mist italic">
                         {arrival.lines.map((line, i) => (
                             <m.p
                                 key={line}
@@ -46,7 +46,7 @@ export function Arrival() {
                         ))}
                     </div>
                     <m.p
-                        className="mt-12 flex items-center gap-4 text-sm font-semibold text-cream"
+                        className="mt-[clamp(1.5rem,6svh,3rem)] flex items-center gap-4 text-sm font-semibold text-cream"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 1, delay: 2.2 }}

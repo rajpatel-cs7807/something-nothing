@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { MOOD_IDS, SECTION_IDS } from '../../content/ids';
+import { SECTION_IDS, THEME_IDS } from '../../content/ids';
 import { getJson, postJson, putJson } from '../../lib/api';
 
 /**
@@ -17,9 +17,8 @@ const starSchema = z.object({ x: z.number().min(0).max(1), y: z.number().min(0).
 
 const stateSchema = z.object({
     visited: z.array(z.enum(SECTION_IDS)).catch([]),
-    mood: z.union([z.enum(MOOD_IDS), z.literal('')]).catch(''),
-    compliments: z.number().int().min(0).max(9999).catch(0),
-    roasts: z.number().int().min(0).max(9999).catch(0),
+    theme: z.union([z.enum(THEME_IDS), z.literal('')]).catch(''),
+    notes: z.number().int().min(0).max(9999).catch(0),
     sky: z
         .object({ name: z.string().max(MAX_SKY_NAME), stars: z.array(starSchema).max(MAX_STARS) })
         .nullable()
@@ -39,9 +38,8 @@ export interface Certificate {
 
 export const EMPTY_STATE: JourneyState = {
     visited: [],
-    mood: '',
-    compliments: 0,
-    roasts: 0,
+    theme: '',
+    notes: 0,
     sky: null,
     giftOpened: false,
     sealed: false,
@@ -116,9 +114,9 @@ export function mergeStates(server: JourneyState, local: JourneyState | null): J
         visited: SECTION_IDS.filter(
             (id) => server.visited.includes(id) || local.visited.includes(id),
         ),
-        mood: server.mood || local.mood,
-        compliments: Math.max(server.compliments, local.compliments),
-        roasts: Math.max(server.roasts, local.roasts),
+        // This device's pick wins: it is the one she is looking at.
+        theme: local.theme || server.theme,
+        notes: Math.max(server.notes, local.notes),
         sky: server.sky ?? local.sky,
         giftOpened: server.giftOpened || local.giftOpened,
         sealed: server.sealed || local.sealed,

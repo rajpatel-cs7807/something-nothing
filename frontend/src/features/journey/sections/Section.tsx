@@ -8,7 +8,9 @@ import { cx } from '../../../lib/cx';
  * One stop on the journey.
  *
  * - `stage` sections leave the right side (or, on phones, the top) to the 3D
- *   object; on wide screens the text stays pinned while the camera arrives.
+ *   object. They are at least one screen tall and centre their content, with
+ *   spacing that shrinks on short screens so the content fits in one view.
+ *   Nothing is pinned: the page always scrolls exactly as far as she scrolls.
  * - `flow` sections are for reading: they simply scroll.
  */
 export function Section({
@@ -27,7 +29,7 @@ export function Section({
             <section
                 id={id}
                 aria-labelledby={`${id}-title`}
-                className={cx('relative py-[20svh]', className)}
+                className={cx('relative py-[clamp(4rem,14svh,9rem)]', className)}
             >
                 <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">{children}</div>
             </section>
@@ -39,23 +41,21 @@ export function Section({
             id={id}
             aria-labelledby={`${id}-title`}
             className={cx(
-                'relative flex min-h-[150svh] items-end lg:block lg:min-h-[170svh]',
+                'relative flex min-h-svh items-end pt-[46svh] pb-[8svh] lg:items-center lg:py-[clamp(3.5rem,10svh,7rem)]',
                 className,
             )}
         >
-            <div className="w-full pb-[10svh] lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:items-center lg:pb-0">
-                <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-                    {/* On phones the text sits on a dark band so the scene behind can't hurt legibility. */}
-                    <div className="max-w-xl max-lg:-mx-6 max-lg:bg-night/80 max-lg:px-6 max-lg:py-8 lg:max-w-[min(36rem,44vw)]">
-                        {children}
-                    </div>
+            <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
+                {/* On phones the text sits on a soft band so the scene behind can't hurt legibility. */}
+                <div className="max-w-xl max-lg:-mx-6 max-lg:bg-night/80 max-lg:px-6 max-lg:py-7 max-lg:backdrop-blur-sm lg:max-w-[min(34rem,42vw)]">
+                    {children}
                 </div>
             </div>
         </section>
     );
 }
 
-/** Section label, e.g. "02 · Taareef ka dabba". */
+/** Section label, e.g. "01 · The jar". */
 export function Eyebrow({ children }: { children: ReactNode }) {
     return <p className="eyebrow">{children}</p>;
 }
@@ -75,7 +75,7 @@ export function Title({
         <h2
             id={id}
             className={cx(
-                'mt-5',
+                'mt-4',
                 size === 'hero' && 'text-hero',
                 size === 'display' && 'text-display',
                 size === 'title' && 'text-title',
@@ -89,7 +89,7 @@ export function Title({
                             className="inline-block"
                             initial={{ y: '105%' }}
                             whileInView={{ y: 0 }}
-                            viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+                            viewport={{ once: true, amount: 0.6 }}
                             transition={{
                                 duration: 0.8,
                                 delay: i * 0.06,
@@ -121,7 +121,7 @@ export function FadeIn({
             className={className}
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
         >
             {children}

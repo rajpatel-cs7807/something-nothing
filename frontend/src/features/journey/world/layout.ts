@@ -28,8 +28,7 @@ const offset = (base: Vec3, [x, y, z]: Vec3): Vec3 => [base[0] + x, base[1] + y,
 
 /** One camera shot per section; the camera eases between them as she scrolls. */
 export const SHOTS: Record<SectionId, Shot> = {
-    arrival: { position: [0, 0.4, 11], target: STATIONS.orb, frame: 0 },
-    mood: { position: [0, 0.3, 6], target: STATIONS.orb, frame: 1 },
+    arrival: { position: [0, 0.3, 7.5], target: STATIONS.orb, frame: 1 },
     jar: {
         position: offset(STATIONS.jar, [0, 1.6, 6.5]),
         target: offset(STATIONS.jar, [0, 0.9, 0]),
@@ -37,8 +36,8 @@ export const SHOTS: Record<SectionId, Shot> = {
     },
     sky: { position: offset(STATIONS.sky, [0, 0, 19.5]), target: STATIONS.sky, frame: 1 },
     gift: {
-        position: offset(STATIONS.gift, [0, 2.6, 10]),
-        target: offset(STATIONS.gift, [0, 1.5, 0]),
+        position: offset(STATIONS.gift, [0, 3, 10.5]),
+        target: offset(STATIONS.gift, [0, 1.9, 0]),
         frame: 1,
     },
     // Reading time: the camera drifts up into empty sky, so nothing sits behind the letter.
