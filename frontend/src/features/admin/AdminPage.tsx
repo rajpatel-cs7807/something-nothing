@@ -7,6 +7,7 @@ import { useFocusOn } from '../../lib/useFocusOn';
 import { Button } from '../../ui/Button';
 import { Container } from '../../ui/Container';
 import { parseRetryAfter } from '../auth/session';
+import { ActivityPanel } from './ActivityPanel';
 import { audioUrl, parseOverview, type AdminOverview, type AdminVoiceNote } from './adminApi';
 import { JourneyPanel } from './JourneyPanel';
 import { MessagesPanel } from './MessagesPanel';
@@ -30,7 +31,7 @@ const formatSize = (bytes: number) =>
 
 /**
  * The owner's page: sign in with the separate owner account, then listen to and
- * delete voice notes.
+ * delete voice notes, follow her activity, and read her messages and progress.
  *
  * - Nothing on the visitor's side links here, and the visitor's session can't use it:
  *   the API requires the OWNER role.
@@ -254,6 +255,7 @@ function VoiceNotes({ onSignedOut }: { onSignedOut: () => void }) {
                 </>
             )}
 
+            <ActivityPanel />
             <MessagesPanel />
             <JourneyPanel />
         </div>

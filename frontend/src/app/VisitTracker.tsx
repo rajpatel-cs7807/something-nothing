@@ -9,8 +9,8 @@ const PING_MS = 2 * 60 * 1000;
 const AWAY_MIN_MS = 15 * 1000;
 
 const PAGES: Record<string, string> = {
-    '/welcome': 'Welcome screens',
-    '/journey': 'The journey',
+    '/welcome': 'the welcome screens',
+    '/journey': 'the journey',
 };
 
 /**
