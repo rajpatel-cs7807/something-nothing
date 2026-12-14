@@ -83,7 +83,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
 
     const makeWish = useCallback(() => {
         setWishes((n) => n + 1);
-        track('star-caught');
+        track('sky-wish');
     }, []);
     const missStar = useCallback(() => {
         setMisses((n) => n + 1);

@@ -93,6 +93,7 @@ export function SkySection() {
                 THEMES[themeId].art,
             );
             downloadBlob(blob, FILE_NAME);
+            track('sky-named', `"${name.trim() || copy.defaultName}" with ${stars.length} stars`);
             track('keepsake', 'saved her constellation picture');
             setPreview(URL.createObjectURL(blob));
             setSaving('saved');

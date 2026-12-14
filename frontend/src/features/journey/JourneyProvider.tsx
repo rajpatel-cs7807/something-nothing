@@ -94,9 +94,11 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
 /** The milestones worth a line in the owner's activity log. */
 function logChanges(previous: JourneyState, next: JourneyState) {
     if (next.theme && next.theme !== previous.theme) track('theme', next.theme);
-    if (next.sky && next.sky !== previous.sky) {
-        track('sky-named', `"${next.sky.name}" with ${next.sky.stars.length} stars`);
-    }
+    // Stars one by one; the sky's name is logged when she saves it (typing would log each key).
+    const before = previous.sky?.stars.length ?? 0;
+    const after = next.sky?.stars.length ?? 0;
+    if (after > before) track('star-caught', `${after} in her sky`);
+    if (after < before) track('star-removed', after === 0 ? 'cleared the sky' : `${after} left`);
     if (next.sealed && !previous.sealed) track('sealed');
 }
 
