@@ -1,16 +1,17 @@
 # The whole site, production-like, on one machine:
 #
-#   cp .env.example .env      # then fill in the hashes (single-quoted, see .env.example)
+#   cp .env.example .env      # then fill in the hashes (single-quoted) and DB_PASSWORD
 #   docker compose up --build -d
 #   open http://localhost:8080
 #
-# Two containers:
+# Three containers:
 #   frontend  nginx with the built app; the only one reachable from outside. It proxies
 #             /api to the backend, so the browser sees a single origin.
 #   backend   Spring Boot API; reachable only on the internal network.
+#   db        PostgreSQL for her journey (progress and certificate number); internal only.
 #
-# There is no database: progress lives in the visitor's browser, sessions in the backend's
-# memory, and voice notes in a volume or a private bucket (see docs/DECISIONS.md, ADR-018).
+# Sessions live in the backend's memory and voice notes in a volume or a private ImageKit
+# folder (see docs/DECISIONS.md, ADR-018 and ADR-020).
 #
 # Over the internet, put an HTTPS proxy (Caddy, a tunnel, the host's load balancer) in
 # front of the frontend port and keep COOKIE_SECURE=true.
@@ -31,8 +32,14 @@ services:
             # (it takes priority); otherwise to the volume below, never to a host path set
             # in .env for local development.
             VOICE_NOTES_DIR: /data/voice-notes
+            # The db service below; the password comes from .env.
+            DB_URL: jdbc:postgresql://db:5432/something_nothing
+            DB_USERNAME: something_nothing
         volumes:
             - voice-notes:/data/voice-notes
+        depends_on:
+            db:
+                condition: service_healthy
         # Not published: only the frontend container can reach it.
         expose:
             - "8080"
@@ -53,6 +60,24 @@ services:
             - /tmp
         cap_drop: [ALL]
         security_opt: [no-new-privileges:true]
+        restart: unless-stopped
+
+    db:
+        image: postgres:17-alpine
+        environment:
+            POSTGRES_DB: something_nothing
+            POSTGRES_USER: something_nothing
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+        volumes:
+            - db-data:/var/lib/postgresql/data
+        # Not published: only the backend talks to it.
+        expose:
+            - "5432"
+        healthcheck:
+            test: [CMD-SHELL, pg_isready -U something_nothing -d something_nothing]
+            interval: 10s
+            timeout: 5s
+            retries: 5
         restart: unless-stopped
 
     frontend:
@@ -86,3 +111,4 @@ services:
 
 volumes:
     voice-notes:
+    db-data:
