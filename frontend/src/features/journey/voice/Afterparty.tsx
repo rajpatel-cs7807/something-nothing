@@ -120,6 +120,7 @@ export function Afterparty() {
 
             <div className="relative mt-16 max-w-xl rounded-[1.75rem] border border-cream/15 bg-dusk/80 p-[clamp(1.25rem,3vw,2rem)] backdrop-blur">
                 <Kitty
+                    spot="voice"
                     mood={outcome === 'sent' ? 'happy' : live ? 'idle' : 'wave'}
                     className="absolute -top-14 right-6 size-20"
                 />

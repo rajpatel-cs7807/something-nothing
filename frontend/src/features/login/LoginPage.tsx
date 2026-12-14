@@ -148,6 +148,7 @@ export function LoginPage() {
 
             <section aria-label={copy.door.title} className="relative">
                 <Kitty
+                    spot="login"
                     mood={kitty}
                     fur="grey"
                     className="absolute -top-[clamp(3.8rem,9svh,5.2rem)] right-8 z-10 size-[clamp(5rem,12svh,7rem)]"

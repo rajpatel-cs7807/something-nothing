@@ -1,4 +1,5 @@
 import { cx } from '../lib/cx';
+import { characterArt } from './characterArt';
 
 export type KittyMood = 'idle' | 'happy' | 'laugh' | 'shy' | 'sad' | 'wave';
 
@@ -18,12 +19,32 @@ const BLUSH = '#ff8fa8';
 export function Kitty({
     mood = 'idle',
     fur = 'cream',
+    spot,
     className,
 }: {
     mood?: KittyMood;
     fur?: keyof typeof FUR;
+    /** Where it sits, so a picture in `assets/characters` can take its place. */
+    spot?: 'login' | 'disclaimer' | 'jar' | 'voice' | 'ending';
     className?: string;
 }) {
+    const art = characterArt(spot, mood);
+    if (art) {
+        return (
+            <img
+                src={art}
+                alt=""
+                aria-hidden
+                draggable={false}
+                className={cx(
+                    'object-contain drop-shadow-[0_6px_10px_rgb(0_0_0/0.25)]',
+                    mood === 'laugh' && 'motion-safe:animate-[wiggle_0.5s_ease-in-out_3]',
+                    className,
+                )}
+            />
+        );
+    }
+
     const colors = FUR[fur];
     const closedEyes = mood === 'happy' || mood === 'laugh' || mood === 'wave';
 

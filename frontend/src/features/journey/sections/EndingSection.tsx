@@ -90,7 +90,7 @@ function SayHi() {
     const happy = state === 'done' || state === 'already';
     return (
         <div className="relative mt-10 flex items-center gap-5 rounded-[1.75rem] border border-cream/15 bg-dusk/80 p-5 backdrop-blur">
-            <Kitty mood={happy ? 'happy' : 'wave'} className="size-20 shrink-0" />
+            <Kitty spot="ending" mood={happy ? 'happy' : 'wave'} className="size-20 shrink-0" />
             <div className="min-w-0" aria-live="polite">
                 {happy ? (
                     <p className="font-hand text-2xl leading-snug">

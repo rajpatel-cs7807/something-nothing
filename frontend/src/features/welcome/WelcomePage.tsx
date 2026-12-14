@@ -50,6 +50,7 @@ export function WelcomePage() {
                         className="relative w-full max-w-lg"
                     >
                         <Kitty
+                            spot="disclaimer"
                             mood="shy"
                             className="absolute -top-[clamp(3.5rem,9svh,5.5rem)] right-6 size-[clamp(5.5rem,14svh,8rem)] rotate-6 motion-safe:animate-[float_4s_ease-in-out_infinite]"
                         />

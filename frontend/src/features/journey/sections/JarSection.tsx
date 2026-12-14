@@ -100,7 +100,11 @@ function UnfoldingNote({ text, kind, tilt }: { text: string; kind: NoteKind; til
                 transition={{ delay: 1.15, type: 'spring', stiffness: 260, damping: 14 }}
                 className="absolute -right-4 -bottom-6 sm:-right-10"
             >
-                <Kitty mood={REACTION[kind]} className="size-[clamp(4rem,10svh,5.5rem)]" />
+                <Kitty
+                    spot="jar"
+                    mood={REACTION[kind]}
+                    className="size-[clamp(4rem,10svh,5.5rem)]"
+                />
             </m.div>
         </m.figure>
     );
