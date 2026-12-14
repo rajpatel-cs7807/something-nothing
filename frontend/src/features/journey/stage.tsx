@@ -35,6 +35,9 @@ interface StageValue {
     /** Increments on every wish, so the sky can replay its shooting star. */
     wishes: number;
     makeWish: () => void;
+    /** Increments on every tap that misses a shooting star, for a playful reaction. */
+    misses: number;
+    missStar: () => void;
 
     giftPhase: GiftPhase;
     /** Moves the gift on by one step: shake, untie, open. */
@@ -56,6 +59,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
     const [jarPull, setJarPull] = useState<JarPull | null>(null);
     const deck = useRef<Deck | null>(null);
     const [wishes, setWishes] = useState(0);
+    const [misses, setMisses] = useState(0);
 
     const [giftPhase, setGiftPhase] = useState<GiftPhase>(() =>
         state.giftOpened ? 'open' : 'closed',
@@ -72,6 +76,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
     }, [jar, update]);
 
     const makeWish = useCallback(() => setWishes((n) => n + 1), []);
+    const missStar = useCallback(() => setMisses((n) => n + 1), []);
 
     const advanceGift = useCallback(() => {
         const next = GIFT_PHASES[GIFT_PHASES.indexOf(giftPhase) + 1];
@@ -89,13 +94,26 @@ export function StageProvider({ children }: { children: ReactNode }) {
             pullFromJar,
             wishes,
             makeWish,
+            misses,
+            missStar,
             giftPhase,
             advanceGift,
             rewrapGift,
             shakes,
             sealPress,
         }),
-        [jarPull, pullFromJar, wishes, makeWish, giftPhase, advanceGift, rewrapGift, shakes],
+        [
+            jarPull,
+            pullFromJar,
+            wishes,
+            makeWish,
+            misses,
+            missStar,
+            giftPhase,
+            advanceGift,
+            rewrapGift,
+            shakes,
+        ],
     );
 
     return <StageContext.Provider value={value}>{children}</StageContext.Provider>;

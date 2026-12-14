@@ -68,15 +68,19 @@
             "Right now there's nothing here. Really, nothing.",
             "But scroll slowly, and let's see what it turns into."
         ],
-        "scrollHint": "Scroll down. Aaram se."
+        "scrollHint": "Scroll down. Aaram se.",
+        "marquee": ["Something", "Nothing", "A little chaos", "A lot of care", "Made only for you", "Scroll slowly", "Aaram se", "No refunds"]
     },
     "jar": {
-        "eyebrow": "01 · The jar",
+        "eyebrow": "02 · The jar",
         "title": "A jar full of little notes.",
         "body": "Sweet ones, funny ones, a few roasts. You never know which one comes out. Tap the jar.",
         "pull": "Pick a note",
         "again": "Another one",
         "counter": "Notes opened: {count}",
+        "waiting": "Go on, pick one. I'm not peeking. 👀",
+        "pile": "Opened so far (tap one to read it again)",
+        "kinds": { "sweet": "Sweet 💌", "roast": "Roast 🔥", "flirty": "A bit flirty 😏", "cheer": "Cheer up 💪" },
         "notes": [
             { "kind": "sweet", "text": "If you ever doubt yourself, come here. This jar knows better. 💗" },
             { "kind": "sweet", "text": "You're the person I want to tell first when something good happens to me." },
@@ -115,15 +119,15 @@
         ]
     },
     "sky": {
-        "eyebrow": "02 · A little something",
-        "title": "Draw your own constellation.",
-        "body": "Tap the sky to light up stars. Each new star joins the last one. Give it a name, make a wish, and keep it.",
-        "tapHint": "Tap the sky to light a star",
-        "limits": "At least {min} stars, at most {max}.",
-        "addRandom": "Add a random star",
+        "eyebrow": "03 · A little something",
+        "title": "Catch a falling star.",
+        "body": "Shooting stars keep passing by. Tap one to catch it. Every star you catch says a little something about you. Catch a few, name your constellation, make a wish, and keep it.",
+        "tapHint": "Tap a shooting star to catch it",
+        "limits": "Catch at least {min}, at most {max}.",
+        "addRandom": "Catch one for me",
         "undo": "Undo",
         "clear": "Clear all",
-        "starCount": "Stars: {count}",
+        "starCount": "Caught: {count}",
         "reactions": [
             "Ooh, nice one ✨",
             "That one's bright.",
@@ -135,6 +139,27 @@
             "Keep going…",
             "NASA is taking notes."
         ],
+        "missed": [
+            "Missed! It was shy. 😅",
+            "Arre, so close.",
+            "That one got away. Next one's yours.",
+            "Slippery little thing."
+        ],
+        "traitsTitle": "What the stars said about you",
+        "traits": [
+            "Kind",
+            "Funny",
+            "A little dramatic",
+            "Thoughtful",
+            "Stubborn (the cute kind)",
+            "Brave",
+            "Good listener",
+            "Chaos expert",
+            "Warm",
+            "Honest",
+            "Strong",
+            "Rare"
+        ],
         "nameLabel": "Give it a name",
         "namePlaceholder": "e.g. 'Midnight Chai'",
         "wish": "Make a wish",
@@ -142,14 +167,14 @@
         "save": "Save your little creation",
         "saving": "Making it…",
         "saved": "Saved. A little piece of sky, made by you. 💫",
-        "needMore": "A few more stars first. Right now it looks more like a typo than a constellation.",
+        "needMore": "Catch a few more first. Right now it looks more like a typo than a constellation.",
         "failed": "Couldn't make the image. Try once more?",
         "artTitle": "A Little Something",
         "credit": "discovered by {name}",
         "defaultName": "An unnamed constellation"
     },
     "gift": {
-        "eyebrow": "03 · A small gift",
+        "eyebrow": "04 · A small gift",
         "title": "I got you something. Kind of.",
         "steps": [
             {
@@ -176,7 +201,7 @@
         "rewrap": "Wrap it up again"
     },
     "note": {
-        "eyebrow": "04 · A small note",
+        "eyebrow": "05 · A small note",
         "greeting": "Hey you,",
         "lines": [
             "Okay, I'm honestly not very good at saying things like this, so I'll keep it short. (I'll try.)",
@@ -189,7 +214,7 @@
         "signoff": "Yours, {name} ❤️"
     },
     "ceremony": {
-        "eyebrow": "05 · Making it official",
+        "eyebrow": "06 · Making it official",
         "title": "One last thing: your certificate.",
         "body": "No quiz, no questions. Just press and hold the seal, and watch your achievements unlock.",
         "hold": "Press & hold",
@@ -232,7 +257,7 @@
         "printNote": "A4, landscape. Print it and frame it, or just keep it on your phone."
     },
     "afterparty": {
-        "eyebrow": "06 · Your turn",
+        "eyebrow": "07 · Your turn",
         "title": "Now you say something.",
         "invite": "Leave me a voice note if you feel like it. A review, a complaint, a 'hi', or a list of everything wrong with this website. Sab chalega. 😄",
         "reminder": "One tiny reminder: microphone unmute hai na? 😂 Otherwise we'll get a beautiful recording of absolute silence.",
@@ -277,7 +302,7 @@
         }
     },
     "ending": {
-        "eyebrow": "The end. Sort of.",
+        "eyebrow": "08 · The end. Sort of.",
         "title": "Something Nothing.",
         "lines": [
             "At the start, there was nothing here.",
@@ -292,6 +317,22 @@
             "done": "Hi received! 💗 Come back anytime.",
             "already": "You already said hi recently. I got it, promise. 💗",
             "failed": "Hmm, that didn't reach me. Try again?"
+        },
+        "recap": {
+            "title": "Today, you:",
+            "notes": "notes opened",
+            "stars": "stars caught",
+            "gift": "gift unwrapped",
+            "sealed": "certificate sealed"
+        },
+        "ps": {
+            "label": "P.S.",
+            "lines": [
+                "I know you saw a really cool birthday website not too long ago. 👀",
+                "Not saying this is a competition… but I really, really hope this little Something made you smile even more. 😌",
+                "(Okay fine, maybe it's a tiny competition.)"
+            ],
+            "signoff": "Yours, {name} ❤️"
         }
     }
 }

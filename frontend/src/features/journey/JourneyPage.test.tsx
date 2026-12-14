@@ -51,14 +51,14 @@ describe('JourneyPage', () => {
         expect(await screen.findByText(content.gift.reveal.title)).toBeInTheDocument();
     });
 
-    it('builds a constellation from the page controls', async () => {
+    it('catches stars with the page controls', async () => {
         const { user } = await open();
         const add = screen.getByRole('button', { name: content.sky.addRandom });
         await user.click(add);
         await user.click(add);
-        expect(screen.getByText('Stars: 2')).toBeInTheDocument();
+        expect(screen.getByText('Caught: 2')).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: content.sky.undo }));
-        expect(screen.getByText('Stars: 1')).toBeInTheDocument();
+        expect(screen.getByText('Caught: 1')).toBeInTheDocument();
     });
 
     it('seals with the keyboard and shows the certificate from the server', async () => {

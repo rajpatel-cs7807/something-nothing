@@ -6,6 +6,8 @@ import { downloadBlob } from '../../../lib/download';
 import { fillTemplate } from '../../../lib/text';
 import { THEMES } from '../../../theme/themes';
 import { Button } from '../../../ui/Button';
+import { Kitty } from '../../../ui/Kitty';
+import { catchComet, cometAt, isCaught, skyClock } from '../comets';
 import { useJourney } from '../JourneyProvider';
 import { MAX_SKY_NAME, MAX_STARS, MIN_STARS, type Star } from '../journeyState';
 import { randomStar, withClearedSky, withoutLastStar, withSkyName, withStar } from '../sky';
@@ -19,14 +21,15 @@ type Saving = 'idle' | 'saving' | 'saved' | 'failed' | 'needMore';
 const FILE_NAME = 'a-little-something.png';
 
 /**
- * "A little something": she lights stars on the 3D sky (or the flat pad when
- * there's no 3D), each one getting a small reaction, names the constellation,
- * makes a wish, and saves it as a piece of art in her theme's colours.
+ * "A little something": shooting stars pass across the 3D sky (or the flat pad
+ * when there's no 3D) and she catches them. Each caught star stays, joins the
+ * constellation and reveals a word about her; misses get a cheeky line. Then she
+ * names it, makes a wish, and saves it as a piece of art in her theme's colours.
  */
 export function SkySection() {
     const { sky: copy, meta } = useContent();
     const { state, update } = useJourney();
-    const { makeWish, wishes } = useStage();
+    const { makeWish, wishes, misses, missStar } = useStage();
     const themeId = useThemeId();
     const mode = useWorldMode();
     const [saving, setSaving] = useState<Saving>('idle');
@@ -37,9 +40,25 @@ export function SkySection() {
     const name = state.sky?.name ?? '';
     const full = stars.length >= MAX_STARS;
     const enough = stars.length >= MIN_STARS;
-    // A different reaction for each new star, without keeping any extra state.
+
+    // What just happened, worked out by comparing with the previous render.
+    const [seen, setSeen] = useState({ stars: stars.length, misses });
+    const [moment, setMoment] = useState<'catch' | 'miss' | null>(null);
+    if (seen.stars !== stars.length || seen.misses !== misses) {
+        setMoment(stars.length > seen.stars ? 'catch' : misses !== seen.misses ? 'miss' : null);
+        setSeen({ stars: stars.length, misses });
+    }
     const reaction =
-        stars.length > 0 ? copy.reactions[(stars.length * 5) % copy.reactions.length] : null;
+        moment === 'catch' && stars.length > 0
+            ? `${copy.traits[stars.length - 1]}! ${copy.reactions[(stars.length * 5) % copy.reactions.length]}`
+            : moment === 'miss'
+              ? copy.missed[misses % copy.missed.length]
+              : null;
+
+    const catchOne = () => {
+        const caught = catchComet(skyClock()) ?? randomStar(stars);
+        update((s) => withStar(s, caught));
+    };
 
     useEffect(
         () => () => {
@@ -59,6 +78,7 @@ export function SkySection() {
             const blob = await renderCreation(
                 { name, stars },
                 {
+                    labels: copy.traits.slice(0, stars.length),
                     heading: copy.artTitle,
                     name: name.trim() || copy.defaultName,
                     credit: fillTemplate(copy.credit, { name: meta.recipientName }),
@@ -92,47 +112,90 @@ export function SkySection() {
             <Eyebrow>{copy.eyebrow}</Eyebrow>
             <Title id="sky-title">{copy.title}</Title>
             <FadeIn delay={0.2}>
-                <p className="mt-5 text-lg text-mist">{copy.body}</p>
+                <p className="mt-4 text-lg text-mist">{copy.body}</p>
 
                 {mode === 'flat' && (
                     <FlatSkyPad
                         stars={stars}
                         label={copy.tapHint}
                         wishes={wishes}
-                        onPlace={(star) => update((s) => withStar(s, star))}
+                        onTap={(point) => {
+                            const caught = catchComet(skyClock(), point);
+                            if (caught) update((s) => withStar(s, caught));
+                            else missStar();
+                        }}
                     />
                 )}
 
-                <div className="mt-5 flex min-h-7 flex-wrap items-baseline gap-x-3 text-sm">
-                    {mode === '3d' && <span className="font-semibold">{copy.tapHint}.</span>}
-                    <span className="font-semibold text-marigold tabular-nums" aria-live="polite">
-                        {fillTemplate(copy.starCount, { count: String(stars.length) })}
-                    </span>
-                    <AnimatePresence mode="wait">
-                        {reaction && (
-                            <m.span
-                                key={stars.length}
-                                aria-hidden
-                                initial={{ opacity: 0, y: 8, scale: 0.9 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0, y: -6 }}
-                                className="font-hand text-xl text-cream"
+                <div className="mt-4 flex items-center gap-3">
+                    <Kitty
+                        key={moment === 'miss' ? `miss-${misses}` : `catch-${stars.length}`}
+                        spot="sky"
+                        mood={moment === 'miss' ? 'sad' : 'happy'}
+                        className="size-[clamp(3.5rem,9svh,5rem)] shrink-0"
+                    />
+                    <div className="min-w-0 text-sm">
+                        <p className="flex flex-wrap items-baseline gap-x-3">
+                            {mode === '3d' && (
+                                <span className="font-semibold">{copy.tapHint}.</span>
+                            )}
+                            <span
+                                className="font-semibold text-marigold tabular-nums"
+                                aria-live="polite"
                             >
-                                {reaction}
-                            </m.span>
-                        )}
-                    </AnimatePresence>
+                                {fillTemplate(copy.starCount, { count: String(stars.length) })}
+                            </span>
+                            <span className="text-xs text-mist">
+                                {fillTemplate(copy.limits, {
+                                    min: String(MIN_STARS),
+                                    max: String(MAX_STARS),
+                                })}
+                            </span>
+                        </p>
+                        <div className="min-h-8" aria-live="polite">
+                            <AnimatePresence mode="wait">
+                                {reaction && (
+                                    <m.p
+                                        key={`${moment}-${stars.length}-${misses}`}
+                                        initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: -6 }}
+                                        className="font-hand text-2xl text-cream"
+                                    >
+                                        {reaction}
+                                    </m.p>
+                                )}
+                            </AnimatePresence>
+                        </div>
+                    </div>
                 </div>
-                <p className="mt-1 text-xs text-mist">
-                    {fillTemplate(copy.limits, { min: String(MIN_STARS), max: String(MAX_STARS) })}
-                </p>
+
+                {stars.length > 0 && (
+                    <div className="mt-2">
+                        <p className="text-xs font-semibold text-mist">{copy.traitsTitle}</p>
+                        <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                            {copy.traits.slice(0, stars.length).map((trait, i) => (
+                                <m.li
+                                    key={trait}
+                                    initial={{ opacity: 0, scale: 0.4, y: 10 }}
+                                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                                    transition={{
+                                        type: 'spring',
+                                        stiffness: 380,
+                                        damping: 18,
+                                        delay: i === stars.length - 1 ? 0.1 : 0,
+                                    }}
+                                    className="rounded-full border border-marigold/40 bg-marigold/10 px-3 py-0.5 text-sm font-semibold text-cream"
+                                >
+                                    ✦ {trait}
+                                </m.li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
 
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                    <Button
-                        variant="quiet"
-                        disabled={full}
-                        onClick={() => update((s) => withStar(s, randomStar(s.sky?.stars ?? [])))}
-                    >
+                    <Button variant="quiet" disabled={full} onClick={catchOne}>
                         {copy.addRandom}
                     </Button>
                     <Button
@@ -151,7 +214,7 @@ export function SkySection() {
                     </Button>
                 </div>
 
-                <label htmlFor={nameId} className="mt-6 block text-sm font-semibold">
+                <label htmlFor={nameId} className="mt-4 block text-sm font-semibold">
                     {copy.nameLabel}
                 </label>
                 <input
@@ -163,7 +226,7 @@ export function SkySection() {
                     className="mt-1 min-h-11 w-full max-w-xs border-b-2 border-cream/30 bg-transparent font-serif text-2xl text-cream italic placeholder:text-mist/60 focus-visible:border-marigold focus-visible:outline-none sm:w-80"
                 />
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-4 flex flex-wrap items-center gap-3">
                     <Button variant="secondary" disabled={!enough} onClick={makeWish}>
                         ✨ {copy.wish}
                     </Button>
@@ -217,29 +280,40 @@ function FlatSkyPad({
     stars,
     label,
     wishes,
-    onPlace,
+    onTap,
 }: {
     stars: readonly Star[];
     label: string;
     wishes: number;
-    onPlace: (star: Star) => void;
+    onTap: (point: Star) => void;
 }) {
-    const place = (event: MouseEvent<SVGSVGElement>) => {
+    const [now, setNow] = useState(skyClock);
+    useEffect(() => {
+        let frame = requestAnimationFrame(function tick() {
+            setNow(skyClock());
+            frame = requestAnimationFrame(tick);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, []);
+    const comet = cometAt(now);
+    const showComet = comet && !isCaught(comet.id) && stars.length < MAX_STARS;
+
+    const tap = (event: MouseEvent<SVGSVGElement>) => {
         const box = event.currentTarget.getBoundingClientRect();
-        onPlace({
+        onTap({
             x: (event.clientX - box.left) / box.width,
             y: (event.clientY - box.top) / box.height,
         });
     };
 
     return (
-        // Pointer only: the "random star" button is the keyboard way to add stars.
+        // Pointer only: the "catch one" button is the keyboard way to catch stars.
         <svg
             role="img"
             aria-label={label}
             viewBox="0 0 160 100"
-            onClick={place}
-            className="mt-6 aspect-[16/10] w-full cursor-crosshair rounded-xl border border-cream/15 bg-dusk"
+            onClick={tap}
+            className="mt-5 aspect-[16/10] w-full cursor-crosshair rounded-xl border border-cream/15 bg-dusk"
         >
             <polyline
                 points={stars.map((s) => `${s.x * 160},${s.y * 100}`).join(' ')}
@@ -247,6 +321,21 @@ function FlatSkyPad({
                 stroke="var(--color-marigold)"
                 strokeWidth={0.6}
             />
+            {showComet && comet && (
+                <g transform={`translate(${comet.x * 160} ${comet.y * 100})`}>
+                    <line
+                        x1={0}
+                        y1={0}
+                        x2={-comet.dx * 40}
+                        y2={-comet.dy * 25}
+                        stroke="var(--color-marigold)"
+                        strokeWidth={0.8}
+                        strokeLinecap="round"
+                        opacity={0.6}
+                    />
+                    <circle r={1.8} fill="var(--color-cream)" />
+                </g>
+            )}
             {stars.map((s, i) => (
                 <circle
                     key={`${i}-${wishes}`}

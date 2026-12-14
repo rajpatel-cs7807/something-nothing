@@ -9,13 +9,16 @@ import {
     type MeshBasicMaterial,
 } from 'three';
 
+import { useContent } from '../../../content/ContentProvider';
+import { catchComet, cometAt, isCaught, skyClock } from '../comets';
 import { useJourney } from '../JourneyProvider';
-import type { Star } from '../journeyState';
+import { MAX_STARS, type Star } from '../journeyState';
 import { withStar } from '../sky';
 import { useStage } from '../stage';
 import { useWorldPalette } from '../useTheme';
 import { meantForPage } from './interaction';
 import { SKY_SIZE, STATIONS } from './layout';
+import { TextSprite } from './TextSprite';
 
 const { width: W, height: H } = SKY_SIZE;
 const WISH_SECONDS = 2.6;
@@ -28,14 +31,16 @@ const toBoard = (star: Star): [number, number, number] => [
 ];
 
 /**
- * A patch of sky she can draw on: each tap lights a star with a ripple, and
- * the stars join up in the order she placed them. Making a wish sends a
- * shooting star across and lights the whole constellation up, star by star.
- * It stays up there for the rest of the journey, so the ending shows it too.
+ * A patch of sky with shooting stars passing through. Tapping one catches it: it
+ * stays as a star (with a ripple, and a word about her beside it), and the stars
+ * join up in the order she caught them. Making a wish sends a big shooting star
+ * across and lights the constellation up, star by star. It stays up there for the
+ * rest of the journey, so the ending shows it too.
  */
 export function SkyBoard() {
     const { state, update } = useJourney();
-    const { wishes } = useStage();
+    const { wishes, missStar } = useStage();
+    const { sky: copy } = useContent();
     const palette = useWorldPalette();
     const stars = useMemo(() => state.sky?.stars ?? [], [state.sky]);
     const [hovered, setHovered] = useState(false);
@@ -44,8 +49,23 @@ export function SkyBoard() {
     const points = useMemo(() => stars.map(toBoard), [stars]);
     const wish = useRef({ count: wishes, startedAt: -10 });
     const shooting = useRef<Group>(null);
+    const comet = useRef<Group>(null);
 
     useFrame((frameState) => {
+        // The passing shooting star, unless it was caught or the sky is full.
+        const passing = cometAt(skyClock());
+        if (comet.current) {
+            const show = passing !== null && !isCaught(passing.id) && stars.length < MAX_STARS;
+            comet.current.visible = show;
+            if (show && passing) {
+                const [x, y] = toBoard(passing);
+                comet.current.position.set(x, y, 0.3);
+                comet.current.rotation.z = Math.atan2(-passing.dy * H, passing.dx * W);
+                const fade = Math.min(1, passing.progress * 6, (1 - passing.progress) * 5);
+                comet.current.scale.setScalar(0.4 + fade * 0.8);
+            }
+        }
+
         const now = frameState.clock.elapsedTime;
         if (wishes !== wish.current.count) wish.current = { count: wishes, startedAt: now };
         const t = (now - wish.current.startedAt) / WISH_SECONDS;
@@ -57,18 +77,19 @@ export function SkyBoard() {
         }
     });
 
-    const place = (event: ThreeEvent<MouseEvent>) => {
+    const tap = (event: ThreeEvent<MouseEvent>) => {
         if (!event.uv || meantForPage(event)) return;
         event.stopPropagation();
-        const { x, y } = event.uv;
-        update((s) => withStar(s, { x, y: 1 - y }));
+        const caught = catchComet(skyClock(), { x: event.uv.x, y: 1 - event.uv.y });
+        if (caught) update((s) => withStar(s, caught));
+        else missStar();
     };
 
     return (
         <group position={STATIONS.sky}>
             {/* The board itself: invisible, but it catches taps. */}
             <mesh
-                onClick={place}
+                onClick={tap}
                 onPointerOver={() => setHovered(true)}
                 onPointerOut={() => setHovered(false)}
             >
@@ -86,6 +107,14 @@ export function SkyBoard() {
                 />
             )}
             {points.map((point, i) => (
+                <TextSprite
+                    key={`label-${i}`}
+                    text={copy.traits[i] ?? ''}
+                    color={palette.dark ? '#fff1dc' : palette.star}
+                    position={[point[0] + (point[0] < W * 0.25 ? 1.1 : -1.1), point[1] + 0.42, 0.2]}
+                />
+            ))}
+            {points.map((point, i) => (
                 <PlacedStar
                     key={`${i}-${point.join()}`}
                     position={point}
@@ -96,6 +125,36 @@ export function SkyBoard() {
                     wish={wish}
                 />
             ))}
+            {/* The shooting star passing right now: a bright head with a long tail behind it. */}
+            <group ref={comet} visible={false}>
+                <mesh>
+                    <sphereGeometry args={[0.13, 16, 16]} />
+                    <meshBasicMaterial
+                        color={palette.dark ? '#ffffff' : palette.star}
+                        toneMapped={false}
+                    />
+                </mesh>
+                <mesh>
+                    <sphereGeometry args={[0.32, 16, 16]} />
+                    <meshBasicMaterial
+                        color={palette.accent}
+                        transparent
+                        opacity={0.35}
+                        blending={palette.dark ? AdditiveBlending : NormalBlending}
+                        depthWrite={false}
+                    />
+                </mesh>
+                <mesh position={[-1.2, 0, 0]}>
+                    <planeGeometry args={[2.4, 0.09]} />
+                    <meshBasicMaterial
+                        color={palette.accent}
+                        transparent
+                        opacity={0.6}
+                        blending={palette.dark ? AdditiveBlending : NormalBlending}
+                        depthWrite={false}
+                    />
+                </mesh>
+            </group>
             <group ref={shooting} visible={false}>
                 <mesh>
                     <sphereGeometry args={[0.09, 12, 12]} />

@@ -15,6 +15,8 @@ export interface CreationText {
     name: string;
     credit: string;
     date: string;
+    /** What each star said about her, in the order she caught them. */
+    labels?: readonly string[];
 }
 
 /**
@@ -74,6 +76,11 @@ export async function renderCreation(
         sky.stars,
         { x: CX - RING * 0.62, y: CY - RING * 0.5, width: RING * 1.24, height: RING },
         { line: palette.line, star: palette.star, glow: palette.glow, scale: 2.6 },
+        text.labels && {
+            text: text.labels,
+            font: `600 64px ${FONTS.hand}`,
+            color: palette.soft,
+        },
     );
 
     // Heading, name, credit and date.

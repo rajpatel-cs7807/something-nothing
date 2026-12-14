@@ -9,6 +9,8 @@ export function drawConstellation(
     stars: readonly Star[],
     box: { x: number; y: number; width: number; height: number },
     style: { line: string; star: string; glow: string; scale: number },
+    /** Optional words written beside the stars, in order. */
+    labels?: { text: readonly string[]; font: string; color: string },
 ) {
     if (stars.length === 0) return;
     const xs = stars.map((s) => s.x);
@@ -48,6 +50,20 @@ export function drawConstellation(
         context.beginPath();
         context.arc(x, y, 7 * style.scale, 0, Math.PI * 2);
         context.fill();
+    }
+
+    if (labels) {
+        context.font = labels.font;
+        context.fillStyle = labels.color;
+        context.textBaseline = 'middle';
+        points.forEach(([x, y], i) => {
+            const word = labels.text[i];
+            if (!word) return;
+            // Written to the side with more room, so words stay inside the picture.
+            const right = x < box.x + box.width * 0.62;
+            context.textAlign = right ? 'left' : 'right';
+            context.fillText(word, x + (right ? 1 : -1) * 22 * style.scale, y - 12 * style.scale);
+        });
     }
     context.restore();
 }

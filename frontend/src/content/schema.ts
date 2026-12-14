@@ -74,7 +74,14 @@ export const siteContentSchema = z.object({
         }),
     }),
     sections: inOrder(sectionSchema, SECTION_IDS),
-    arrival: z.object({ kicker: text, title: text, lines: texts(1, 3), scrollHint: text }),
+    arrival: z.object({
+        kicker: text,
+        title: text,
+        lines: texts(1, 3),
+        scrollHint: text,
+        /** Short phrases for the band that slides past under the opening screen. */
+        marquee: texts(3, 12),
+    }),
     jar: z.object({
         eyebrow: text,
         title: text,
@@ -83,6 +90,12 @@ export const siteContentSchema = z.object({
         again: text,
         /** `{count}` is filled in. */
         counter: text,
+        /** What the little friend says before the first note. */
+        waiting: text,
+        /** Label over the notes she has already opened (tap one to read it again). */
+        pile: text,
+        /** A small tag on each note saying what kind it is. */
+        kinds: z.object({ sweet: text, roast: text, flirty: text, cheer: text }),
         /** Sweet, funny, a little flirty, encouraging: drawn in a random order without repeats. */
         notes: z.array(jarNote).min(20).max(120),
     }),
@@ -100,6 +113,11 @@ export const siteContentSchema = z.object({
         starCount: text,
         /** One of these appears each time she lights a star. */
         reactions: texts(4, 30),
+        /** Said when a tap misses the shooting star. */
+        missed: texts(2, 10),
+        traitsTitle: text,
+        /** One per star she catches, in order: what that star "says" about her. */
+        traits: texts(12, 12),
         nameLabel: text,
         namePlaceholder: text,
         wish: text,
@@ -234,6 +252,16 @@ export const siteContentSchema = z.object({
             already: text,
             failed: text,
         }),
+        /** A little summary of this visit; `{count}` is filled in. */
+        recap: z.object({
+            title: text,
+            notes: text,
+            stars: text,
+            gift: text,
+            sealed: text,
+        }),
+        /** A last few words before the way back to the top. `{name}` is the signature. */
+        ps: z.object({ label: text, lines: texts(1, 4), signoff: text }),
     }),
 });
 
