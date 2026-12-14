@@ -4,6 +4,8 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -64,6 +66,8 @@ import app.somethingnothing.auth.VisitorProperties;
 @Configuration
 @EnableConfigurationProperties({VisitorProperties.class, OwnerProperties.class})
 public class SecurityConfig {
+
+    private static final Logger LOG = LoggerFactory.getLogger(SecurityConfig.class);
 
     static final String CONTENT_SECURITY_POLICY = String.join("; ",
             "default-src 'self'",
@@ -163,6 +167,10 @@ public class SecurityConfig {
     /** The visitor and owner credential checks, kept apart (see LoginManagers). */
     @Bean
     LoginManagers loginManagers(VisitorProperties visitor, OwnerProperties owner) {
+        // Says only whether it is on, so a deploy log shows if the variables were picked up.
+        LOG.info("Owner login (/admin) is {}", owner.configured()
+                ? "on"
+                : "off: set OWNER_USERNAME and OWNER_PASSWORD_HASH to turn it on");
         AuthenticationManager ownerManager = owner.configured()
                 ? managerFor(Credentials.normalize(owner.username()), owner.passwordHash(), "OWNER")
                 : authentication -> {

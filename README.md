@@ -210,7 +210,10 @@ cd backend
 # PowerShell: add "-Dexec.args=--owner" in quotes too
 ```
 
-The owner password is case-sensitive and must be at least 12 characters. Add it to `.env`,
+The owner password is case-sensitive and must be at least 12 characters. Typing is
+visible on purpose, so a typo can't slip into the hash. To test a password against a
+hash you already have, run the same command with `--check` instead of `--owner`. The
+backend logs "Owner login (/admin) is on" at startup once both variables are picked up. Add it to `.env`,
 along with a folder for recordings:
 
 ```dotenv
