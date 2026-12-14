@@ -1,4 +1,4 @@
-import type { RouteObject } from 'react-router';
+import { redirect, type RouteObject } from 'react-router';
 
 import { redirectIfLoggedIn, requireSession } from '../features/auth/session';
 import { LoginPage } from '../features/login/LoginPage';
@@ -9,12 +9,9 @@ import { RootLayout } from './RootLayout';
  * All routes in one place. Exported as plain objects so tests can mount them
  * in a memory router.
  *
- * - `/`              entry checkpoint (public)
- * - `/hello`         disclaimer        ┐
- * - `/hello/welcome` welcome animation ├ require a session (checked by the backend)
- * - `/space`         main experience   │
- * - `/finale`        challenge, certificate, voice note ┘
- * - `/admin`         owner only (separate login, never linked)
+ * - `/`        entry checkpoint (public)
+ * - `/journey` the whole experience, one scrolling page (requires a session)
+ * - `/admin`   owner only (separate login, never linked)
  *
  * Everything behind the checkpoint is lazy-loaded, so the first visit only
  * downloads the entry screen.
@@ -32,35 +29,19 @@ export const routes: RouteObject[] = [
                     import('./ProtectedLayout').then((m) => ({ Component: m.ProtectedLayout })),
                 children: [
                     {
-                        path: '/hello',
+                        path: '/journey',
                         lazy: () =>
-                            import('../features/intro/DisclaimerPage').then((m) => ({
-                                Component: m.DisclaimerPage,
-                            })),
-                    },
-                    {
-                        path: '/hello/welcome',
-                        lazy: () =>
-                            import('../features/intro/WelcomePage').then((m) => ({
-                                Component: m.WelcomePage,
-                            })),
-                    },
-                    {
-                        path: '/space',
-                        lazy: () =>
-                            import('../features/experience/ExperiencePage').then((m) => ({
-                                Component: m.ExperiencePage,
-                            })),
-                    },
-                    {
-                        path: '/finale',
-                        lazy: () =>
-                            import('../features/finale/FinalePage').then((m) => ({
-                                Component: m.FinalePage,
+                            import('../features/journey/JourneyPage').then((m) => ({
+                                Component: m.JourneyPage,
                             })),
                     },
                 ],
             },
+            // Addresses from the first version of the site, so old links still work.
+            ...['/hello', '/hello/welcome', '/space', '/finale'].map((path) => ({
+                path,
+                loader: () => redirect('/journey'),
+            })),
             {
                 // The owner's voice-note review. Not linked from anywhere; it checks its
                 // own (separate) session, so it sits outside the visitor's guard.

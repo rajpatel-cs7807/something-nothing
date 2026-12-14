@@ -23,7 +23,18 @@ class MockIntersectionObserver {
     takeRecords = () => [];
 }
 vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+vi.stubGlobal(
+    'ResizeObserver',
+    class {
+        observe = vi.fn();
+        disconnect = vi.fn();
+    },
+);
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+
+// No canvas in jsdom: drawing code sees "no context", as on a browser without canvas.
+HTMLCanvasElement.prototype.getContext = (() =>
+    null) as typeof HTMLCanvasElement.prototype.getContext;
 
 if (!window.matchMedia) {
     window.matchMedia = (query: string) =>

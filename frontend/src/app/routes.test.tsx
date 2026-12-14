@@ -1,6 +1,7 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { publicCopy } from '../content/public';
 import { mockApi } from '../test/mockApi';
 import { renderRoute } from '../test/renderRoute';
 
@@ -10,7 +11,7 @@ describe('routes', () => {
         renderRoute('/');
 
         expect(await screen.findAllByRole('heading', { level: 1 })).toHaveLength(1);
-        expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: publicCopy.skipToContent })).toHaveAttribute(
             'href',
             '#main',
         );
@@ -22,11 +23,18 @@ describe('routes', () => {
         renderRoute('/definitely-not-a-page');
 
         expect(
-            await screen.findByRole('heading', { level: 1, name: 'Nothing here.' }),
+            await screen.findByRole('heading', { level: 1, name: publicCopy.notFound.title }),
         ).toBeVisible();
-        expect(screen.getByRole('link', { name: 'Back to the start' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: publicCopy.notFound.back })).toHaveAttribute(
             'href',
             '/',
         );
+    });
+
+    it('sends old addresses to the journey', async () => {
+        mockApi({ loggedIn: true });
+        const { router } = renderRoute('/space');
+
+        await waitFor(() => expect(router.state.location.pathname).toBe('/journey'));
     });
 });

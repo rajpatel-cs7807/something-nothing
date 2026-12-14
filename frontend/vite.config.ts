@@ -18,10 +18,10 @@ export default defineConfig(({ mode }) => {
         build: {
             // Modern browsers only; keeps the output small.
             target: 'es2022',
-            // The largest chunk is three.js for the welcome scene (~530 kB raw, ~130 kB gzip).
-            // It is lazy-loaded and only fetched on capable devices, so allow it,
-            // but still warn if anything grows beyond that.
-            chunkSizeWarningLimit: 560,
+            // The largest chunk is the 3D world (three.js, react-three-fiber and the drei
+            // helpers it uses: ~1 MB raw, ~280 kB gzip). It is lazy-loaded and only fetched
+            // on devices that can render it, so allow it, but warn if anything grows past it.
+            chunkSizeWarningLimit: 1100,
         },
         test: {
             environment: 'jsdom',

@@ -64,12 +64,17 @@ export function postJson(path: string, body?: unknown): Promise<Response> {
     return sendWithCsrf('POST', path, body);
 }
 
+/** PUT JSON with the CSRF header. Same contract as `postJson`. */
+export function putJson(path: string, body: unknown): Promise<Response> {
+    return sendWithCsrf('PUT', path, body);
+}
+
 /** DELETE with the CSRF header. Same contract as `postJson`. */
 export function deleteRequest(path: string): Promise<Response> {
     return sendWithCsrf('DELETE', path);
 }
 
-async function sendWithCsrf(method: 'POST' | 'DELETE', path: string, body?: unknown) {
+async function sendWithCsrf(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown) {
     await ensureCsrfCookie();
 
     return fetch(path, {

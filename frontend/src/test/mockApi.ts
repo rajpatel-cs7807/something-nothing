@@ -27,6 +27,18 @@ export const VOICE_CONFIG = {
     retentionDays: 60,
 };
 
+export const EMPTY_JOURNEY = {
+    visited: [],
+    mood: '',
+    compliments: 0,
+    roasts: 0,
+    sky: null,
+    giftOpened: false,
+    sealed: false,
+};
+
+export const CERTIFICATE = { id: 'SN-2026-ABCD-EFGH', issuedAt: '2026-12-14T10:00:00Z' };
+
 /**
  * A tiny in-memory stand-in for the backend, installed as `fetch`.
  * Behaves like the real API: session state, login, protected content.
@@ -56,6 +68,17 @@ export function mockApi(options: MockApiOptions = {}) {
         if (url === '/api/voice-notes/config') {
             if (!loggedIn) return jsonResponse({}, 401);
             return options.voiceConfig ? options.voiceConfig() : jsonResponse(VOICE_CONFIG);
+        }
+
+        if (url === '/api/journey') {
+            if (!loggedIn) return jsonResponse({}, 401);
+            if (method === 'PUT') return new Response(null, { status: 204 });
+            return jsonResponse({ state: EMPTY_JOURNEY, certificate: null });
+        }
+
+        if (url === '/api/journey/certificate' && method === 'POST') {
+            if (!loggedIn) return jsonResponse({}, 401);
+            return jsonResponse(CERTIFICATE);
         }
 
         return jsonResponse({ error: 'not_found' }, 404);

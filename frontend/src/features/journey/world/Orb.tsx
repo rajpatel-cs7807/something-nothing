@@ -1,0 +1,163 @@
+import { MeshDistortMaterial } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef, type ComponentRef } from 'react';
+import {
+    AdditiveBlending,
+    BufferAttribute,
+    BufferGeometry,
+    Color,
+    MathUtils,
+    type Group,
+    type PointLight,
+    type ShaderMaterial,
+} from 'three';
+
+import { useJourney } from '../JourneyProvider';
+import { scrollProgress } from '../scrollProgress';
+import { STATIONS } from './layout';
+import { MOOD_LIGHT } from './palette';
+
+const ORB_RADIUS = 1.1;
+
+/**
+ * The opening moment: loose dust that pulls itself together into a glowing orb
+ * as she scrolls through the first section. Her mood later sets its colour,
+ * and the light it throws tints everything nearby.
+ */
+export function Orb({ count }: { count: number }) {
+    const { mood } = useJourney().state;
+    const group = useRef<Group>(null);
+    const light = useRef<PointLight>(null);
+    const core = useRef<ComponentRef<typeof MeshDistortMaterial>>(null);
+    const target = useRef(new Color());
+    const dust = useRef<ShaderMaterial>(null);
+    const geometry = useMemo(() => dustGeometry(count), [count]);
+    const uniforms = useMemo(
+        () => ({ uGather: { value: 0 }, uTime: { value: 0 }, uColor: { value: new Color() } }),
+        [],
+    );
+
+    useFrame((state, delta) => {
+        const gather = MathUtils.smoothstep(scrollProgress.position, 0.05, 0.95);
+        const ease = 1 - Math.exp(-2.5 * delta);
+        const color = target.current.set(MOOD_LIGHT[mood]);
+        const u = dust.current?.uniforms;
+        if (!u) return;
+
+        u.uGather!.value = MathUtils.lerp(u.uGather!.value, gather, ease);
+        u.uTime!.value = state.clock.elapsedTime;
+        u.uColor!.value.lerp(color, ease);
+        const gathered: number = u.uGather!.value;
+
+        if (core.current) {
+            core.current.color.lerp(color, ease);
+            core.current.emissive.lerp(color, ease);
+            core.current.distort = 0.25 + 0.2 * Math.sin(state.clock.elapsedTime * 0.6);
+        }
+        if (light.current) {
+            light.current.color.lerp(color, ease);
+            light.current.intensity = 6 + 34 * gathered;
+        }
+        if (group.current) {
+            const scale = 0.15 + 0.85 * gathered;
+            group.current.scale.setScalar(scale);
+            group.current.rotation.y += delta * 0.15;
+        }
+    });
+
+    return (
+        <group position={STATIONS.orb}>
+            <points geometry={geometry} frustumCulled={false}>
+                <shaderMaterial
+                    ref={dust}
+                    uniforms={uniforms}
+                    vertexShader={DUST_VERTEX}
+                    fragmentShader={DUST_FRAGMENT}
+                    transparent
+                    depthWrite={false}
+                    blending={AdditiveBlending}
+                />
+            </points>
+            <group ref={group}>
+                <mesh>
+                    <icosahedronGeometry args={[ORB_RADIUS, 24]} />
+                    <MeshDistortMaterial
+                        ref={core}
+                        color={MOOD_LIGHT['']}
+                        emissive={MOOD_LIGHT['']}
+                        emissiveIntensity={0.85}
+                        roughness={0.25}
+                        metalness={0.1}
+                        distort={0.3}
+                        speed={1.4}
+                    />
+                </mesh>
+            </group>
+            <pointLight ref={light} distance={26} decay={1.6} />
+        </group>
+    );
+}
+
+/** Each grain starts scattered and has a home on a shell around the orb. */
+function dustGeometry(count: number) {
+    const start = new Float32Array(count * 3);
+    const home = new Float32Array(count * 3);
+    const seed = new Float32Array(count);
+
+    for (let i = 0; i < count; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const far = 6 + Math.random() * 16;
+        const near = ORB_RADIUS * (1.15 + Math.random() * 0.9);
+        const dir = [
+            Math.sin(phi) * Math.cos(theta),
+            Math.cos(phi),
+            Math.sin(phi) * Math.sin(theta),
+        ];
+        for (let axis = 0; axis < 3; axis++) {
+            start[i * 3 + axis] = dir[axis]! * far + (Math.random() - 0.5) * 4;
+            home[i * 3 + axis] = dir[axis]! * near;
+        }
+        seed[i] = Math.random();
+    }
+
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new BufferAttribute(start, 3));
+    geometry.setAttribute('aHome', new BufferAttribute(home, 3));
+    geometry.setAttribute('aSeed', new BufferAttribute(seed, 1));
+    return geometry;
+}
+
+const DUST_VERTEX = /* glsl */ `
+    uniform float uGather;
+    uniform float uTime;
+    attribute vec3 aHome;
+    attribute float aSeed;
+    varying float vAlpha;
+
+    void main() {
+        // Grains arrive at slightly different moments, so the orb assembles rather than snaps.
+        float t = clamp((uGather - aSeed * 0.35) / 0.65, 0.0, 1.0);
+        t = t * t * (3.0 - 2.0 * t);
+        vec3 p = mix(position, aHome, t);
+        float swirl = uTime * (0.08 + aSeed * 0.12) * (0.4 + t);
+        p.xz = mat2(cos(swirl), -sin(swirl), sin(swirl), cos(swirl)) * p.xz;
+        p.y += sin(uTime * 0.7 + aSeed * 40.0) * 0.12 * (1.0 - t);
+
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = (1.0 + aSeed * 1.8) * (34.0 / -mv.z);
+        vAlpha = 0.35 + 0.65 * t;
+    }
+`;
+
+const DUST_FRAGMENT = /* glsl */ `
+    uniform vec3 uColor;
+    varying float vAlpha;
+
+    void main() {
+        float d = length(gl_PointCoord - 0.5);
+        float glow = smoothstep(0.5, 0.0, d);
+        gl_FragColor = vec4(mix(vec3(1.0, 0.95, 0.88), uColor, 0.55), glow * vAlpha);
+    }
+`;
