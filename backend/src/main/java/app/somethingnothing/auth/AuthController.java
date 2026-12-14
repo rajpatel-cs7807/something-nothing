@@ -1,6 +1,10 @@
 package app.somethingnothing.auth;
 
+import java.time.Clock;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
@@ -16,6 +20,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+
+import app.somethingnothing.activity.ActivityRepository;
 
 /**
  * Session endpoints for the single visitor.
@@ -34,14 +40,20 @@ public class AuthController {
     private final AuthenticationManager visitorAuthentication;
     private final LoginAttemptLimiter visitorLimiter;
     private final SessionLogin sessionLogin;
+    private final ActivityRepository activity;
+    private final Clock clock;
 
     public AuthController(
             LoginManagers managers,
             @Qualifier("visitorLoginLimiter") LoginAttemptLimiter visitorLimiter,
-            SessionLogin sessionLogin) {
+            SessionLogin sessionLogin,
+            ActivityRepository activity,
+            Clock clock) {
         this.visitorAuthentication = managers.visitor();
         this.visitorLimiter = visitorLimiter;
         this.sessionLogin = sessionLogin;
+        this.activity = activity;
+        this.clock = clock;
     }
 
     public record SessionResponse(boolean authenticated) {
@@ -64,7 +76,7 @@ public class AuthController {
     public ResponseEntity<?> login(
             @Valid @RequestBody LoginRequest body, HttpServletRequest request, HttpServletResponse response) {
         // The visitor login is a puzzle: both fields are forgiving (see Credentials).
-        return sessionLogin.login(
+        ResponseEntity<?> result = sessionLogin.login(
                 visitorAuthentication,
                 visitorLimiter,
                 Credentials.normalize(body.username()),
@@ -72,5 +84,21 @@ public class AuthController {
                 "Visitor",
                 request,
                 response);
+        noteAttempt(result.getStatusCode().value());
+        return result;
+    }
+
+    /**
+     * Wrong answers at the riddle go in the owner's activity log, as a count only:
+     * what was typed is never stored. A right answer is logged by the browser, which
+     * starts the visit.
+     */
+    private void noteAttempt(int status) {
+        String kind = status == HttpStatus.UNAUTHORIZED.value()
+                ? "riddle-wrong"
+                : status == HttpStatus.TOO_MANY_REQUESTS.value() ? "riddle-locked" : null;
+        if (kind != null) {
+            activity.addAll(List.of(new ActivityRepository.NewEntry(null, kind, "", clock.instant())));
+        }
     }
 }
