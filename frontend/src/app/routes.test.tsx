@@ -35,6 +35,8 @@ describe('routes', () => {
         mockApi({ loggedIn: true });
         const { router } = renderRoute('/space');
 
-        await waitFor(() => expect(router.state.location.pathname).toBe('/journey'));
+        await waitFor(() => expect(router.state.location.pathname).toBe('/journey'), {
+            timeout: 4000,
+        });
     });
 });

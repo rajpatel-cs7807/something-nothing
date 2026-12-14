@@ -28,6 +28,10 @@ export default defineConfig(({ mode }) => {
             setupFiles: ['./src/test/setup.ts'],
             css: false,
             restoreMocks: true,
+            // The on-disk module cache sometimes reloads the setup file outside a test
+            // run ("failed to find the current suite") after files are added; the suite
+            // is small, so a cold start costs little.
+            fsModuleCache: false,
         },
     };
 });
