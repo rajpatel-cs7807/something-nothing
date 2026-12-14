@@ -9,10 +9,18 @@ spring:
   # Real environment variables still win. Values must not be quoted.
   config:
     import:
-      - optional:file:.env[.properties]
-      - optional:file:../.env[.properties]
+      - optional:file:${app.env-file:.env}[.properties]
+      - optional:file:../${app.env-file:.env}[.properties]
   # Hard ceiling for any upload. The voice-note limit (app.voice-notes.max-size)
   # is checked separately and should stay below this.
+  # Her journey. Production: PostgreSQL (DB_URL like jdbc:postgresql://host:5432/db?sslmode=require).
+  # Left unset, a local H2 file under data/ is used (fine for development, not for hosting).
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/journey;MODE=PostgreSQL}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 3
   servlet:
     multipart:
       max-file-size: 10MB
