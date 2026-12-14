@@ -41,13 +41,23 @@ export const adminCopy = {
     confirmNo: 'Keep it',
     deleted: 'Deleted.',
     deleteFailed: 'Couldn’t delete it. Try again.',
+    messages: {
+        title: 'Written messages',
+        loading: 'Loading messages…',
+        loadFailed: 'Couldn’t load the messages.',
+        /** `{count}` is filled in. */
+        hellos: 'She has said hi {count} time(s).',
+        /** `{when}` is filled in. */
+        lastHello: 'Last time: {when}.',
+        empty: 'No written messages yet.',
+        delete: 'Delete',
+    },
     journey: {
         title: 'Her journey',
         loading: 'Loading her progress…',
         loadFailed: 'Couldn’t load her progress.',
-        /** `{visited}`, `{total}`, `{compliments}` and `{roasts}` are filled in. */
-        summary:
-            'Sections reached: {visited}/{total}. Jar: {compliments} compliments, {roasts} roasts.',
+        /** `{visited}`, `{total}`, `{notes}` and `{theme}` are filled in. */
+        summary: 'Sections reached: {visited}/{total}. Notes opened: {notes}. Theme: {theme}.',
         sky: 'Constellation',
         noSky: 'No constellation yet.',
         certificate: 'Certificate',

@@ -9,6 +9,7 @@ import { Container } from '../../ui/Container';
 import { parseRetryAfter } from '../auth/session';
 import { audioUrl, parseOverview, type AdminOverview, type AdminVoiceNote } from './adminApi';
 import { JourneyPanel } from './JourneyPanel';
+import { MessagesPanel } from './MessagesPanel';
 
 type Auth = 'checking' | 'signedOut' | 'signedIn';
 
@@ -253,6 +254,7 @@ function VoiceNotes({ onSignedOut }: { onSignedOut: () => void }) {
                 </>
             )}
 
+            <MessagesPanel />
             <JourneyPanel />
         </div>
     );

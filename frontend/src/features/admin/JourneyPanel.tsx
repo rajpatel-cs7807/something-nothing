@@ -10,8 +10,8 @@ const copy = adminCopy.journey;
 
 interface Summary {
     visited: number;
-    compliments: number;
-    roasts: number;
+    notes: number;
+    theme: string;
     sky: string | null;
     certificate: string | null;
 }
@@ -21,8 +21,8 @@ function parseSummary(data: unknown): Summary {
     const d = data as {
         state?: {
             visited?: unknown[];
-            compliments?: number;
-            roasts?: number;
+            notes?: number;
+            theme?: string;
             sky?: { name?: string } | null;
         };
         certificate?: { id?: string } | null;
@@ -32,8 +32,8 @@ function parseSummary(data: unknown): Summary {
     }
     return {
         visited: Array.isArray(d.state.visited) ? d.state.visited.length : 0,
-        compliments: Number(d.state.compliments ?? 0),
-        roasts: Number(d.state.roasts ?? 0),
+        notes: Number(d.state.notes ?? 0),
+        theme: d.state.theme || '—',
         sky: d.state.sky ? (d.state.sky.name ?? '') : null,
         certificate: d.certificate?.id ?? null,
     };
@@ -83,8 +83,8 @@ export function JourneyPanel() {
                         {fillTemplate(copy.summary, {
                             visited: String(summary.visited),
                             total: String(SECTION_IDS.length),
-                            compliments: String(summary.compliments),
-                            roasts: String(summary.roasts),
+                            notes: String(summary.notes),
+                            theme: summary.theme,
                         })}
                     </p>
                     <dl className="grid gap-2">
