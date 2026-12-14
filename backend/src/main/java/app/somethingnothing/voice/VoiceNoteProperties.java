@@ -38,7 +38,7 @@ import jakarta.validation.constraints.Pattern;
 public record VoiceNoteProperties(
         @DefaultValue("") String dir,
         @DefaultValue @Valid ImageKit imagekit,
-        @DefaultValue("60d") @NotNull Duration retention,
+        @DefaultValue("365d") @NotNull Duration retention,
         @DefaultValue("5MB") @NotNull DataSize maxSize,
         @DefaultValue("120") @Min(5) @Max(600) int maxSeconds,
         @DefaultValue("20") @Min(1) int maxCount) {

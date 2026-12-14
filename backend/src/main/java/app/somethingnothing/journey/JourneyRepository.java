@@ -1,6 +1,7 @@
 package app.somethingnothing.journey;
 
 import java.sql.Timestamp;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
 
@@ -19,6 +20,10 @@ public class JourneyRepository {
 
     /** Certificate metadata, once issued. */
     public record Certificate(String id, Instant issuedAt) {
+    }
+
+    /** How many times she pressed "say hi" (counted ones only), and when last. */
+    public record Hellos(int count, Instant lastAt) {
     }
 
     private final JdbcClient jdbc;
@@ -69,11 +74,31 @@ public class JourneyRepository {
         return certificate().orElseThrow();
     }
 
+    /**
+     * Counts a "say hi" unless the last counted one was less than {@code cooldown} ago.
+     * One conditional UPDATE, so two taps arriving together can't both count.
+     */
+    public boolean sayHello(Instant now, Duration cooldown) {
+        return jdbc.sql("""
+                UPDATE journey SET hello_count = hello_count + 1, hello_last_at = :now
+                WHERE id = 1 AND (hello_last_at IS NULL OR hello_last_at <= :since)""")
+                .param("now", Timestamp.from(now))
+                .param("since", Timestamp.from(now.minus(cooldown)))
+                .update() > 0;
+    }
+
+    public Hellos hellos() {
+        return jdbc.sql("SELECT hello_count, hello_last_at FROM journey WHERE id = 1")
+                .query((rs, row) -> new Hellos(rs.getInt(1),
+                        rs.getTimestamp(2) == null ? null : rs.getTimestamp(2).toInstant()))
+                .single();
+    }
+
     /** Forgets everything (used by the owner to let her start over). */
     public void reset(Instant now) {
         jdbc.sql("""
                 UPDATE journey SET state = '{}', certificate_id = NULL, certificate_issued_at = NULL,
-                updated_at = :now WHERE id = 1""")
+                hello_count = 0, hello_last_at = NULL, updated_at = :now WHERE id = 1""")
                 .param("now", Timestamp.from(now))
                 .update();
     }

@@ -27,7 +27,7 @@ class JourneyApiTests {
     private static final RequestPostProcessor OWNER = user("owner").roles("OWNER");
 
     private static final String STATE = """
-            {"visited":["arrival","jar"],"mood":"chaos","compliments":3,"roasts":1,
+            {"visited":["arrival","jar"],"theme":"sunset","notes":4,
              "sky":{"name":"Chai Major","stars":[{"x":0.2,"y":0.3},{"x":0.5,"y":0.6}]},
              "giftOpened":true,"sealed":false}""";
 
@@ -60,7 +60,7 @@ class JourneyApiTests {
                 .andExpect(status().isNoContent());
 
         mvc.perform(get("/api/journey").with(VISITOR))
-                .andExpect(jsonPath("$.state.mood").value("chaos"))
+                .andExpect(jsonPath("$.state.theme").value("sunset"))
                 .andExpect(jsonPath("$.state.sky.name").value("Chai Major"))
                 .andExpect(jsonPath("$.state.sky.stars.length()").value(2));
     }

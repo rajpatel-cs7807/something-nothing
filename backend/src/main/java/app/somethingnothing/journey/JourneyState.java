@@ -16,24 +16,22 @@ import jakarta.validation.constraints.Size;
  * the certificate can quote what she actually did. Small and strictly bounded: it is
  * written by the browser, so nothing here is trusted beyond these limits.
  *
- * @param visited     section ids she has reached, e.g. {@code jar}
- * @param mood        the mood she picked (it tints the whole world), or empty
- * @param compliments how many compliments she pulled from the jar
- * @param roasts      how many roasts she asked for
- * @param sky         the constellation she made, if any
- * @param giftOpened  whether she has opened the gift
- * @param sealed      whether she sealed her certificate
+ * @param visited    section ids she has reached, e.g. {@code jar}
+ * @param theme      the look she picked for the whole site, e.g. {@code midnight}, or empty
+ * @param notes      how many notes she has pulled from the jar
+ * @param sky        the constellation she made, if any
+ * @param giftOpened whether she has opened the gift
+ * @param sealed     whether she sealed her certificate
  */
 public record JourneyState(
         @NotNull @Size(max = 16) List<@Pattern(regexp = "^[a-z]{2,16}$") String> visited,
-        @NotNull @Pattern(regexp = "^[a-z]{0,16}$") String mood,
-        @Min(0) @Max(9999) int compliments,
-        @Min(0) @Max(9999) int roasts,
+        @NotNull @Pattern(regexp = "^[a-z]{0,16}$") String theme,
+        @Min(0) @Max(9999) int notes,
         @Valid Sky sky,
         boolean giftOpened,
         boolean sealed) {
 
-    public static final JourneyState EMPTY = new JourneyState(List.of(), "", 0, 0, null, false, false);
+    public static final JourneyState EMPTY = new JourneyState(List.of(), "", 0, null, false, false);
 
     /**
      * A constellation: up to a dozen stars on a unit square, and the name she gave it.

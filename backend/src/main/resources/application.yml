@@ -53,7 +53,7 @@ app:
     imagekit:
       private-key: ${VOICE_NOTES_IMAGEKIT_PRIVATE_KEY:}
       folder: ${VOICE_NOTES_IMAGEKIT_FOLDER:/something-nothing/voice-notes}
-    retention: ${VOICE_NOTES_RETENTION:60d}
+    retention: ${VOICE_NOTES_RETENTION:365d}
     max-size: ${VOICE_NOTES_MAX_SIZE:5MB}
     max-seconds: ${VOICE_NOTES_MAX_SECONDS:120}
     max-count: ${VOICE_NOTES_MAX_COUNT:20}
