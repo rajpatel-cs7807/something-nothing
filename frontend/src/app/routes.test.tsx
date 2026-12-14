@@ -39,4 +39,13 @@ describe('routes', () => {
             timeout: 4000,
         });
     });
+
+    it('asks for the riddle again when the site is opened anew', async () => {
+        const api = mockApi({ loggedIn: true });
+        sessionStorage.clear(); // a new visit: the browser kept its cookie, the tab mark is gone
+        const { router } = renderRoute('/journey');
+
+        await waitFor(() => expect(router.state.location.pathname).toBe('/'), { timeout: 4000 });
+        expect(api.bodiesFor('/api/auth/logout')).toHaveLength(1);
+    });
 });

@@ -44,6 +44,8 @@ export const CERTIFICATE = { id: 'SN-2026-ABCD-EFGH', issuedAt: '2026-12-14T10:0
  */
 export function mockApi(options: MockApiOptions = {}) {
     let loggedIn = options.loggedIn ?? false;
+    // A logged-in test starts as a tab that already solved the riddle.
+    if (loggedIn) sessionStorage.setItem('sn.unlocked', '1');
 
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = typeof input === 'string' ? input : input.toString();
@@ -51,6 +53,11 @@ export function mockApi(options: MockApiOptions = {}) {
         const body: unknown = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined;
 
         if (url === '/api/auth/session') return jsonResponse({ authenticated: loggedIn });
+
+        if (url === '/api/auth/logout' && method === 'POST') {
+            loggedIn = false;
+            return new Response(null, { status: 204 });
+        }
 
         if (url === '/api/auth/login' && method === 'POST') {
             const response = await (options.login?.(body) ??

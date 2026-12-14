@@ -19,9 +19,40 @@ export function parseRetryAfter(data: unknown): number {
     return 60;
 }
 
-/** Asks the backend whether the visitor is logged in. Also primes the CSRF cookie. */
+/**
+ * Marks this tab as unlocked. It lives in sessionStorage, so it is gone once the
+ * site is closed: opening it again means solving the riddle again, even though
+ * the browser may still hold a session cookie.
+ */
+const UNLOCKED_KEY = 'sn.unlocked';
+
+function unlockedHere(): boolean {
+    try {
+        return sessionStorage.getItem(UNLOCKED_KEY) === '1';
+    } catch {
+        return false;
+    }
+}
+
+function markUnlocked() {
+    try {
+        sessionStorage.setItem(UNLOCKED_KEY, '1');
+    } catch {
+        // Storage blocked: the cookie alone keeps her in for this page load.
+    }
+}
+
+/**
+ * Asks the backend whether the visitor is logged in. Also primes the CSRF cookie.
+ * A session left over from an earlier visit (no mark in this tab) is ended
+ * here, so every visit starts at the checkpoint.
+ */
 export async function isLoggedIn(): Promise<boolean> {
     const { authenticated } = await getJson('/api/auth/session', parseSession);
+    if (authenticated && !unlockedHere()) {
+        await postJson('/api/auth/logout', {}).catch(() => undefined);
+        return false;
+    }
     return authenticated;
 }
 
@@ -39,7 +70,10 @@ export async function login(username: string, password: string): Promise<LoginRe
         return { ok: false, reason: 'network' };
     }
 
-    if (response.ok) return { ok: true };
+    if (response.ok) {
+        markUnlocked();
+        return { ok: true };
+    }
     if (response.status === 401 || response.status === 400) return { ok: false, reason: 'invalid' };
     if (response.status === 429) {
         return {
