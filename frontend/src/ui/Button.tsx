@@ -7,14 +7,14 @@ type Variant = 'primary' | 'secondary' | 'quiet';
 type Size = 'md' | 'lg';
 
 const base =
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium tracking-wide ' +
-    'transition-[background-color,color,box-shadow,transform] duration-200 ease-soft ' +
-    'active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-semibold ' +
+    'transition-[background-color,color,border-color,transform] duration-200 ease-soft ' +
+    'active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40';
 
 const variants: Record<Variant, string> = {
-    primary: 'bg-berry text-ivory shadow-paper hover:bg-berry-deep hover:shadow-lift',
-    secondary: 'border border-ink/15 bg-ivory/70 text-ink hover:border-berry/40 hover:bg-cream',
-    quiet: 'text-berry underline-offset-4 hover:underline',
+    primary: 'bg-marigold text-night hover:bg-cream',
+    secondary: 'border border-cream/25 text-cream hover:border-marigold hover:text-marigold',
+    quiet: 'text-mist underline decoration-cream/30 underline-offset-4 hover:text-cream hover:decoration-marigold',
 };
 
 const sizes: Record<Size, string> = {

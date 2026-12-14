@@ -27,7 +27,7 @@ export function RootLayout() {
             <LazyMotion features={loadMotionFeatures} strict>
                 <a
                     href="#main"
-                    className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-berry px-4 py-2 text-sm text-ivory transition-transform focus:translate-y-0"
+                    className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-marigold px-4 py-2 text-sm font-semibold text-night transition-transform focus:translate-y-0"
                 >
                     {publicCopy.skipToContent}
                 </a>

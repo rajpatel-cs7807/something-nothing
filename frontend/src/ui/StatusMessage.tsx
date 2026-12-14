@@ -21,11 +21,11 @@ export function StatusMessage({ kind, title, body, action }: StatusMessageProps)
                 {kind === 'loading' && (
                     <span
                         aria-hidden
-                        className="mx-auto mb-6 block size-3 animate-ping rounded-full bg-rose"
+                        className="mx-auto mb-6 block size-3 animate-ping rounded-full bg-marigold"
                     />
                 )}
-                <p className="font-display text-2xl text-ink">{title}</p>
-                {body && <p className="mt-3 text-ink-soft">{body}</p>}
+                <p className="font-display text-3xl text-cream">{title}</p>
+                {body && <p className="mt-3 text-mist">{body}</p>}
                 {action && (
                     <Button className="mt-8" onClick={action.onClick}>
                         {action.label}

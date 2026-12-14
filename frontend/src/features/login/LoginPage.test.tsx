@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 
 import { publicCopy } from '../../content/public';
 import { highlightSubsequence } from '../../lib/text';
-import { saveProgress } from '../../lib/progress';
 import { jsonResponse, mockApi } from '../../test/mockApi';
 import { renderRoute } from '../../test/renderRoute';
 
@@ -84,7 +83,7 @@ describe('LoginPage', () => {
         await user.type(password, 'b');
         await user.click(submit);
 
-        expect(await screen.findByText(/try again in about 3 min/)).toBeInTheDocument();
+        expect(await screen.findByText(/lagbhag 3 min baad/)).toBeInTheDocument();
     });
 
     it('says so when the server cannot be reached', async () => {
@@ -110,7 +109,7 @@ describe('LoginPage', () => {
         expect(password).toHaveAttribute('type', 'password');
     });
 
-    it('sends exactly what was typed and goes to the disclaimer on success', async () => {
+    it('sends exactly what was typed and goes to the journey on success', async () => {
         const { api, user, view, username, password, submit } = await setup({
             login: () => new Response(null, { status: 204 }),
         });
@@ -118,7 +117,7 @@ describe('LoginPage', () => {
         await user.type(password, 'Open Sesame');
         await user.click(submit);
 
-        await waitFor(() => expect(view.router.state.location.pathname).toBe('/hello'));
+        await waitFor(() => expect(view.router.state.location.pathname).toBe('/journey'));
         expect(api.bodiesFor('/api/auth/login')).toEqual([
             { username: 'Visitor', password: 'Open Sesame' },
         ]);
@@ -126,9 +125,8 @@ describe('LoginPage', () => {
 
     it('skips the checkpoint for a visitor who is already in', async () => {
         mockApi({ loggedIn: true });
-        saveProgress({ seenIntro: true });
         const { router } = renderRoute('/');
 
-        await waitFor(() => expect(router.state.location.pathname).toBe('/space'));
+        await waitFor(() => expect(router.state.location.pathname).toBe('/journey'));
     });
 });

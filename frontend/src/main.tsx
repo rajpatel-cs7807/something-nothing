@@ -1,6 +1,7 @@
 import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/fraunces/opsz-italic.css';
 import '@fontsource-variable/manrope';
+import '@fontsource-variable/bricolage-grotesque';
 import './styles/index.css';
 
 import { StrictMode } from 'react';
