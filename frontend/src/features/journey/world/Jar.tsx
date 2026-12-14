@@ -14,15 +14,27 @@ import {
 
 import { useStage } from '../stage';
 import { useWorldPalette } from '../useTheme';
+import { heartShape, PUFFY } from './heartShape';
 import { meantForPage } from './interaction';
 import { STATIONS } from './layout';
 
 const CHITS = 46;
+const HEARTS = 12;
+
+/** Where each burst heart flies when a note comes out: a spray up and outwards. */
+const SPRAY = Array.from({ length: HEARTS }, (_, i) => {
+    const a = (i / HEARTS) * Math.PI * 2;
+    return {
+        x: Math.cos(a) * (0.9 + (i % 3) * 0.35),
+        z: Math.sin(a) * 0.8,
+        up: 2.2 + (i % 4) * 0.45,
+    };
+});
 
 /**
  * A glass jar full of folded paper chits. Tapping it (or the page button) pulls
  * one out: the jar gives a little hop, the cork pops up, and a chit spins out
- * towards her while the note unfolds on the page.
+ * towards her while the note unfolds on the page, in a little burst of hearts.
  */
 export function Jar() {
     const { pullFromJar, jarPull } = useStage();
@@ -36,6 +48,8 @@ export function Jar() {
     const flying = useRef<Mesh>(null);
     const body = useRef<Group>(null);
     const animation = useRef({ count: jarPull?.count ?? 0, startedAt: -1 });
+    const hearts = useRef<(Mesh | null)[]>([]);
+    const heart = useMemo(() => heartShape(0.34), []);
 
     useLayoutEffect(() => {
         const mesh = chits.current;
@@ -83,6 +97,22 @@ export function Jar() {
             lid.current.position.y = 2.06 + hop * 0.45;
             lid.current.rotation.z = hop * 0.35;
         }
+
+        // Hearts spray out of the neck, float up and fade.
+        const burst =
+            animation.current.startedAt < 0 ? 1 : (now - animation.current.startedAt) / 1.8;
+        hearts.current.forEach((mesh, i) => {
+            if (!mesh) return;
+            mesh.visible = burst < 1;
+            if (burst >= 1) return;
+            const { x, z, up } = SPRAY[i]!;
+            const e = 1 - (1 - burst) ** 2;
+            mesh.position.set(x * e * 1.6, 2.1 + up * e - burst * burst * 0.8, z * e * 1.4 + 0.4);
+            mesh.rotation.set(0, Math.sin(now * 3 + i) * 0.6, Math.sin(now * 2 + i) * 0.3);
+            mesh.scale.setScalar(
+                Math.max(0.001, Math.sin(Math.min(1, burst * 1.3) * Math.PI) * 1.2),
+            );
+        });
 
         const chit = flying.current;
         if (!chit) return;
@@ -151,6 +181,23 @@ export function Jar() {
                     emissiveIntensity={0.35}
                 />
             </mesh>
+            {SPRAY.map((_, i) => (
+                <mesh
+                    key={i}
+                    visible={false}
+                    ref={(el) => {
+                        hearts.current[i] = el;
+                    }}
+                >
+                    <extrudeGeometry args={[heart, PUFFY]} />
+                    <meshStandardMaterial
+                        color={palette.petals[i % palette.petals.length]}
+                        emissive={palette.accent2}
+                        emissiveIntensity={0.25}
+                        roughness={0.4}
+                    />
+                </mesh>
+            ))}
             {/* A soft pool of light under the jar so it sits in the world. */}
             <pointLight
                 position={[0, 3.2, 1.6]}

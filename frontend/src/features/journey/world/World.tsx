@@ -6,10 +6,13 @@ import { useThemeId, useWorldPalette } from '../useTheme';
 import { CameraRig } from './CameraRig';
 import { Gift } from './Gift';
 import { Jar } from './Jar';
+import { STATIONS } from './layout';
+import { Microphone } from './Microphone';
 import { Orb } from './Orb';
 import { Seal } from './Seal';
 import { SkyBoard } from './SkyBoard';
 import { Station } from './Station';
+import { Thread } from './Thread';
 
 /** Smaller screens get fewer particles and a lower pixel ratio, to stay smooth and cool. */
 const compact = () => window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
@@ -107,20 +110,24 @@ export default function World({
                     />
                 )}
 
-                <Station sections={['arrival']} inEnding>
+                <Thread count={small ? 1100 : 2400} />
+                <Station sections={['arrival']} anchor={STATIONS.orb} inEnding>
                     <Orb count={small ? 1200 : 2600} />
                 </Station>
-                <Station sections={['jar']}>
+                <Station sections={['jar']} anchor={STATIONS.jar}>
                     <Jar />
                 </Station>
-                <Station sections={['sky']} inEnding>
+                <Station sections={['sky']} anchor={STATIONS.sky} inEnding>
                     <SkyBoard />
                 </Station>
-                <Station sections={['gift']} inEnding>
+                <Station sections={['gift']} anchor={STATIONS.gift} inEnding>
                     <Gift particles={small ? 1400 : 2600} />
                 </Station>
-                <Station sections={['ceremony']} inEnding>
+                <Station sections={['ceremony']} anchor={STATIONS.seal} inEnding>
                     <Seal />
+                </Station>
+                <Station sections={['afterparty']} anchor={STATIONS.voice}>
+                    <Microphone />
                 </Station>
                 <CameraRig />
             </Canvas>

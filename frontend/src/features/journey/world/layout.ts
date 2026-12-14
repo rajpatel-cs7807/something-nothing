@@ -9,6 +9,7 @@ export const STATIONS = {
     sky: [0, 9, -40],
     gift: [-11, -0.6, -18],
     seal: [0, -0.6, -28],
+    voice: [9, 0.4, -36],
 } as const satisfies Record<string, Vec3>;
 
 /** The sky board's size in world units (its stars are stored from 0 to 1). */
@@ -52,9 +53,9 @@ export const SHOTS: Record<SectionId, Shot> = {
         frame: 1,
     },
     afterparty: {
-        position: offset(STATIONS.seal, [5, 7, 14]),
-        target: offset(STATIONS.seal, [0, 1, -6]),
-        frame: 0,
+        position: offset(STATIONS.voice, [0, 1.4, 8]),
+        target: offset(STATIONS.voice, [0, 1, 0]),
+        frame: 1,
     },
     ending: { position: [0, 8, 30], target: [0, 2.5, -18], frame: 1 },
 };

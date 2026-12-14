@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 
+import { voiceLevel } from './voiceLevel';
+
 const BARS = 36;
 
 /**
@@ -28,6 +30,7 @@ export function Waveform({ analyser, paused }: { analyser: AnalyserNode | null; 
             }
             levels.shift();
             levels.push(level);
+            voiceLevel.current = level;
 
             context.clearRect(0, 0, width, height);
             context.fillStyle = color;
@@ -42,7 +45,10 @@ export function Waveform({ analyser, paused }: { analyser: AnalyserNode | null; 
             frame = requestAnimationFrame(draw);
         };
         frame = requestAnimationFrame(draw);
-        return () => cancelAnimationFrame(frame);
+        return () => {
+            cancelAnimationFrame(frame);
+            voiceLevel.current = 0;
+        };
     }, [analyser, paused]);
 
     return (
