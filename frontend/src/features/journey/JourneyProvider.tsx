@@ -11,9 +11,7 @@ import {
 
 import {
     EMPTY_STATE,
-    fetchJourney,
     loadLocal,
-    mergeStates,
     requestCertificate,
     saveJourney,
     saveLocal,
@@ -38,8 +36,10 @@ interface JourneyValue {
 const JourneyContext = createContext<JourneyValue | null>(null);
 
 /**
- * Holds her journey for the whole page. It starts from this device's copy so the
- * page never waits on the network, then merges in the server's copy when it arrives.
+ * Holds her journey for the whole page. It starts from this visit's copy (empty on
+ * a new visit) and never loads older visits back, so the site always feels new; each
+ * change is still saved to the server. The certificate number is the same every time,
+ * but it only appears once she seals it during this visit.
  */
 export function JourneyProvider({ children }: { children: ReactNode }) {
     const [state, setState] = useState<JourneyState>(() => loadLocal() ?? EMPTY_STATE);
@@ -67,26 +67,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
         [scheduleSave],
     );
 
-    useEffect(() => {
-        const controller = new AbortController();
-        fetchJourney(controller.signal)
-            .then((snapshot) => {
-                const merged = mergeStates(snapshot.state, loadLocal());
-                latest.current = merged;
-                setState(merged);
-                saveLocal(merged);
-                setCertificate(snapshot.certificate);
-                if (JSON.stringify(merged) !== JSON.stringify(snapshot.state)) scheduleSave(merged);
-            })
-            .catch((error: unknown) => {
-                // Offline or asleep: carry on with this device's copy.
-                if (!controller.signal.aborted) console.warn('Journey load failed', error);
-            });
-        return () => {
-            controller.abort();
-            window.clearTimeout(saveTimer.current);
-        };
-    }, [scheduleSave]);
+    useEffect(() => () => window.clearTimeout(saveTimer.current), []);
 
     // The theme lives in her journey (so it follows her to other devices); the page shows it.
     useEffect(() => {

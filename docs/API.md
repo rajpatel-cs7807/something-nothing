@@ -57,7 +57,7 @@ and cross-origin requests are refused unless `CORS_ALLOWED_ORIGINS` says otherwi
 | `PUT /api/journey` | `state` (below) | `204`, or `400` if it breaks a limit |
 | `POST /api/journey/certificate` | | `200 { id, issuedAt }`: issued on the first call, the same afterwards |
 | `POST /api/messages` | `{ text }`, 1 to 2000 characters | `201 { id }`; `400` if empty or too long; `507` once 100 are stored |
-| `POST /api/hello` | | `200 { counted }`: `false` within an hour of the last counted hi |
+| `POST /api/hello` | | `200 { counted }`: `false` within 10 minutes of the last counted hi |
 
 The journey `state` is `{ visited, theme, notes, sky, giftOpened, sealed }`:
 - `visited`: up to 16 section ids (`^[a-z]{2,16}$`); `theme`: `^[a-z]{0,16}$`

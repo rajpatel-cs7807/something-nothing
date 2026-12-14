@@ -18,7 +18,8 @@ import jakarta.validation.Valid;
  * Her journey, saved on the server so it follows her from phone to laptop (visitor only):
  * <ul>
  *   <li>{@code GET  /api/journey}: the saved state and the certificate, if issued</li>
- *   <li>{@code PUT  /api/journey}: replaces the saved state (validated, size-bounded)</li>
+ *   <li>{@code PUT  /api/journey}: folds this visit into the saved state (validated,
+ *       size-bounded; see {@link JourneyState#mergedWith})</li>
  *   <li>{@code POST /api/journey/certificate}: issues the certificate number once; later
  *       calls return the same one, so every device prints the same certificate</li>
  * </ul>
@@ -49,7 +50,7 @@ public class JourneyController {
 
     @PutMapping
     public ResponseEntity<Void> save(@Valid @RequestBody JourneyState state) {
-        repository.save(state, clock.instant());
+        repository.save(repository.state().mergedWith(state), clock.instant());
         return ResponseEntity.noContent().build();
     }
 

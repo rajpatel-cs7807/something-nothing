@@ -1,5 +1,6 @@
 package app.somethingnothing.journey;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 
 import jakarta.validation.Valid;
@@ -32,6 +33,24 @@ public record JourneyState(
         boolean sealed) {
 
     public static final JourneyState EMPTY = new JourneyState(List.of(), "", 0, null, false, false);
+
+    /**
+     * Folds a new visit into what is stored. Each visit starts fresh in the browser, so
+     * a save must never wipe out an earlier visit: sections and flags accumulate, the
+     * note count keeps its highest value, and the newest theme and constellation win.
+     */
+    public JourneyState mergedWith(JourneyState next) {
+        LinkedHashSet<String> allVisited = new LinkedHashSet<>(visited);
+        allVisited.addAll(next.visited());
+        List<String> merged = allVisited.stream().limit(16).toList();
+        return new JourneyState(
+                merged,
+                next.theme().isEmpty() ? theme : next.theme(),
+                Math.max(notes, next.notes()),
+                next.sky() != null ? next.sky() : sky,
+                giftOpened || next.giftOpened(),
+                sealed || next.sealed());
+    }
 
     /**
      * A constellation: up to a dozen stars on a unit square, and the name she gave it.

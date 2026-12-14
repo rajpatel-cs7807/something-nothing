@@ -66,6 +66,24 @@ class JourneyApiTests {
     }
 
     @Test
+    void aFreshVisitAddsToWhatIsSavedInsteadOfErasingIt() throws Exception {
+        mvc.perform(put("/api/journey").with(VISITOR).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content(STATE))
+                .andExpect(status().isNoContent());
+        String freshVisit = """
+                {"visited":["arrival"],"theme":"","notes":1,"sky":null,"giftOpened":false,"sealed":false}
+                """;
+        mvc.perform(put("/api/journey").with(VISITOR).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content(freshVisit))
+                .andExpect(status().isNoContent());
+
+        mvc.perform(get("/api/journey").with(VISITOR))
+                .andExpect(jsonPath("$.state.theme").value("sunset"))
+                .andExpect(jsonPath("$.state.notes").value(4))
+                .andExpect(jsonPath("$.state.sky.name").value("Chai Major"));
+    }
+
+    @Test
     void refusesOutOfBoundsState() throws Exception {
         String badStar = STATE.replace("\"x\":0.2", "\"x\":7");
         String badName = STATE.replace("Chai Major", "<script>");

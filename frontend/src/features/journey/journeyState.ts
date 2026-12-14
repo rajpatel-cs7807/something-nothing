@@ -1,12 +1,15 @@
 import { z } from 'zod';
 
 import { SECTION_IDS, THEME_IDS } from '../../content/ids';
-import { getJson, postJson, putJson } from '../../lib/api';
+import { postJson, putJson } from '../../lib/api';
 
 /**
- * What the site remembers about her visit. Mirrors `JourneyState.java`: the
- * server stores it so it follows her between devices, and a copy in
- * localStorage keeps it working offline or when the server is asleep.
+ * What the site remembers about her visit. Mirrors `JourneyState.java`.
+ *
+ * Every visit starts fresh: the page keeps its copy in sessionStorage (so a
+ * refresh keeps her place, and closing the tab forgets it) and never loads an
+ * older visit back. Each change is still sent to the server, which folds it
+ * into everything she has done before, for the owner page.
  */
 
 export const MIN_STARS = 3;
@@ -47,13 +50,6 @@ export const EMPTY_STATE: JourneyState = {
 
 const certificateSchema = z.object({ id: z.string().min(1).max(32), issuedAt: z.coerce.date() });
 
-const responseSchema = z.object({
-    state: stateSchema.catch(EMPTY_STATE),
-    certificate: certificateSchema.nullable().catch(null),
-});
-
-export type JourneySnapshot = z.infer<typeof responseSchema>;
-
 /** Characters the server refuses in a constellation name. */
 // eslint-disable-next-line no-control-regex
 const UNSAFE_NAME = /[\u0000-\u001f\u007f<>]/g;
@@ -61,10 +57,6 @@ const UNSAFE_NAME = /[\u0000-\u001f\u007f<>]/g;
 export const cleanSkyName = (name: string) => name.replace(UNSAFE_NAME, '').slice(0, MAX_SKY_NAME);
 
 /* ---------------------------------------------------------------- server */
-
-export function fetchJourney(signal?: AbortSignal): Promise<JourneySnapshot> {
-    return getJson('/api/journey', (data) => responseSchema.parse(data), signal);
-}
 
 /** Resolves true when the server accepted the state. Never rejects. */
 export async function saveJourney(state: JourneyState): Promise<boolean> {
@@ -89,7 +81,7 @@ const STORAGE_KEY = 'something-nothing:journey';
 
 export function loadLocal(): JourneyState | null {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = sessionStorage.getItem(STORAGE_KEY);
         return raw ? stateSchema.parse(JSON.parse(raw)) : null;
     } catch {
         return null;
@@ -98,27 +90,8 @@ export function loadLocal(): JourneyState | null {
 
 export function saveLocal(state: JourneyState) {
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
         // Private mode or a full quota: the server copy is enough.
     }
-}
-
-/**
- * Combines the server copy with this device's copy, keeping whatever shows
- * more progress, so a visit made while offline isn't thrown away.
- */
-export function mergeStates(server: JourneyState, local: JourneyState | null): JourneyState {
-    if (!local) return server;
-    return {
-        visited: SECTION_IDS.filter(
-            (id) => server.visited.includes(id) || local.visited.includes(id),
-        ),
-        // This device's pick wins: it is the one she is looking at.
-        theme: local.theme || server.theme,
-        notes: Math.max(server.notes, local.notes),
-        sky: server.sky ?? local.sky,
-        giftOpened: server.giftOpened || local.giftOpened,
-        sealed: server.sealed || local.sealed,
-    };
 }

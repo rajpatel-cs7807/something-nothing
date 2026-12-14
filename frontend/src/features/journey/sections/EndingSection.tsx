@@ -10,7 +10,6 @@ import { Eyebrow, FadeIn, Title } from './Section';
 
 const HELLO_KEY = 'something-nothing:hello';
 /** After a hi gets through, the button rests on this device for a while. */
-const HELLO_REST_MS = 6 * 60 * 60 * 1000;
 
 /** The wide shot: everything she made, all at once, a way to say hi, and a way back to the start. */
 export function EndingSection() {
@@ -54,7 +53,7 @@ type Hello = 'ready' | 'sending' | 'done' | 'already' | 'failed';
 
 function restedRecently() {
     try {
-        return Date.now() - Number(localStorage.getItem(HELLO_KEY) ?? 0) < HELLO_REST_MS;
+        return sessionStorage.getItem(HELLO_KEY) !== null;
     } catch {
         return false;
     }
@@ -76,11 +75,12 @@ function SayHi() {
             if (!response.ok) throw new Error(`Hello failed: ${response.status}`);
             const { counted } = (await response.json()) as { counted?: boolean };
             try {
-                localStorage.setItem(HELLO_KEY, String(Date.now()));
+                sessionStorage.setItem(HELLO_KEY, String(Date.now()));
             } catch {
-                // Private mode: the server's own hourly limit still applies.
+                // Private mode: the server's own limit still applies.
             }
-            setState(counted ? 'done' : 'already');
+            // Not counted means the server got it but had one very recently: still received.
+            setState(counted === false ? 'already' : 'done');
         } catch (error) {
             console.error('Saying hi failed', error);
             setState('failed');

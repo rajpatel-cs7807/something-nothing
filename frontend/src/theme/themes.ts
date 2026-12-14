@@ -180,17 +180,17 @@ export const THEMES: Record<ThemeId, Theme> = {
     },
 };
 
-export const DEFAULT_THEME: ThemeId = 'midnight';
+export const DEFAULT_THEME: ThemeId = 'lavender';
 
 const STORAGE_KEY = 'something-nothing:theme';
 
 export const isThemeId = (value: unknown): value is ThemeId =>
     typeof value === 'string' && (THEME_IDS as readonly string[]).includes(value);
 
-/** The theme this device last used, if she has picked one. */
+/** The theme picked during this visit (each visit starts fresh, see journeyState). */
 export function storedTheme(): ThemeId | null {
     try {
-        const value = localStorage.getItem(STORAGE_KEY);
+        const value = sessionStorage.getItem(STORAGE_KEY);
         return isThemeId(value) ? value : null;
     } catch {
         return null;
@@ -202,8 +202,8 @@ export function applyTheme(id: ThemeId, remember = true) {
     document.documentElement.dataset.theme = id;
     if (!remember) return;
     try {
-        localStorage.setItem(STORAGE_KEY, id);
+        sessionStorage.setItem(STORAGE_KEY, id);
     } catch {
-        // Private mode: the server copy of her journey still remembers it.
+        // Private mode: the page still shows it, it just isn't remembered.
     }
 }
