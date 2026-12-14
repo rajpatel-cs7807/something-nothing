@@ -132,6 +132,28 @@ export const siteContentSchema = z.object({
         /** Printed on the image; `{name}` is filled in. */
         credit: text,
         defaultName: text.max(40),
+        /** What she gets for playing: a star reading, a rank, a secret line and a coupon. */
+        reward: z.object({
+            ask: text,
+            /** `{min}` is filled in. */
+            locked: text,
+            title: text,
+            /** `{traits}` is filled in with the words her stars said. */
+            reading: text,
+            and: text,
+            rankLabel: text,
+            /** For a few stars, more, and a full sky. */
+            ranks: texts(3, 3),
+            secretLabel: text,
+            secret: text,
+            coupon: z.object({
+                label: text,
+                title: text.max(40),
+                body: text.max(140),
+                fine: text.max(100),
+                save: text,
+            }),
+        }),
     }),
     gift: z.object({
         eyebrow: text,
@@ -140,6 +162,8 @@ export const siteContentSchema = z.object({
         steps: z.array(giftStep).length(3),
         reveal: z.object({ title: text, lines: texts(1, 4) }),
         rewrap: text,
+        /** Tells her the box itself can be tapped, not only the buttons. */
+        tapHint: text,
     }),
     note: z.object({
         eyebrow: text,
@@ -180,6 +204,22 @@ export const siteContentSchema = z.object({
         certifiedAs: text,
         titles: texts(2, 4),
         achievementsTitle: text,
+        statsTitle: text.max(40),
+        /** Playful stats printed with a little meter; `level` runs from 0 to 1. */
+        stats: z
+            .array(
+                z.object({
+                    label: text.max(30),
+                    value: text.max(40),
+                    level: z.number().min(0).max(1),
+                }),
+            )
+            .min(1)
+            .max(4),
+        /** The rubber stamp across the certificate. */
+        stamp: text.max(16),
+        /** One funny line of small print along the bottom. */
+        finePrint: text.max(160),
         dateLabel: text,
         idLabel: text,
         /** `{name}` is filled in with the signature. */
@@ -228,6 +268,8 @@ export const siteContentSchema = z.object({
         skip: text,
         sent: text,
         skipped: text,
+        /** After skipping: a soft, no-pressure ask, and a way back to the recorder. */
+        nudge: z.object({ lines: texts(1, 3), button: text }),
         writing: z.object({
             title: text,
             label: text,

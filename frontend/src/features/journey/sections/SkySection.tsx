@@ -15,6 +15,7 @@ import { useStage } from '../stage';
 import { useThemeId } from '../useTheme';
 import { useWorldMode } from '../worldMode';
 import { Eyebrow, FadeIn, Section, Title } from './Section';
+import { SkyReward } from './SkyReward';
 
 type Saving = 'idle' | 'saving' | 'saved' | 'failed' | 'needMore';
 
@@ -131,7 +132,7 @@ export function SkySection() {
                     <Kitty
                         key={moment === 'miss' ? `miss-${misses}` : `catch-${stars.length}`}
                         spot="sky"
-                        mood={moment === 'miss' ? 'sad' : 'happy'}
+                        mood={moment === 'miss' ? 'sad' : moment === 'catch' ? 'happy' : 'idle'}
                         className="size-[clamp(3.5rem,9svh,5rem)] shrink-0"
                     />
                     <div className="min-w-0 text-sm">
@@ -193,6 +194,8 @@ export function SkySection() {
                         </ul>
                     </div>
                 )}
+
+                <SkyReward caught={stars.length} />
 
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                     <Button variant="quiet" disabled={full} onClick={catchOne}>

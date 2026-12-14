@@ -171,7 +171,25 @@
         "failed": "Couldn't make the image. Try once more?",
         "artTitle": "A Little Something",
         "credit": "discovered by {name}",
-        "defaultName": "An unnamed constellation"
+        "defaultName": "An unnamed constellation",
+        "reward": {
+            "ask": "What did the stars say? 🔮",
+            "locked": "Catch {min} stars and they'll tell you something.",
+            "title": "The stars have spoken. ✨",
+            "reading": "According to the sky, you are {traits}. Honestly? The sky isn't wrong.",
+            "and": "and",
+            "rankLabel": "Your rank",
+            "ranks": ["Star Spotter 🌟", "Comet Chaser ☄️", "Keeper of the Sky 🌌"],
+            "secretLabel": "And one thing they whispered, just for you:",
+            "secret": "Out of all the stars up there, you're still the brightest thing on this page. (Okay, that was cheesy. But it's true.)",
+            "coupon": {
+                "label": "Reward unlocked 🎟️",
+                "title": "One Treat Coupon",
+                "body": "Good for one treat of your choice: chai, ice cream or momos. On me, no arguments.",
+                "fine": "No expiry. Just show this. Valid only for the person reading it.",
+                "save": "Save the coupon"
+            }
+        }
     },
     "gift": {
         "eyebrow": "04 · A small gift",
@@ -198,7 +216,8 @@
                 "They don't need water and they never wilt. They just keep looking good. Sound familiar?"
             ]
         },
-        "rewrap": "Wrap it up again"
+        "rewrap": "Wrap it up again",
+        "tapHint": "Psst… you can tap the box itself too. 🎁"
     },
     "note": {
         "eyebrow": "05 · A small note",
@@ -246,6 +265,15 @@
             "A Person Worth Keeping Around"
         ],
         "achievementsTitle": "Unlocked along the way",
+        "statsTitle": "Official stats",
+        "stats": [
+            { "label": "Mood lifting", "value": "Expert level", "level": 0.97 },
+            { "label": "Drama", "value": "Premium quality", "level": 0.8 },
+            { "label": "Laugh", "value": "Dangerously contagious", "level": 0.92 },
+            { "label": "Friendship", "value": "∞ / 10", "level": 1 }
+        ],
+        "stamp": "APPROVED",
+        "finePrint": "Terms & conditions: this certificate can't be cancelled, returned or exchanged. Not even on bad days. Especially not on bad days.",
         "dateLabel": "Issued on",
         "idLabel": "Certificate no.",
         "signoff": "Yours, {name} ❤️",
@@ -288,8 +316,15 @@
         "unsupported": "This browser can't record audio here. That's fine, you can write something instead.",
         "micError": "The microphone didn't start. Is it connected? Or just write something instead.",
         "skip": "Skip for now",
-        "sent": "Got it. Thank you. 💗 I'll probably listen to it more times than I'd admit.",
+        "sent": "THANK YOUUU! 🎉 Got it! I'll probably listen to it more times than I'd admit.",
         "skipped": "That's fine. Being quiet is allowed here too.",
+        "nudge": {
+            "lines": [
+                "No pressure, really. 🙈",
+                "But if someday you feel like saying even a tiny 'hi', this mic will be right here. Waiting. Very patiently."
+            ],
+            "button": "Okay fine, one small 'hi' 🎤"
+        },
         "writing": {
             "title": "Or write something",
             "label": "Your message",

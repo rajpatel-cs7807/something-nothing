@@ -18,6 +18,7 @@ import { useStage } from '../stage';
 import { useWorldPalette } from '../useTheme';
 import { meantForPage } from './interaction';
 import { SKY_SIZE, STATIONS } from './layout';
+import { StarHeart } from './StarHeart';
 import { TextSprite } from './TextSprite';
 
 const { width: W, height: H } = SKY_SIZE;
@@ -39,7 +40,7 @@ const toBoard = (star: Star): [number, number, number] => [
  */
 export function SkyBoard() {
     const { state, update } = useJourney();
-    const { wishes, missStar } = useStage();
+    const { wishes, missStar, reveals } = useStage();
     const { sky: copy } = useContent();
     const palette = useWorldPalette();
     const stars = useMemo(() => state.sky?.stars ?? [], [state.sky]);
@@ -125,6 +126,13 @@ export function SkyBoard() {
                     wish={wish}
                 />
             ))}
+            <StarHeart
+                sources={points}
+                reveals={reveals}
+                color={palette.dark ? '#ffffff' : palette.star}
+                glow={palette.accent}
+                additive={palette.dark}
+            />
             {/* The shooting star passing right now: a bright head with a long tail behind it. */}
             <group ref={comet} visible={false}>
                 <mesh>

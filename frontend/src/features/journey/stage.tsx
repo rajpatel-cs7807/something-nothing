@@ -38,6 +38,9 @@ interface StageValue {
     /** Increments on every tap that misses a shooting star, for a playful reaction. */
     misses: number;
     missStar: () => void;
+    /** Increments each time she asks what the stars say: the sky gathers into a heart. */
+    reveals: number;
+    revealSky: () => void;
 
     giftPhase: GiftPhase;
     /** Moves the gift on by one step: shake, untie, open. */
@@ -60,6 +63,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
     const deck = useRef<Deck | null>(null);
     const [wishes, setWishes] = useState(0);
     const [misses, setMisses] = useState(0);
+    const [reveals, setReveals] = useState(0);
 
     const [giftPhase, setGiftPhase] = useState<GiftPhase>(() =>
         state.giftOpened ? 'open' : 'closed',
@@ -77,6 +81,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
 
     const makeWish = useCallback(() => setWishes((n) => n + 1), []);
     const missStar = useCallback(() => setMisses((n) => n + 1), []);
+    const revealSky = useCallback(() => setReveals((n) => n + 1), []);
 
     const advanceGift = useCallback(() => {
         const next = GIFT_PHASES[GIFT_PHASES.indexOf(giftPhase) + 1];
@@ -96,6 +101,8 @@ export function StageProvider({ children }: { children: ReactNode }) {
             makeWish,
             misses,
             missStar,
+            reveals,
+            revealSky,
             giftPhase,
             advanceGift,
             rewrapGift,
@@ -109,6 +116,8 @@ export function StageProvider({ children }: { children: ReactNode }) {
             makeWish,
             misses,
             missStar,
+            reveals,
+            revealSky,
             giftPhase,
             advanceGift,
             rewrapGift,
