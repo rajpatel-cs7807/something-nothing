@@ -8,6 +8,7 @@ import { Button } from '../../ui/Button';
 import { Container } from '../../ui/Container';
 import { parseRetryAfter } from '../auth/session';
 import { audioUrl, parseOverview, type AdminOverview, type AdminVoiceNote } from './adminApi';
+import { JourneyPanel } from './JourneyPanel';
 
 type Auth = 'checking' | 'signedOut' | 'signedIn';
 
@@ -56,7 +57,7 @@ export function AdminPage() {
         <main id="main" className="min-h-dvh py-12">
             <Container width="text">
                 {auth === 'checking' && (
-                    <p role="status" className="text-ink-soft">
+                    <p role="status" className="text-mist">
                         {copy.checking}
                     </p>
                 )}
@@ -102,7 +103,7 @@ function OwnerLogin({ onSignedIn }: { onSignedIn: () => void }) {
     };
 
     const field =
-        'mt-2 block w-full rounded-xl border border-ink/20 bg-ivory px-4 py-3 text-base focus-visible:border-berry';
+        'mt-2 block w-full rounded-xl border border-cream/20 bg-dusk px-4 py-3 text-base focus-visible:border-marigold';
 
     return (
         <form onSubmit={submit} noValidate className="grid gap-5">
@@ -130,7 +131,7 @@ function OwnerLogin({ onSignedIn }: { onSignedIn: () => void }) {
                     aria-invalid={error === copy.login.invalid || undefined}
                 />
             </label>
-            <p role="alert" className="min-h-6 text-berry-deep">
+            <p role="alert" className="min-h-6 text-ember">
                 {error}
             </p>
             <Button type="submit" disabled={busy || !username || !password}>
@@ -215,15 +216,15 @@ function VoiceNotes({ onSignedOut }: { onSignedOut: () => void }) {
                 </div>
             </div>
 
-            <p role="status" className="mt-2 min-h-6 text-sm text-berry">
+            <p role="status" className="mt-2 min-h-6 text-sm text-marigold">
                 {notice}
             </p>
 
-            {load.state === 'loading' && <p className="mt-6 text-ink-soft">{copy.loading}</p>}
+            {load.state === 'loading' && <p className="mt-6 text-mist">{copy.loading}</p>}
 
             {load.state === 'failed' && (
                 <div role="alert" className="mt-6">
-                    <p className="text-berry-deep">{copy.loadFailed}</p>
+                    <p className="text-ember">{copy.loadFailed}</p>
                     <Button variant="secondary" className="mt-3" onClick={reload}>
                         {copy.retry}
                     </Button>
@@ -232,7 +233,7 @@ function VoiceNotes({ onSignedOut }: { onSignedOut: () => void }) {
 
             {load.state === 'ready' && (
                 <>
-                    <p className="mt-4 text-ink-soft">
+                    <p className="mt-4 text-mist">
                         {load.overview.storage === 'none'
                             ? copy.notConfigured
                             : fillTemplate(copy.summary, {
@@ -241,9 +242,7 @@ function VoiceNotes({ onSignedOut }: { onSignedOut: () => void }) {
                               })}
                     </p>
                     {load.overview.notes.length === 0 ? (
-                        <p className="mt-10 font-display text-2xl text-ink-soft italic">
-                            {copy.empty}
-                        </p>
+                        <p className="mt-10 font-serif text-2xl text-mist italic">{copy.empty}</p>
                     ) : (
                         <ul className="mt-8 grid gap-4">
                             {load.overview.notes.map((note) => (
@@ -253,6 +252,8 @@ function VoiceNotes({ onSignedOut }: { onSignedOut: () => void }) {
                     )}
                 </>
             )}
+
+            <JourneyPanel />
         </div>
     );
 }
@@ -284,13 +285,13 @@ function NoteCard({ note, onDeleted }: { note: AdminVoiceNote; onDeleted: (id: s
     };
 
     return (
-        <li className="rounded-2xl border border-ink/10 bg-ivory/80 p-5 shadow-paper">
+        <li className="border border-cream/10 bg-dusk/80 p-5">
             <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm">
                 <p>
-                    <span className="text-ink-soft">{copy.received}</span>{' '}
+                    <span className="text-mist">{copy.received}</span>{' '}
                     <span className="font-semibold">{received}</span>
                 </p>
-                <p className="text-ink-soft tabular-nums">
+                <p className="text-mist tabular-nums">
                     {formatDuration(note.durationSec)} · {formatSize(note.sizeBytes)}
                 </p>
             </div>
@@ -303,12 +304,12 @@ function NoteCard({ note, onDeleted }: { note: AdminVoiceNote; onDeleted: (id: s
                 aria-label={fillTemplate(copy.player, { label: received })}
                 className="mt-3 w-full"
             />
-            <p className="mt-2 text-xs text-ink-soft">
+            <p className="mt-2 text-xs text-mist">
                 {copy.expires} {formatDay(note.expiresAt)}
             </p>
 
             {confirming ? (
-                <div className="mt-4 rounded-xl bg-blush/50 p-4">
+                <div className="mt-4 bg-ember/15 p-4">
                     <p ref={confirmRef} tabIndex={-1} className="font-semibold">
                         {copy.confirmDelete}
                     </p>
@@ -327,7 +328,7 @@ function NoteCard({ note, onDeleted }: { note: AdminVoiceNote; onDeleted: (id: s
                 </Button>
             )}
             {failed && (
-                <p role="alert" className="mt-2 text-sm text-berry-deep">
+                <p role="alert" className="mt-2 text-sm text-ember">
                     {copy.deleteFailed}
                 </p>
             )}

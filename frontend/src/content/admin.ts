@@ -41,4 +41,23 @@ export const adminCopy = {
     confirmNo: 'Keep it',
     deleted: 'Deleted.',
     deleteFailed: 'Couldn’t delete it. Try again.',
+    journey: {
+        title: 'Her journey',
+        loading: 'Loading her progress…',
+        loadFailed: 'Couldn’t load her progress.',
+        /** `{visited}`, `{total}`, `{compliments}` and `{roasts}` are filled in. */
+        summary:
+            'Sections reached: {visited}/{total}. Jar: {compliments} compliments, {roasts} roasts.',
+        sky: 'Constellation',
+        noSky: 'No constellation yet.',
+        certificate: 'Certificate',
+        noCertificate: 'Not sealed yet.',
+        reset: 'Reset her journey',
+        confirmReset:
+            'Start her journey from scratch? Her progress and certificate number are cleared. Her browser may still remember some of it.',
+        confirmYes: 'Yes, reset',
+        confirmNo: 'Cancel',
+        resetDone: 'Journey reset.',
+        resetFailed: 'Couldn’t reset it. Try again.',
+    },
 };
