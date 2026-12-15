@@ -16,15 +16,16 @@ not fabricated personal history.
 
 ## 3. Journey
 
-| # | Screen | Route | Summary |
-|---|---|---|---|
-| 1 | Login | `/` | Single-visitor entry. Clues sit on the page itself, a hint button gives bigger hints step by step, and wrong guesses get kind, witty replies. Real server-side check. |
-| 2 | The journey | `/journey` | One continuous scrolling page over a 3D world. The camera flies between stations as she scrolls; nothing is locked and a chapter rail (or "03 / 08" menu on phones) jumps anywhere. |
-| — | Admin | `/admin` | Owner only: voice notes (list, play, delete) and her journey (summary, reset). |
+| #   | Screen      | Route      | Summary                                                                                                                                                                             |
+| --- | ----------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Login       | `/`        | Single-visitor entry. Clues sit on the page itself, a hint button gives bigger hints step by step, and wrong guesses get kind, witty replies. Real server-side check.               |
+| 2   | The journey | `/journey` | One continuous scrolling page over a 3D world. The camera flies between stations as she scrolls; nothing is locked and a chapter rail (or "03 / 08" menu on phones) jumps anywhere. |
+| —   | Admin       | `/admin`   | Owner only: voice notes (list, play, delete) and her journey (summary, reset).                                                                                                      |
 
 Old addresses (`/hello`, `/hello/welcome`, `/space`, `/finale`) redirect to `/journey`.
 
 **The sections:**
+
 1. Arrival: "Hi, Aarti." while dust gathers into a glowing orb
 2. The jar: one mixed jar of notes (sweet, funny, roasts, a little flirty), one per tap
 3. A little something: she places stars, names the constellation, makes a wish, and
@@ -55,15 +56,15 @@ reduced motion) get a flat version.
 - **Smooth on a mid-range phone:** respects `prefers-reduced-motion` and never takes over
   scrolling.
 - **Accessible:**
-  - full keyboard support and visible focus
-  - WCAG AA contrast
-  - accessible labels and announced errors
-  - touch targets of at least 44px
+    - full keyboard support and visible focus
+    - WCAG AA contrast
+    - accessible labels and announced errors
+    - touch targets of at least 44px
 - **Secure:**
-  - backend-enforced gate
-  - hashed password, protected cookies (HttpOnly, SameSite) and CSRF protection
-  - login rate limiting
-  - private voice storage with no public URLs and configurable retention
+    - backend-enforced gate
+    - hashed password, protected cookies (HttpOnly, SameSite) and CSRF protection
+    - login rate limiting
+    - private voice storage with no public URLs and configurable retention
 - **Honest UI:** no fake buttons. Placeholders are clearly marked in the content file.
 
 ## 6. Data

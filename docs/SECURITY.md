@@ -6,6 +6,7 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
 ## What is in place
 
 **Secrets**
+
 - Every secret comes from the environment (`.env` locally, never committed). Nothing is
   hard-coded, and `.env.example` documents each variable.
 - Only BCrypt hashes (cost 12) of the two passwords are stored. The backend refuses to
@@ -15,17 +16,19 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
   into logs.
 
 **Sessions and logins**
+
 - Server-side sessions. The cookie is HttpOnly, SameSite=Strict and Secure (unless
   `COOKIE_SECURE=false` for plain-http development). The session id rotates on login, and
   sessions expire after `SESSION_TIMEOUT` (default 24 h) of inactivity.
 - CSRF: cookie-to-header tokens on every state-changing request, logins included.
 - Logins fail with one generic message. They are rate-limited per client address:
-  - visitor: 20 failures per 15 minutes, generous because the entry screen is a puzzle
-  - owner: 5 per 15 minutes
+    - visitor: 20 failures per 15 minutes, generous because the entry screen is a puzzle
+    - owner: 5 per 15 minutes
 - Two separate roles (see [API.md](API.md)). The visitor can't reach `/api/admin/**`, and
   the owner account can't read the site's private copy.
 
 **Uploads**
+
 - Voice notes must be WebM, Ogg or MP4 audio. The declared type and the file's first bytes
   must agree.
 - Size limit (5 MB by default, under a hard 10 MB request limit), a duration limit, and a
@@ -33,6 +36,7 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
 - File names are server-made UUIDs. Nothing from the client ends up in a path.
 
 **Storage**
+
 - Recordings are never publicly reachable. There is no static or signed URL: the owner
   plays them through `/api/admin/...` with a session.
 - In production, recordings are **private** ImageKit files (ADR-019). Their URLs don't work
@@ -42,6 +46,7 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
   startup and every hour.
 
 **Her journey**
+
 - `PUT /api/journey` accepts only the bounded shape in `JourneyState` (ids and theme by
   pattern, counts 0–9999, at most 12 stars in the unit square, a 40-character name with no
   control characters or `<>`); anything else is a `400`. It is visitor-only and needs CSRF.
@@ -51,6 +56,7 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
   `sslmode=require` for hosted PostgreSQL) and its password comes from the environment.
 
 **HTTP**
+
 - A strict same-origin Content Security Policy, with no inline scripts or styles and no
   third-party hosts. Also `frame-ancestors 'none'`, nosniff, a same-origin referrer,
   a Permissions-Policy (microphone for this site only), HSTS, and `X-Robots-Tag: noindex`.
@@ -60,24 +66,26 @@ visitor and one owner, so the aim is "proportionate and honest", not bank-grade.
   stack traces or messages.
 
 **Logging**
+
 - Logins, failures and uploads are logged without usernames, passwords, cookies or tokens.
   Recordings are logged by size and length only.
 
 **Containers**
+
 - Both run as non-root users, with a read-only root filesystem, all Linux capabilities
   dropped, and `no-new-privileges`.
 - Only the frontend port is published. The backend is on the internal network only.
 
 ## Deleting data
 
-| What | How |
-|---|---|
-| One voice note | `/admin` → **Delete** (or `DELETE /api/admin/voice-notes/{id}`) |
-| All voice notes, local folder | Stop the app, then delete the files in `VOICE_NOTES_DIR` |
-| All voice notes, Docker volume | `docker compose down -v` (this removes the `voice-notes` volume) |
-| All voice notes, ImageKit | Delete the `VOICE_NOTES_IMAGEKIT_FOLDER` folder in the ImageKit media library |
+| What                               | How                                                                                                                        |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| One voice note                     | `/admin` → **Delete** (or `DELETE /api/admin/voice-notes/{id}`)                                                            |
+| All voice notes, local folder      | Stop the app, then delete the files in `VOICE_NOTES_DIR`                                                                   |
+| All voice notes, Docker volume     | `docker compose down -v` (this removes the `voice-notes` volume)                                                           |
+| All voice notes, ImageKit          | Delete the `VOICE_NOTES_IMAGEKIT_FOLDER` folder in the ImageKit media library                                              |
 | Her journey and certificate number | `/admin` → **Reset her journey** (or `DELETE /api/admin/journey`); her browser keeps a copy until its site data is cleared |
-| Sessions | Restarting the backend ends every session |
+| Sessions                           | Restarting the backend ends every session                                                                                  |
 
 Deleting through `/admin` removes both the recording and its details file at once.
 Expired notes go on their own, so nothing stays past the retention period even if

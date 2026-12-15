@@ -24,10 +24,10 @@ scrolling page (ADR-021). Warm, witty, slightly flirty, polished.
    small asides; headings and buttons stay English. Warm, a little funny, quietly humble:
    no ego and no attitude towards her, a bit soft and shy, but never needy or desperate.
    Every line should leave her feeling special.
-   - Light flirting is welcome, but not in every line, and never pressuring.
-   - Teasing is fine; insults and body jokes are not. Roasts are "general-issue".
-   - No Bollywood dialogue, cringe pickup lines, baby-talk or heart overload.
-   - All copy lives in `site-content.json` (private) and `public.ts` (entry screen).
+    - Light flirting is welcome, but not in every line, and never pressuring.
+    - Teasing is fine; insults and body jokes are not. Roasts are "general-issue".
+    - No Bollywood dialogue, cringe pickup lines, baby-talk or heart overload.
+    - All copy lives in `site-content.json` (private) and `public.ts` (entry screen).
 5. **Bigg Boss**: at most one tiny, harmless wink. Never mock her for watching it.
 6. **No tool or vendor credits** in the code, comments, commits or site copy.
 
@@ -37,22 +37,22 @@ scrolling page (ADR-021). Warm, witty, slightly flirty, polished.
 - No CI pipeline.
 - Never commit `tmp/` (it's git-ignored).
 - Keep the docs in this folder up to date.
-- Write clear comments in code: explain *why*, not just *what*.
+- Write clear comments in code: explain _why_, not just _what_.
 
 ## Phases
 
-| Phase | Scope | Status |
-|---|---|---|
-| 00 | Plan | ✅ Approved |
-| 01 | Foundation + design system | ✅ Done |
-| 02 | Real login (backend), disclaimer, welcome | ✅ Done |
-| 03 | Six chapters + progress | ✅ Done |
-| 04 | Five more Fun Zone games + mystery gift | ✅ Done |
-| 05 | Final challenge, certificate PDF, voice-note afterparty | ✅ Done |
-| 06 | Cloud voice storage, owner admin, security hardening, Docker | ✅ Done |
-| 07 | Polish, performance, accessibility, QA | ✅ Done |
-| 08 | Final review + README | ✅ Done |
-| — | Creative overhaul: single-page 3D journey, English copy, journey saved in a database | ✅ Done |
+| Phase | Scope                                                                                | Status      |
+| ----- | ------------------------------------------------------------------------------------ | ----------- |
+| 00    | Plan                                                                                 | ✅ Approved |
+| 01    | Foundation + design system                                                           | ✅ Done     |
+| 02    | Real login (backend), disclaimer, welcome                                            | ✅ Done     |
+| 03    | Six chapters + progress                                                              | ✅ Done     |
+| 04    | Five more Fun Zone games + mystery gift                                              | ✅ Done     |
+| 05    | Final challenge, certificate PDF, voice-note afterparty                              | ✅ Done     |
+| 06    | Cloud voice storage, owner admin, security hardening, Docker                         | ✅ Done     |
+| 07    | Polish, performance, accessibility, QA                                               | ✅ Done     |
+| 08    | Final review + README                                                                | ✅ Done     |
+| —     | Creative overhaul: single-page 3D journey, English copy, journey saved in a database | ✅ Done     |
 
 ## Open items
 

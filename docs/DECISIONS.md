@@ -16,6 +16,7 @@ Animation uses **GSAP** (timelines and scroll-driven animation) and **Lenis** (s
 Post-processing, if needed, uses `@react-three/postprocessing`.
 
 **Why:**
+
 - React Three Fiber is the most productive way to build interactive 3D in React. Scenes are
   components, and events like clicks and hover just work on meshes.
 - drei ships ready-made helpers (text, environment maps, scroll controls, loaders), so we
@@ -25,9 +26,10 @@ Post-processing, if needed, uses `@react-three/postprocessing`.
 - TypeScript catches mistakes early, which matters when tuning lots of animation and 3D parameters.
 
 **Alternatives considered:**
-- *Next.js*: SSR and routing aren't needed for a single static experience, and it adds complexity.
-- *Plain Three.js*: more boilerplate, and harder to keep UI and 3D in sync.
-- *Spline embeds*: quick to set up but heavy, less controllable and harder to tune for speed.
+
+- _Next.js_: SSR and routing aren't needed for a single static experience, and it adds complexity.
+- _Plain Three.js_: more boilerplate, and harder to keep UI and 3D in sync.
+- _Spline embeds_: quick to set up but heavy, less controllable and harder to tune for speed.
 
 ---
 
@@ -63,6 +65,7 @@ content that updates remotely. Then add `backend/`, or use a hosted service.
 - **Status:** Accepted (supersedes ADR-001)
 
 **Decision:**
+
 - React 19 + TypeScript + Vite.
 - **Tailwind CSS v4** for styling, with design tokens in `src/styles/index.css`.
 - **Motion for React** for animation, used through `LazyMotion` + `m.*` with lazily loaded features.
@@ -75,6 +78,7 @@ content that updates remotely. Then add `backend/`, or use a hosted service.
 - No GSAP and no Lenis.
 
 **Why:**
+
 - The product brief asks for restrained, purposeful motion and no scroll-jacking. Lenis
   replaces native scrolling, so it was dropped.
 - Motion handles reveals, transitions and reduced-motion support with one dependency.
@@ -82,6 +86,7 @@ content that updates remotely. Then add `backend/`, or use a hosted service.
   and battery for little gain.
 
 **Tooling notes:**
+
 - TypeScript is pinned to 6.0 because `typescript-eslint` does not support TS 7 yet.
 - ESLint is on 9 because `eslint-plugin-jsx-a11y` does not support ESLint 10 yet.
 
@@ -93,6 +98,7 @@ content that updates remotely. Then add `backend/`, or use a hosted service.
 - **Status:** Accepted (supersedes ADR-002)
 
 **Decision:**
+
 - Java 25 + Spring Boot 4.2, built with the Maven wrapper.
 - In production the backend serves the built frontend from the same origin.
 - No PostgreSQL and no Redis.
@@ -101,6 +107,7 @@ content that updates remotely. Then add `backend/`, or use a hosted service.
 - Voice-note details are stored as a JSON file next to each recording.
 
 **Why:**
+
 - A real login gate needs a server. A frontend-only password check protects nothing.
 - Private copy must not sit in the public JavaScript bundle, so it is served by
   `GET /api/content` and readable only after login.
@@ -117,6 +124,7 @@ content that updates remotely. Then add `backend/`, or use a hosted service.
 - **Status:** Accepted
 
 **Decision:** There are two content files:
+
 - `backend/src/main/resources/content/site-content.json` holds the private copy: everything
   shown after login. Its shape is defined once, in `frontend/src/content/schema.ts`.
 - `frontend/src/content/public.ts` holds the public copy (the entry screen and generic UI
@@ -134,6 +142,7 @@ A frontend test validates the real JSON against the schema, so an editing mistak
 - **Status:** Accepted
 
 **Decision:**
+
 - The minimal real login (login, session check, protected content) is built in Phase 02,
   not Phase 06, so there is never a fake gate.
 - Voice notes are stored in a local folder in development and in private cloud storage in
@@ -152,6 +161,7 @@ one React component that owns the renderer and its cleanup. React Three Fiber wa
 and removed.
 
 **Why:**
+
 - React Three Fiber pulls in all of three.js, so unused parts can't be stripped out of the
   bundle. Measured on the same scene: **243 KB gzip with React Three Fiber vs 132 KB with
   plain three.js**.
@@ -166,6 +176,7 @@ and removed.
 - **Status:** Accepted
 
 **Decision:**
+
 - One visitor credential pair is set through environment variables. Only a BCrypt hash of
   the password is stored.
 - Input is normalised (trimmed and lower-cased) on both sides, so "Something " still counts.
@@ -173,6 +184,7 @@ and removed.
   highlighted letters spell it.
 
 **What this means (stated honestly):**
+
 - Anyone who has the link and solves the clue can get in. The gate keeps out crawlers,
   link previews and casual visitors, but not a determined stranger who has the URL.
 - That's acceptable because the private content contains no sensitive personal facts, by
@@ -180,10 +192,10 @@ and removed.
 - Voice notes are the only truly private data. Playing and deleting them will sit behind a
   **separate owner login** (Phase 06), which is never hinted anywhere.
 - Mitigations:
-  - the login is rate-limited (20 failures per 15 minutes per client address, configurable)
-  - the session cookie is HttpOnly and SameSite=Strict, and Secure in production
-  - the login is CSRF-protected and the session ID is rotated at login
-  - responses carry a strict CSP and `noindex`
+    - the login is rate-limited (20 failures per 15 minutes per client address, configurable)
+    - the session cookie is HttpOnly and SameSite=Strict, and Secure in production
+    - the login is CSRF-protected and the session ID is rotated at login
+    - responses carry a strict CSP and `noindex`
 - If the creator wants a stronger gate, they can change `secretWord` to a word sent
   privately alongside the link, and reword the clue copy. No code change is needed.
 
@@ -199,6 +211,7 @@ stickers are drawn on a `<canvas>` in the browser (`features/experience/surprise
 and saved as PNG files.
 
 **Why:**
+
 - No image files to design, store or serve, and nothing leaves the browser.
 - The text comes from the content file, so changing the copy changes the downloads.
 - The page fonts are reused (after `document.fonts.ready`), so the downloads match the
@@ -214,13 +227,15 @@ and saved as PNG files.
 - **Status:** Superseded by ADR-021
 
 **Decision:**
+
 - **Fun Zone:** Phase 03 ships the activity framework (an `ACTIVITIES` registry keyed by
-  `ACTIVITY_IDS`) and one activity, *Pick your vibe*. The other five games come in
+  `ACTIVITY_IDS`) and one activity, _Pick your vibe_. The other five games come in
   Phase 04.
 - **Mini Cinema:** it uses only original animated-typography scenes. It plays only while
   on screen, can be paused, and has a transcript.
 
 **Why:**
+
 - Phase 04 is dedicated to games, and building them there keeps each phase reviewable.
 - No video clips were supplied, and copyrighted media is off the table. Clips can be added
   later if the creator provides their own.
@@ -239,6 +254,7 @@ scene.
 a lid), animated with Motion. three.js is still used only for the welcome scene.
 
 **Why:**
+
 - The puzzle depends on reading text printed on the box. CSS keeps that text sharp, and it
   can be selected and translated.
 - No WebGL means no extra download (about 130 KB gzip for three.js), no fallback path and
@@ -265,6 +281,7 @@ standard fonts (Times and Helvetica), on one A4 landscape page.
   in her browser, so every download is identical.
 
 **Why:**
+
 - It's a real PDF: real text that can be selected and searched, sharp at any zoom, and
   correct when printed on A4. It isn't a screenshot.
 - Standard fonts are built into every PDF viewer, so nothing is embedded. The file is
@@ -282,36 +299,37 @@ would need font subsetting (fontkit, about 200 KB more) for little gain on paper
 - **Status:** Accepted (extended by ADR-015 and ADR-016)
 
 **Decision:**
+
 - `POST /api/voice-notes` stores recordings in the folder named by `VOICE_NOTES_DIR`.
 - If that's unset, the feature is off: she can still record and listen back on her
   device, and the page says sending isn't set up. Nothing pretends to upload.
 
 **How it's kept safe:**
+
 - **Access:** login and a CSRF token are required, and same-site cookies apply.
 - **Validation:**
-  - only WebM, Ogg or MP4 audio, with the declared type and the file's first bytes having
-    to agree
-  - size limit (`VOICE_NOTES_MAX_SIZE`, default 5 MB, under a hard 10 MB multipart limit)
-  - duration limit (`VOICE_NOTES_MAX_SECONDS`, default 120). The recorder stops itself
-    at that point. The server checks the reported length but doesn't decode the audio,
-    so the size limit is the real cap.
+    - only WebM, Ogg or MP4 audio, with the declared type and the file's first bytes having
+      to agree
+    - size limit (`VOICE_NOTES_MAX_SIZE`, default 5 MB, under a hard 10 MB multipart limit)
+    - duration limit (`VOICE_NOTES_MAX_SECONDS`, default 120). The recorder stops itself
+      at that point. The server checks the reported length but doesn't decode the audio,
+      so the size limit is the real cap.
 - **Storage:**
-  - file names are random UUIDs made by the server, never taken from the client
-  - writes are atomic
-  - there are no static or public URLs
-  - at most `VOICE_NOTES_MAX_COUNT` (default 20) recordings are kept
+    - file names are random UUIDs made by the server, never taken from the client
+    - writes are atomic
+    - there are no static or public URLs
+    - at most `VOICE_NOTES_MAX_COUNT` (default 20) recordings are kept
 - **Retention:** each note records an `expiresAt` (`VOICE_NOTES_RETENTION`, default 60
   days). Expired notes are deleted at startup and every hour.
 - **Logging:** only the size and length are logged, never the content.
 - **In the browser:**
-  - the microphone is requested only after she presses Start, and released as soon as
-    recording stops
-  - recording stops if the tab is hidden
-  - sending needs a second, explicit confirmation
+    - the microphone is requested only after she presses Start, and released as soon as
+      recording stops
+    - recording stops if the tab is hidden
+    - sending needs a second, explicit confirmation
 
 **Deletion:** the owner deletes notes from `/admin` (ADR-015). See `SECURITY.md` for every
 other way to delete them.
-
 
 ---
 
@@ -321,6 +339,7 @@ other way to delete them.
 - **Status:** Accepted
 
 **Decision:**
+
 - The owner logs in at `/admin` with `OWNER_USERNAME` / `OWNER_PASSWORD_HASH`. It is a
   second account, not an upgraded visitor.
 - Roles are kept apart: the visitor can use `/api/**` except `/api/admin/**`, and the owner
@@ -333,6 +352,7 @@ other way to delete them.
 - The admin page can list, play and delete voice notes, and nothing else.
 
 **Why:**
+
 - The visitor password is deliberately guessable (ADR-009), so it must never unlock
   recordings.
 - Separate managers mean a visitor credential can't be tried against the owner login, or
@@ -348,6 +368,7 @@ other way to delete them.
 - **Status:** Superseded by ADR-019 (the creator uses ImageKit)
 
 **Decision:**
+
 - `VOICE_NOTES_S3_*` stores recordings in an S3-compatible bucket: Cloudflare R2, AWS S3,
   or anything with the S3 API. Each note is two objects, `<prefix><id>.<ext>` and
   `<prefix><id>.json`.
@@ -357,6 +378,7 @@ other way to delete them.
   left out.
 
 **Least privilege:**
+
 - The bucket has no public access and no public domain.
 - The app's key is scoped to that one bucket with object read and write only. It can't
   list other buckets or change settings.
@@ -374,6 +396,7 @@ costs nothing at this size, and keeps recordings off the web server.
 - **Status:** Accepted (amends ADR-005's "the backend serves the frontend")
 
 **Decision:**
+
 - `frontend/Dockerfile` builds the app and serves it with unprivileged nginx. nginx also
   proxies `/api` and `/actuator/health` to the backend.
 - `backend/Dockerfile` is the API alone, on a JRE.
@@ -388,6 +411,7 @@ costs nothing at this size, and keeps recordings off the web server.
 - CORS stays closed: the proxy keeps everything same-origin.
 
 **Why:**
+
 - Each image does one job and stays small: there's no Node in the API image and no JVM in
   the web one.
 - A frontend-only change rebuilds only the frontend.
@@ -402,16 +426,18 @@ costs nothing at this size, and keeps recordings off the web server.
 - **Status:** Superseded by ADR-020
 
 **Decision:**
+
 - No PostgreSQL, Redis or any other database, in the code or in Docker Compose.
 - There are no progress or certificate endpoints. Her progress, choices and certificate id
   stay in `localStorage`.
 
 **Why:**
+
 - Nothing needs one:
-  - two fixed accounts, set in the environment
-  - copy in a JSON file
-  - recordings in files (with a small JSON file each) or private ImageKit files (with tags)
-  - sessions in memory
+    - two fixed accounts, set in the environment
+    - copy in a JSON file
+    - recordings in files (with a small JSON file each) or private ImageKit files (with tags)
+    - sessions in memory
 - Cross-device progress would be the only reason to store progress, and the experience is
   made to be done in one sitting, on one device.
 - A database would add a service to run, back up and secure, and it would hold personal
@@ -428,6 +454,7 @@ instance (then sessions and rate limits would need shared storage too).
 - **Status:** Accepted (supersedes ADR-016)
 
 **Decision:**
+
 - With `VOICE_NOTES_IMAGEKIT_PRIVATE_KEY` set, each recording is uploaded to ImageKit as a
   **private** file, `<id>.<ext>`, in `VOICE_NOTES_IMAGEKIT_FOLDER`.
 - A note's other details are ImageKit tags: `sn-voice-note`, `ms-<duration>` and
@@ -442,6 +469,7 @@ instance (then sessions and rate limits would need shared storage too).
   volume, so adding the key is enough to switch.
 
 **Trade-offs:**
+
 - ImageKit's private key manages the whole account; it can't be narrowed to one folder.
   It lives only in the server's environment, and a separate ImageKit account just for this
   site keeps the blast radius small.
@@ -459,6 +487,7 @@ instance (then sessions and rate limits would need shared storage too).
 - **Status:** Accepted (supersedes ADR-018)
 
 **Decision:**
+
 - One table, `journey`, with a single row: her journey as a small JSON document (sections
   reached, mood, jar counts, constellation, gift opened, sealed), plus the certificate
   number and issue date. Flyway creates it.
@@ -486,6 +515,7 @@ memory (one instance).
 - **Status:** Accepted (supersedes ADR-008, ADR-010, ADR-011, ADR-012 and ADR-013)
 
 **Decision:**
+
 - The intro, the six chapters and the finale became one page, `/journey`, with a fixed
   full-screen canvas behind it. Native scrolling drives the camera between per-section
   shots (`world/layout.ts`); there is no scroll hijacking.
@@ -514,6 +544,7 @@ fonts and an exact match with the preview.
 - **Status:** Accepted
 
 **Decision:**
+
 - The journey and the theme live in `sessionStorage`. Opening the site again starts from
   the top: no opened gift, no old notes, Lavender Dream as the theme. The browser never
   loads the saved state.
@@ -540,6 +571,7 @@ opening the gift again.
 - **Status:** Accepted
 
 **Decision:**
+
 - When she solves the riddle, the browser starts a visit (an id in `sessionStorage`) and
   logs what she does with `track(kind, detail)`: device, pages, sections she settles on,
   jar notes, stars, the gift, the letter, keepsakes, recorder steps, hi, time away, leaving,

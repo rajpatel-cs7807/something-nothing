@@ -1,98 +1,98 @@
 # Base configuration. Secrets never live here: they come from environment
 # variables, or from a local `.env` file (see ../.env.example).
 spring:
-  application:
-    name: something-nothing
-  main:
-    banner-mode: off
-  # Local convenience: read KEY=VALUE pairs from .env (in backend/ or the repo root).
-  # Real environment variables still win. Values must not be quoted.
-  config:
-    import:
-      - optional:file:${app.env-file:.env}[.properties]
-      - optional:file:../${app.env-file:.env}[.properties]
-  # Hard ceiling for any upload. The voice-note limit (app.voice-notes.max-size)
-  # is checked separately and should stay below this.
-  # Her journey. Production: PostgreSQL (DB_URL like jdbc:postgresql://host:5432/db?sslmode=require).
-  # Left unset, a local H2 file under data/ is used (fine for development, not for hosting).
-  datasource:
-    url: ${DB_URL:jdbc:h2:file:./data/journey;MODE=PostgreSQL}
-    username: ${DB_USERNAME:sa}
-    password: ${DB_PASSWORD:}
-    hikari:
-      maximum-pool-size: 3
-  servlet:
-    multipart:
-      max-file-size: 10MB
-      max-request-size: 10MB
+    application:
+        name: something-nothing
+    main:
+        banner-mode: off
+    # Local convenience: read KEY=VALUE pairs from .env (in backend/ or the repo root).
+    # Real environment variables still win. Values must not be quoted.
+    config:
+        import:
+            - optional:file:${app.env-file:.env}[.properties]
+            - optional:file:../${app.env-file:.env}[.properties]
+    # Hard ceiling for any upload. The voice-note limit (app.voice-notes.max-size)
+    # is checked separately and should stay below this.
+    # Her journey. Production: PostgreSQL (DB_URL like jdbc:postgresql://host:5432/db?sslmode=require).
+    # Left unset, a local H2 file under data/ is used (fine for development, not for hosting).
+    datasource:
+        url: ${DB_URL:jdbc:h2:file:./data/journey;MODE=PostgreSQL}
+        username: ${DB_USERNAME:sa}
+        password: ${DB_PASSWORD:}
+        hikari:
+            maximum-pool-size: 3
+    servlet:
+        multipart:
+            max-file-size: 10MB
+            max-request-size: 10MB
 
 app:
-  visitor:
-    username: ${VISITOR_USERNAME:}
-    password-hash: ${VISITOR_PASSWORD_HASH:}
-  login:
-    # Generous on purpose: the entry screen is a puzzle and guessing is part of it.
-    max-failures: ${LOGIN_MAX_FAILURES:20}
-    failure-window: ${LOGIN_FAILURE_WINDOW:15m}
-  # The owner (voice-note review at /admin). Optional: leave both empty to turn it off.
-  owner:
-    username: ${OWNER_USERNAME:}
-    password-hash: ${OWNER_PASSWORD_HASH:}
-  owner-login:
-    # Strict: nothing to guess here.
-    max-failures: ${OWNER_LOGIN_MAX_FAILURES:5}
-    failure-window: ${OWNER_LOGIN_FAILURE_WINDOW:15m}
-  cors:
-    # Comma-separated. Empty (the default) refuses every cross-origin request.
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
-  # Optional voice notes. Off unless VOICE_NOTES_DIR or VOICE_NOTES_IMAGEKIT_PRIVATE_KEY is set.
-  voice-notes:
-    # Local folder (development) ...
-    dir: ${VOICE_NOTES_DIR:}
-    # ... or private files in ImageKit (production). Set one or the other.
-    imagekit:
-      private-key: ${VOICE_NOTES_IMAGEKIT_PRIVATE_KEY:}
-      folder: ${VOICE_NOTES_IMAGEKIT_FOLDER:/something-nothing/voice-notes}
-    retention: ${VOICE_NOTES_RETENTION:365d}
-    max-size: ${VOICE_NOTES_MAX_SIZE:5MB}
-    max-seconds: ${VOICE_NOTES_MAX_SECONDS:120}
-    max-count: ${VOICE_NOTES_MAX_COUNT:20}
-  cookies:
-    # Keep true anywhere served over HTTPS. Set false only for plain-http local dev.
-    secure: ${COOKIE_SECURE:true}
+    visitor:
+        username: ${VISITOR_USERNAME:}
+        password-hash: ${VISITOR_PASSWORD_HASH:}
+    login:
+        # Generous on purpose: the entry screen is a puzzle and guessing is part of it.
+        max-failures: ${LOGIN_MAX_FAILURES:20}
+        failure-window: ${LOGIN_FAILURE_WINDOW:15m}
+    # The owner (voice-note review at /admin). Optional: leave both empty to turn it off.
+    owner:
+        username: ${OWNER_USERNAME:}
+        password-hash: ${OWNER_PASSWORD_HASH:}
+    owner-login:
+        # Strict: nothing to guess here.
+        max-failures: ${OWNER_LOGIN_MAX_FAILURES:5}
+        failure-window: ${OWNER_LOGIN_FAILURE_WINDOW:15m}
+    cors:
+        # Comma-separated. Empty (the default) refuses every cross-origin request.
+        allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+    # Optional voice notes. Off unless VOICE_NOTES_DIR or VOICE_NOTES_IMAGEKIT_PRIVATE_KEY is set.
+    voice-notes:
+        # Local folder (development) ...
+        dir: ${VOICE_NOTES_DIR:}
+        # ... or private files in ImageKit (production). Set one or the other.
+        imagekit:
+            private-key: ${VOICE_NOTES_IMAGEKIT_PRIVATE_KEY:}
+            folder: ${VOICE_NOTES_IMAGEKIT_FOLDER:/something-nothing/voice-notes}
+        retention: ${VOICE_NOTES_RETENTION:365d}
+        max-size: ${VOICE_NOTES_MAX_SIZE:5MB}
+        max-seconds: ${VOICE_NOTES_MAX_SECONDS:120}
+        max-count: ${VOICE_NOTES_MAX_COUNT:20}
+    cookies:
+        # Keep true anywhere served over HTTPS. Set false only for plain-http local dev.
+        secure: ${COOKIE_SECURE:true}
 
 server:
-  port: ${PORT:8080}
-  # Set to "framework" when running behind a reverse proxy that sets X-Forwarded-*,
-  # so rate limiting sees the real client address.
-  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
-  servlet:
-    session:
-      timeout: ${SESSION_TIMEOUT:24h}
-      cookie:
-        name: sn_session
-        http-only: true
-        same-site: strict
-        secure: ${COOKIE_SECURE:true}
-  # Shown to clients as plain JSON errors; never leak stack traces.
-  error:
-    include-stacktrace: never
-    include-message: never
+    port: ${PORT:8080}
+    # Set to "framework" when running behind a reverse proxy that sets X-Forwarded-*,
+    # so rate limiting sees the real client address.
+    forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+    servlet:
+        session:
+            timeout: ${SESSION_TIMEOUT:24h}
+            cookie:
+                name: sn_session
+                http-only: true
+                same-site: strict
+                secure: ${COOKIE_SECURE:true}
+    # Shown to clients as plain JSON errors; never leak stack traces.
+    error:
+        include-stacktrace: never
+        include-message: never
 
 # Only the health check is exposed. Everything else in actuator stays off.
 management:
-  endpoints:
-    access:
-      default: none
-    web:
-      exposure:
-        include: health
-  endpoint:
-    health:
-      access: read-only
-      show-details: never
-      show-components: never
+    endpoints:
+        access:
+            default: none
+        web:
+            exposure:
+                include: health
+    endpoint:
+        health:
+            access: read-only
+            show-details: never
+            show-components: never
 
 logging:
-  level:
-    root: INFO
+    level:
+        root: INFO
