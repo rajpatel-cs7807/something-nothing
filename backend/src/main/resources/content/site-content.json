@@ -14,10 +14,9 @@
     "welcome": {
         "disclaimer": {
             "eyebrow": "A little warning first",
-            "title": "Don't get your expectations up too high. 😂",
+            "title": "Don't get your expectations up too high. 😭",
             "lines": [
                 "First of all, don't expect too much from this little website.",
-                "There are no gifts, no expensive surprises, and nothing fancy waiting for you here.",
                 "I'm not the best at putting things into words, so this is just my little attempt at making something nice for you. 😁"
             ],
             "accept": "Okay, expectations lowered"
@@ -63,9 +62,9 @@
     ],
     "arrival": {
         "kicker": "Something Nothing",
-        "title": "Well, hello there, {name}. 👀",
+        "title": "Hye, {name}. 👀",
         "lines": [
-            "So, you actually made it here. Didn't expect you to be this curious. 😁",
+            "So, you actually made it here. 😁",
             "There's not much to see just yet, but don't rush. A little something is waiting as you scroll.",
             "And, Scroll very slowely please.."
         ],
