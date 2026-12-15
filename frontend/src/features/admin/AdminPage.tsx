@@ -266,6 +266,7 @@ function NoteCard({ note, onDeleted }: { note: AdminVoiceNote; onDeleted: (id: s
     const [confirming, setConfirming] = useState(false);
     const [busy, setBusy] = useState(false);
     const [failed, setFailed] = useState(false);
+    const [playError, setPlayError] = useState<string | null>(null);
     const confirmRef = useFocusOn<HTMLParagraphElement>(confirming);
     const received = formatWhen(note.createdAt);
 
@@ -307,7 +308,24 @@ function NoteCard({ note, onDeleted }: { note: AdminVoiceNote; onDeleted: (id: s
                 src={audioUrl(note.id)}
                 aria-label={fillTemplate(copy.player, { label: received })}
                 className="mt-3 w-full"
+                onError={() => {
+                    // Ask again to find out why (the element itself doesn't say).
+                    void fetch(audioUrl(note.id), { headers: { Range: 'bytes=0-0' } })
+                        .then((response) =>
+                            setPlayError(
+                                fillTemplate(copy.playFailed, { status: String(response.status) }),
+                            ),
+                        )
+                        .catch(() =>
+                            setPlayError(fillTemplate(copy.playFailed, { status: 'network' })),
+                        );
+                }}
             />
+            {playError && (
+                <p role="alert" className="mt-2 text-sm text-ember">
+                    {playError}
+                </p>
+            )}
             <p className="mt-2 text-xs text-mist">
                 {copy.expires} {formatDay(note.expiresAt)}
             </p>

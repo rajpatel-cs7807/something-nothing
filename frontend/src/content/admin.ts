@@ -35,6 +35,9 @@ export const adminCopy = {
     expires: 'Deleted automatically on',
     /** `{label}` is the received date. */
     player: 'Voice note received {label}',
+    /** `{status}` is the HTTP status of the audio request. */
+    playFailed:
+        'This recording couldn’t be loaded (status {status}). It is still safe in storage; the server log says why.',
     delete: 'Delete',
     confirmDelete: 'Delete this recording permanently?',
     confirmYes: 'Yes, delete it',

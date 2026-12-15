@@ -2,12 +2,14 @@ package app.somethingnothing.admin;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -61,8 +63,16 @@ public class AdminVoiceNoteController {
     }
 
     @GetMapping("/{id}/audio")
-    public ResponseEntity<Resource> audio(@PathVariable String id) throws IOException {
-        return store.audio(id)
+    public ResponseEntity<Resource> audio(@PathVariable String id) {
+        Optional<VoiceNoteStore.StoredAudio> stored;
+        try {
+            stored = store.audio(id);
+        } catch (IOException | RuntimeException e) {
+            // The reason only (e.g. "ImageKit download failed with HTTP 401"): never a URL or key.
+            log.warn("Voice note audio could not be fetched: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_GATEWAY).cacheControl(CacheControl.noStore()).build();
+        }
+        return stored
                 .map(audio -> ResponseEntity.ok()
                         .cacheControl(CacheControl.noStore())
                         .contentType(MediaType.parseMediaType(audio.contentType()))

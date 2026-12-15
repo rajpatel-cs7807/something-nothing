@@ -53,7 +53,10 @@ public class HttpImageKitApi implements ImageKitApi {
     private final Clock clock;
 
     public HttpImageKitApi(String privateKey, ObjectMapper mapper, Clock clock) {
-        this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+        this.http = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(10))
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
         this.privateKey = privateKey;
         // Basic auth: the private key as the user name, no password.
         this.authorization = "Basic " + Base64.getEncoder()
