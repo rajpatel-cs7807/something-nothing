@@ -30,7 +30,7 @@ export const publicCopy = {
     login: {
         eyebrow: 'Entry pass',
         title: 'Only one person gets in.',
-        lead: 'Solve a tiny riddle and the door opens. No pressure. (Okay, a little pressure.)',
+        lead: 'Solve a tiny riddle and the door opens.',
         riddle: {
             title: 'The riddle',
             clue: 'Clue {n}',
