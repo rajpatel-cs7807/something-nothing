@@ -73,11 +73,11 @@ export function Arrival() {
                         <span className="sr-only">{before + meta.recipientName + after}</span>
                         <span aria-hidden>
                             <Letters text={before} start={0.3} />
-                            <Letters
+                            {/* <Letters
                                 text={meta.recipientName}
                                 start={0.3 + before.length * 0.06}
                                 className="bg-[linear-gradient(110deg,var(--color-marigold),var(--color-rose),var(--color-ember),var(--color-marigold))] bg-[length:200%_auto] bg-clip-text text-transparent motion-safe:animate-[shimmer_6s_linear_infinite]"
-                            />
+                            /> */}
                             <Letters
                                 text={after}
                                 start={0.3 + (before.length + meta.recipientName.length) * 0.06}
