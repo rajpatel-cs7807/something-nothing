@@ -52,7 +52,8 @@ import app.somethingnothing.auth.VisitorProperties;
  * <ul>
  *   <li><b>Roles.</b> The visitor ({@code VISITOR}) can read the site content and send a
  *       voice note. The owner ({@code OWNER}) can only review and delete voice notes. Each
- *       role is refused the other's API.</li>
+ *       role is refused the other's API, unless one browser has passed both logins: then
+ *       its session keeps both roles (see SessionLogin).</li>
  *   <li><b>Errors.</b> Unauthenticated API calls get a plain 401 and wrong-role calls a 403,
  *       with no redirects or login pages.</li>
  *   <li><b>CSRF.</b> The cookie-to-header pattern for SPAs: {@code XSRF-TOKEN} cookie and

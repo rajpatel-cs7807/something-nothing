@@ -97,6 +97,10 @@ nobody acts.
   screen by design, and the input isn't case-sensitive (ADR-009). It keeps out strangers
   with a link, not someone determined who knows her. Nothing secret sits behind it: only
   the site's copy and the upload form.
+- **One browser can hold both roles.** Signing in at `/admin` in a browser that is already
+  on the site keeps the visitor role in that session (and the other way round), so the
+  owner can test the site and the admin page side by side. Only a session that passed
+  both logins gets both; "Sign out" ends both.
 - **Restarts reset some state.** Sessions and rate-limit counters live in memory. A restart
   logs everyone out and also clears failed-login counts. There's one instance, so that's
   accepted (ADR-005, ADR-020).

@@ -1,8 +1,10 @@
 package app.somethingnothing.auth;
 
 import java.time.Duration;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +16,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextHolderStrategy;
@@ -33,6 +36,9 @@ import jakarta.servlet.http.HttpServletResponse;
  *   <li>on success: rotate the session id (no session fixation), store the security
  *       context, and issue a fresh CSRF token cookie</li>
  * </ol>
+ * A session that already passed the other login keeps that role too. The owner often
+ * opens {@code /admin} in the same browser as the site; without this, signing in there
+ * would turn the site's session into an owner one, and its next upload would get a 403.
  * Nothing typed is ever logged.
  */
 @Component
@@ -87,6 +93,7 @@ public class SessionLogin {
         }
 
         limiter.reset(client);
+        authentication = keepingEarlierRoles(authentication, contextHolder.getContext().getAuthentication());
         sessionStrategy.onAuthentication(authentication, request, response);
         SecurityContext context = contextHolder.createEmptyContext();
         context.setAuthentication(authentication);
@@ -100,5 +107,20 @@ public class SessionLogin {
         }
         log.info("{} logged in", who);
         return ResponseEntity.noContent().build();
+    }
+
+    /**
+     * The new login's roles plus any role the session already proved (visitor and
+     * owner in one browser). Only roles from a real, earlier login carry over.
+     */
+    static Authentication keepingEarlierRoles(Authentication fresh, Authentication earlier) {
+        if (earlier == null || !earlier.isAuthenticated() || earlier instanceof AnonymousAuthenticationToken) {
+            return fresh;
+        }
+        Set<GrantedAuthority> roles = new LinkedHashSet<>(fresh.getAuthorities());
+        if (!roles.addAll(earlier.getAuthorities())) {
+            return fresh;
+        }
+        return UsernamePasswordAuthenticationToken.authenticated(fresh.getPrincipal(), null, roles);
     }
 }
