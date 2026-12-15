@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
+import { fillTemplate } from '../../lib/text';
 import { mockApi, realContent } from '../../test/mockApi';
 import { renderRoute } from '../../test/renderRoute';
 
@@ -56,9 +57,13 @@ describe('JourneyPage', () => {
         const add = screen.getByRole('button', { name: content.sky.addRandom });
         await user.click(add);
         await user.click(add);
-        expect(screen.getByText('Caught: 2')).toBeInTheDocument();
+        expect(
+            screen.getByText(fillTemplate(content.sky.starCount, { count: '2' })),
+        ).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: content.sky.undo }));
-        expect(screen.getByText('Caught: 1')).toBeInTheDocument();
+        expect(
+            screen.getByText(fillTemplate(content.sky.starCount, { count: '1' })),
+        ).toBeInTheDocument();
     });
 
     it('seals with the keyboard and shows the certificate from the server', async () => {

@@ -13,7 +13,7 @@ import { useContent } from '../../../content/ContentProvider';
 import { catchComet, cometAt, isCaught, skyClock } from '../comets';
 import { useJourney } from '../JourneyProvider';
 import { MAX_STARS, type Star } from '../journeyState';
-import { withStar } from '../sky';
+import { traitAt, withStar } from '../sky';
 import { useStage } from '../stage';
 import { useWorldPalette } from '../useTheme';
 import { meantForPage } from './interaction';
@@ -110,7 +110,7 @@ export function SkyBoard() {
             {points.map((point, i) => (
                 <TextSprite
                     key={`label-${i}`}
-                    text={copy.traits[i] ?? ''}
+                    text={traitAt(copy.traits, i)}
                     color={palette.dark ? '#fff1dc' : palette.star}
                     position={[point[0] + (point[0] < W * 0.25 ? 1.1 : -1.1), point[1] + 0.42, 0.2]}
                 />

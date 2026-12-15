@@ -8,6 +8,7 @@ import { fillTemplate } from '../../../lib/text';
 import { Button } from '../../../ui/Button';
 import { Kitty } from '../../../ui/Kitty';
 import { MIN_STARS } from '../journeyState';
+import { traitsFor } from '../sky';
 import { useStage } from '../stage';
 
 /** "Kind, funny and a little dramatic". */
@@ -33,7 +34,7 @@ export function SkyReward({ caught }: { caught: number }) {
 
     const rank = copy.ranks[caught < 6 ? 0 : caught < 10 ? 1 : 2]!;
     const reading = fillTemplate(copy.reading, {
-        traits: listOf(sky.traits.slice(0, caught), copy.and),
+        traits: listOf(traitsFor(sky.traits, caught), copy.and),
     });
 
     const ask = () => {

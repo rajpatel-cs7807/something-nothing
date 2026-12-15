@@ -80,7 +80,7 @@ function Journey() {
                     <EndingSection />
                 </main>
 
-                {saveFailed && (
+                {saveFailed && ui.saveFailed && (
                     <p
                         role="status"
                         className="fixed bottom-4 left-4 z-30 max-w-xs bg-dusk px-4 py-3 text-xs text-mist max-lg:right-28"

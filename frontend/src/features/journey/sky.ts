@@ -46,3 +46,11 @@ export function withClearedSky(state: JourneyState): JourneyState {
 export function withSkyName(state: JourneyState, name: string): JourneyState {
     return { ...state, sky: { name: cleanSkyName(name), stars: state.sky?.stars ?? [] } };
 }
+
+/** The trait for star `i` (0-based). With fewer traits than stars, they start over. */
+export const traitAt = (traits: readonly string[], i: number): string =>
+    traits.length === 0 ? '' : traits[i % traits.length]!;
+
+/** The traits for the first `count` stars. */
+export const traitsFor = (traits: readonly string[], count: number): string[] =>
+    Array.from({ length: count }, (_, i) => traitAt(traits, i));

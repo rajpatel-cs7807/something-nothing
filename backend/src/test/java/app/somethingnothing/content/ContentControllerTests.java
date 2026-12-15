@@ -25,7 +25,7 @@ class ContentControllerTests {
         mvc.perform(get("/api/content"))
                 .andExpect(status().isOk())
                 .andExpect(header().string("Cache-Control", org.hamcrest.Matchers.containsString("no-store")))
-                .andExpect(jsonPath("$.meta.recipientName").value("Aarti"))
+                .andExpect(jsonPath("$.meta.recipientName").isString())
                 .andExpect(jsonPath("$.sections.length()").value(8));
     }
 

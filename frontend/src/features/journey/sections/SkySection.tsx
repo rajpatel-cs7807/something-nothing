@@ -11,7 +11,15 @@ import { Kitty } from '../../../ui/Kitty';
 import { catchComet, cometAt, isCaught, skyClock } from '../comets';
 import { useJourney } from '../JourneyProvider';
 import { MAX_SKY_NAME, MAX_STARS, MIN_STARS, type Star } from '../journeyState';
-import { randomStar, withClearedSky, withoutLastStar, withSkyName, withStar } from '../sky';
+import {
+    randomStar,
+    traitAt,
+    traitsFor,
+    withClearedSky,
+    withoutLastStar,
+    withSkyName,
+    withStar,
+} from '../sky';
 import { useStage } from '../stage';
 import { useThemeId } from '../useTheme';
 import { useWorldMode } from '../worldMode';
@@ -52,7 +60,7 @@ export function SkySection() {
     }
     const reaction =
         moment === 'catch' && stars.length > 0
-            ? `${copy.traits[stars.length - 1]}! ${copy.reactions[(stars.length * 5) % copy.reactions.length]}`
+            ? `${traitAt(copy.traits, stars.length - 1)}! ${copy.reactions[(stars.length * 5) % copy.reactions.length]}`
             : moment === 'miss'
               ? copy.missed[misses % copy.missed.length]
               : null;
@@ -80,7 +88,7 @@ export function SkySection() {
             const blob = await renderCreation(
                 { name, stars },
                 {
-                    labels: copy.traits.slice(0, stars.length),
+                    labels: traitsFor(copy.traits, stars.length),
                     heading: copy.artTitle,
                     name: name.trim() || copy.defaultName,
                     credit: fillTemplate(copy.credit, { name: meta.recipientName }),
@@ -178,7 +186,7 @@ export function SkySection() {
                     <div className="mt-2">
                         <p className="text-xs font-semibold text-mist">{copy.traitsTitle}</p>
                         <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                            {copy.traits.slice(0, stars.length).map((trait, i) => (
+                            {traitsFor(copy.traits, stars.length).map((trait, i) => (
                                 <m.li
                                     key={trait}
                                     initial={{ opacity: 0, scale: 0.4, y: 10 }}

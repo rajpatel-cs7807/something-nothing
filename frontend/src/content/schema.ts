@@ -54,7 +54,8 @@ export const siteContentSchema = z.object({
         railLabel: text,
         jumpMenu: text,
         closeMenu: text,
-        saveFailed: text,
+        /** Shown if saving to the server fails. Leave it empty to show nothing. */
+        saveFailed: z.string().trim(),
         themeButton: text,
     }),
     /** The two small screens between the entry and the journey. */
@@ -117,7 +118,8 @@ export const siteContentSchema = z.object({
         missed: texts(2, 10),
         traitsTitle: text,
         /** One per star she catches, in order: what that star "says" about her. */
-        traits: texts(12, 12),
+        /** One per star, in order; with fewer than 12 they repeat (see `traitAt`). */
+        traits: texts(1, 12),
         nameLabel: text,
         namePlaceholder: text,
         wish: text,
@@ -305,7 +307,7 @@ export const siteContentSchema = z.object({
             sealed: text,
         }),
         /** A last few words before the way back to the top. `{name}` is the signature. */
-        ps: z.object({ label: text, lines: texts(1, 4), signoff: text }),
+        ps: z.object({ label: text, lines: texts(1, 8), signoff: text }),
         /** Polaroids of the stops along the way; tapping one goes back to it. */
         memories: z.object({
             title: text,
