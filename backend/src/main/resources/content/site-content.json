@@ -1,6 +1,6 @@
 {
     "meta": {
-        "recipientName": "Babu",
+        "recipientName": "Someone",
         "signature": "Sisis"
     },
     "ui": {
@@ -86,7 +86,7 @@
         "pull": "Pick a note",
         "again": "Another one",
         "counter": "Notes opened: {count}",
-        "waiting": "Go on Babu, pick one. I'm not peeking. 👀",
+        "waiting": "Go on, pick one. I'm not peeking. 👀",
         "pile": "Opened so far (tap one to read it again)",
         "kinds": {
             "sweet": "Sweet stuff 💗",
@@ -125,7 +125,7 @@
             },
             {
                 "kind": "sweet",
-                "text": "You do too much Jagado with me, But It's Ok Babu...😁😂😭😭"
+                "text": "You do too much Jagado with me, But I guess, It's Ok... 😁😂😭😭"
             },
             {
                 "kind": "roast",
@@ -169,11 +169,7 @@
             },
             {
                 "kind": "flirty",
-                "text": "Babu, tum thodi si trouble ho. But the kind I wouldn't mind getting into. 😭"
-            },
-            {
-                "kind": "cheer",
-                "text": "You deserve all the good things. Aur haan, thoda less overthinking bhi."
+                "text": "tum thodi si trouble ho. But the kind I wouldn't mind getting into. 😭"
             },
             {
                 "kind": "cheer",
@@ -181,14 +177,14 @@
             },
             {
                 "kind": "cheer",
-                "text": "Bad day? Come back later. I'll still be rooting for you, Babu. 🌷"
+                "text": "Bad day? Come back later. I'll still be rooting for you. 🌷"
             }
         ]
     },
     "sky": {
         "eyebrow": "03 · A little something",
         "title": "Catch a falling star.",
-        "body": "A few stars are passing by. Catch them, Babu. Each one has something to say about you. Collect your favourites, make a constellation, give it a name, and make a wish. ✨",
+        "body": "A few stars are passing by. Catch them. Each one has something to say about you. Collect your favourites, make a constellation, give it a name, and make a wish. ✨",
         "tapHint": "Tap a shooting star to catch it",
         "limits": "Catch at least {min}, at most {max}.",
         "addRandom": "Catch one for me",
@@ -200,7 +196,7 @@
             "Okay, that one's pretty.",
             "Look at you, little astronomer. 😂",
             "The sky has good taste.",
-            "Not bad, Babu. Not bad.",
+            "Not bad. Not bad.",
             "That one was meant for you.",
             "Pretty. Almost as pretty as someone here. 👀",
             "Keep going, star catcher!",
@@ -208,7 +204,7 @@
         ],
         "missed": [
             "Missed! Arre, try again. 😭",
-            "So close, Babu! 😂😁",
+            "So close! 😂😁",
             "That star escaped. Very rude of it.",
             "Even shooting stars are playing hard to get. 😂",
             "NASA is laughing in the corner. ☠️"
@@ -234,7 +230,7 @@
         "save": "Save your little creation",
         "saving": "Creating your masterpiece...",
         "saved": "There you go. Your own little piece of the universe. 💫",
-        "needMore": "A few more stars, Babu. Even the sky needs a little more to work with. 😂",
+        "needMore": "A few more stars. Even the sky needs a little more to work with. 😂",
         "failed": "Oops! The stars got a little confused. Try once more?",
         "artTitle": "A Little Something",
         "credit": "discovered by {name}",
@@ -257,7 +253,7 @@
                 "label": "A little reward 🎟️",
                 "title": "One Treat, Your Choice",
                 "body": "One treat of your choice: ice cream, momos, chai, or whatever you're craving. Your choice, no arguments. ❤️",
-                "fine": "No expiry date. Just show this coupon when you want to claim it. Valid for one Babu only. 😭😁😂",
+                "fine": "No expiry date. Just show this coupon when you want to claim it. Valid for one person only. 😭😁",
                 "save": "Keep my coupon"
             }
         }
@@ -438,9 +434,9 @@
         "ps": {
             "label": "P.S.",
             "lines": [
-                "You know, that birthday website you showed me? 👀",
-                "So, BASICALLY, this is my version of that. But better. Obviously. and Obviously, I took it on my ego.. So I just made this..",
-                "I mean, how could I just sit there listening to you talk good about that guy for making a website for his friend? 😏",
+                "You know, that birthday website you showed me? and Today you sent me the screenshots.. 👀",
+                "So, BASICALLY, this is my version of that. But better. Obviously. and Obviously, Ego thing.. So I just made this..",
+                "I mean, how could I just sit there listening to you talk good about those guy for making a website? 😏",
                 "Also, I guess, You deserve this... So, Yeah",
                 "So, I hope this one is better than THAT. Actually, forget hope. I'm pretty sure IT IS BETTER THAN THAT. ☠️😎",
                 "So yeah, That's All for now..😭😭"
